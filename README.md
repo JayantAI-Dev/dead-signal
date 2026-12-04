@@ -1,0 +1,27 @@
+# Dead Signal
+
+A two-phone zombie shooter that runs in the browser. One phone (or a laptop, TV or projector) is the **Screen**; a second phone is the **Controller**.
+
+## Play
+
+1. Open the game link on both devices.
+2. On the big screen choose **Screen**. A 4-letter room code appears.
+3. On the other phone choose **Controller**, type the code, and tap **Join**, then **Start**.
+4. Drag on the pad to aim (or turn on **Tilt** and point the phone), hold **FIRE** to shoot.
+
+Five levels (Hollow Rest, Route 9, Blackpine, Fort Ash, Site Zero), each with a boss, and a new gun after every level. Headshots do triple damage. Shoot falling supply crates for health, grenades and ammo.
+
+No controller? Choose **Screen → Play solo** and use touch or a mouse (keys: 1–5 guns, R reload, G grenade).
+
+## How the phones connect
+
+The phones link directly with WebRTC through the free [PeerJS](https://peerjs.com) cloud broker. Both devices need an internet connection; being on the same Wi-Fi gives the lowest lag. Some strict mobile networks block direct connections; if the controller can't find the screen, put both phones on the same Wi-Fi.
+
+## Files
+
+- `index.html` — the whole game (no build step)
+- `assets/` — backgrounds, characters, guns, props and effects (WebP)
+
+## Host it yourself
+
+Any static host works. For GitHub Pages: push this folder to a repository, then **Settings → Pages → Deploy from a branch → `main` / root**.
