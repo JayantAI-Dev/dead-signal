@@ -4,9 +4,14 @@ A two-phone zombie shooter that runs in the browser. One phone (or a laptop, TV 
 
 ## Play
 
+Up to **two players**: each phone that joins with the code gets its own crosshair, gun, score, kills and headshots (Player 1 orange, Player 2 cyan). Health is shared.
+
+**Install it:** on Android/desktop Chrome tap *Install the app* on the menu; on iPhone use Share → *Add to Home Screen*. The installed app runs full screen and works offline once loaded (the phones still need a connection to link).
+
+
 1. Open the game link on both devices.
 2. On the big screen choose **Screen**. A 4-letter room code appears.
-3. On the other phone choose **Controller**, type the code, and tap **Join**, then **Start**.
+3. On each phone choose **Controller**, type the code, and tap **Join**, then **Start game**. The second phone becomes Player 2.
 4. Drag on the pad to aim (or turn on **Tilt** and point the phone), hold **FIRE** to shoot.
 
 Five levels (Hollow Rest, Route 9, Blackpine, Fort Ash, Site Zero), each with a boss, and a new gun after every level. Headshots do triple damage. Shoot falling supply crates for health, grenades and ammo.
@@ -21,6 +26,7 @@ The phones link directly with WebRTC through the free [PeerJS](https://peerjs.co
 
 - `index.html` — the whole game (no build step)
 - `assets/` — backgrounds, characters, guns, props and effects (WebP)
+- `manifest.webmanifest`, `sw.js`, `icons/` — installable app and offline cache
 
 ## Host it yourself
 
