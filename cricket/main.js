@@ -71,7 +71,7 @@ async function init3D(){if(R)return R;
  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(15,1,.1,700);
  const world=buildWorld(scene,{low:tvMode});
  $('loadT').textContent='Loading players…';
- const gltf=await new GLTFLoader().loadAsync('vendor/Xbot.glb',e=>{if(e.total)$('loadT').textContent=`Loading players… ${Math.round(100*e.loaded/e.total)}%`});
+ const gltf=await new GLTFLoader().loadAsync('vendor/Xbot.json',e=>{if(e.total)$('loadT').textContent=`Loading players… ${Math.round(100*e.loaded/e.total)}%`});
  const mk=o=>{const c=new Char(gltf,o);scene.add(c.root);return c};
  const ch={bat:mk(OUT.bat),keep:mk(OUT.keep),bowl:mk(OUT.bowl),f:OUT.f.map(mk)};
  const bat=makeBat();scene.add(bat);
