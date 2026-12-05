@@ -55,6 +55,7 @@ h1{font:400 clamp(44px,11vw,84px)/1 Creepster,cursive;color:var(--grn);margin:0;
 
 <style>
 #scr{position:fixed;inset:0;background:#000}
+#scr.rot{inset:auto;top:0;left:0;transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
 #cv{position:absolute;inset:0;width:100%;height:100%;cursor:none}
 .ov{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:12px;padding:20px;background:#05080bd9;overflow:auto}
 .code{font:700 clamp(54px,13vw,112px)/1 "Chakra Petch";letter-spacing:.18em;color:var(--grn);text-shadow:0 0 30px #9be15d66}
@@ -156,6 +157,13 @@ h1{font:400 clamp(44px,11vw,84px)/1 Creepster,cursive;color:var(--grn);margin:0;
 #fireB small{color:#0b0f14;opacity:.75;font-size:13px}
 #fireB.down{transform:translateY(5px);box-shadow:0 2px 0 color-mix(in srgb,var(--pc) 40%,#000)}
 .btns button:active:not(#fireB){border-color:var(--pc)}
+.mpop{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:18px;background:#05080bd9;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.mcard{width:min(380px,100%);background:#121a21;border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:12px;text-align:center;box-shadow:0 0 40px color-mix(in srgb,var(--pc) 25%,transparent)}
+.mcard h3{margin:0;font-size:22px;color:var(--pc)}.mcard p{margin:0;color:var(--mut);font-size:15px}
+.mpic{color:var(--pc);height:90px}.mpic svg{height:90px;width:120px}
+.mphone{transform-origin:60px 70px;animation:wob 2.2s ease-in-out infinite}@keyframes wob{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+.mcard .btn{width:100%;min-height:54px}.mcard #mOn{background:var(--pc)}
+@media (orientation:landscape) and (max-height:560px){.mcard{grid-template-columns:120px 1fr;text-align:left;align-items:center;width:min(620px,100%)}.mpic{grid-row:1/4}.mcard .btn{grid-column:2}}
 @media (orientation:landscape) and (max-height:560px){.gp{grid-template-columns:minmax(0,1fr) minmax(250px,40%);grid-template-rows:auto auto auto minmax(0,1fr);gap:8px}.gtop{grid-column:1/-1}#track{grid-column:1;grid-row:2/5}.gstats{grid-column:2;grid-row:2}.weps{grid-column:2;grid-row:3}.btns{grid-column:2;grid-row:4;align-self:end}.btns button{min-height:84px}.weps button{min-height:50px}.weps img{height:24px}.sc b{font-size:17px}}
 </style>
 <section id="pad" class="hide">
@@ -168,11 +176,18 @@ h1{font:400 clamp(44px,11vw,84px)/1 Creepster,cursive;color:var(--grn);margin:0;
   </div></div>
   <div class="gp hide" id="gp">
     <header class="gtop"><span class="pbadge" id="pBadge">…</span><div class="gmeta"><b id="hLv">Waiting for the screen</b><span id="lTxt">Connecting…</span></div>
-      <button class="ic" id="tiltB">Tilt</button><button class="ic" id="sensB">Mid</button><button class="ic" id="quitP" aria-label="Leave game">✕</button></header>
+      <button class="ic" id="tiltB">Motion off</button><button class="ic" id="sensB">Mid</button><button class="ic" id="quitP" aria-label="Leave game">✕</button></header>
     <div class="gstats"><div class="hp"><i id="hpBar"></i></div><div class="sc"><b id="hScore">0</b><span>Your score</span></div><div class="sc"><b id="hKills">0</b><span>Kills</span></div><div class="sc"><b id="hHeads">0</b><span>Headshots</span></div>
       <div id="bossRow" class="boss hide"><span id="bossN">Boss</span><div class="bb"><i id="bossBar"></i></div></div></div>
     <div class="weps" id="weps"></div>
     <div id="track"><div id="mini"></div><span id="tHint">Drag here to aim<br>Hold FIRE to shoot</span><button class="btn hide" id="actB">Start</button></div>
+    <div class="mpop hide" id="mPop" role="dialog" aria-modal="true" aria-labelledby="mTitle2"><div class="mcard">
+      <div class="mpic"><svg viewBox="0 0 120 90" fill="none"><g class="mphone"><rect x="44" y="14" width="32" height="60" rx="6" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="62" r="4" fill="currentColor"/></g><path d="M22 45a38 38 0 0 1 8-20M98 45a38 38 0 0 0-8-20" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M26 22l4 3-5 2M94 22l-4 3 5 2" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/></svg></div>
+      <h3 id="mTitle2">Aim by moving your phone</h3>
+      <p id="mTxt">Motion aiming is on. Point the top of your phone at the screen and move it to aim. Tap the aim pad any time to re-centre.</p>
+      <button class="btn" id="mOn">Keep motion on</button>
+      <button class="btn ghost" id="mOff">Turn motion off and drag to aim</button>
+    </div></div>
     <div class="btns"><button id="nadeB"><img src="assets/f_grenade.webp" alt=""><small id="hNade">×3</small></button><button id="fireB">FIRE<small id="hAmmo">–</small></button><button id="relB"><svg viewBox="0 0 24 24" fill="none" stroke="#e8f1e4" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg><small>Reload</small></button></div>
   </div>
 </section>
@@ -282,7 +297,11 @@ function as(p,fn){const o=cur;cur=p;try{return fn()}finally{cur=o}}
 function byPid(pid){return PL.find(p=>p.pid&&p.pid===pid)||null}
 function slotFor(pid){let pl=byPid(pid);if(pl)return pl;pl=PL.find(p=>!p.pid)||PL.find(p=>now()-p.seen>10000);if(pl){pl.pid=pid;pl.shots=null;pl.wv=null;pl.tt=null;pl.on=true;pl.seen=now();if(G)resetPl(pl,G.lv);banner=pl.name+' joined';bannerSub='';bannerT=1.6;setTimeout(send,50)}return pl||null}
 function buzzPad(){if(grp)try{grp.emit('buzz',{k:1}).catch(()=>{})}catch(e){}}
-function resize(){DPR=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);HY=H*.44;FOV=clamp(1.05*W/H,1.0,1.7);const bg=IMG['bg_'+L.bgk];if(bg){const k=Math.max(W/bg.width,H/bg.height)*1.03;BG={w:bg.width*k,h:bg.height*k};BG.x=(W-BG.w)/2;BG.y=(H-BG.h)/2;HY=BG.y+L.hz*BG.h}else BG=null;buildPano()}
+const isTouch=matchMedia('(pointer:coarse)').matches;let rotOn=false;
+function orient(){const sc=$('scr');const want=isTouch&&!sc.classList.contains('hide')&&innerHeight>innerWidth;rotOn=want;sc.classList.toggle('rot',want);sc.style.width=want?innerHeight+'px':'';sc.style.height=want?innerWidth+'px':''}
+function gameXY(e){return rotOn?{x:e.clientY,y:innerWidth-e.clientX}:{x:e.clientX,y:e.clientY}}
+async function goLandscape(){if(!isTouch)return;try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen({navigationUI:'hide'})}catch(e){}try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch(e){}setTimeout(()=>{orient();resize()},250)}
+function resize(){orient();DPR=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);HY=H*.44;FOV=clamp(1.05*W/H,1.0,1.7);const bg=IMG['bg_'+L.bgk];if(bg){const k=Math.max(W/bg.width,H/bg.height)*1.03;BG={w:bg.width*k,h:bg.height*k};BG.x=(W-BG.w)/2;BG.y=(H-BG.h)/2;HY=BG.y+L.hz*BG.h}else BG=null;buildPano()}
 function P(th,d){const r=wrap(th-yaw),s=2/d;return{r,s,x:W/2+r/FOV*W,y:HY+(H-HY)*s,h:H*.62*s}}
 function buildPano(){const R=rng(97+LV.indexOf(L)*31);panoW=Math.ceil(W*TAU/FOV);const ph=Math.ceil(HY)+2,c=document.createElement('canvas');c.width=panoW;c.height=ph;const g=c.getContext('2d');
  let gr=g.createLinearGradient(0,0,0,ph);gr.addColorStop(0,L.sky[0]);gr.addColorStop(1,L.sky[1]);g.fillStyle=gr;g.fillRect(0,0,panoW,ph);
@@ -568,13 +587,14 @@ function startScreen(){show('scr');audio();L=LV[selLv];resize();buildWorld();lvP
  cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
 function ping(){lastPad=now();$('pDot').classList.add('on')}
 addEventListener('resize',()=>{if(!$('scr').classList.contains('hide'))resize()});
-cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons){PL[0].aimT.x=e.clientX/W;PL[0].aimT.y=e.clientY/H}});
-cv.addEventListener('pointerdown',e=>{audio();const p=PL[0];p.aimT.x=p.aim.x=e.clientX/W;p.aimT.y=p.aim.y=e.clientY/H;if(G){as(p,pull);trigLocal=true}});
+cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons){const q=gameXY(e);PL[0].aimT.x=q.x/W;PL[0].aimT.y=q.y/H}});
+cv.addEventListener('pointerdown',e=>{audio();const p=PL[0],q=gameXY(e);p.aimT.x=p.aim.x=q.x/W;p.aimT.y=p.aim.y=q.y/H;if(G){as(p,pull);trigLocal=true}});
 addEventListener('pointerup',()=>trigLocal=false);
 addEventListener('keydown',e=>{if($('scr').classList.contains('hide')||!G)return;if(e.key==='r')as(PL[0],doReload);if(e.key==='g')as(PL[0],nade);if(e.key>='1'&&e.key<='5')as(PL[0],()=>selectW(+e.key-1));if(e.key==='Enter')act()});
 $('soloBtn').onclick=()=>act();$('msg').addEventListener('click',e=>{if(e.target.closest('#mBtn'))act()});
-$('fsBtn').onclick=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():$('scr').requestFullscreen();p&&p.catch&&p.catch(()=>{})}catch(e){}};
-$('quitS').onclick=()=>{cancelAnimationFrame(raf);clearInterval(stTimer);try{grp&&grp.leave().catch(()=>{})}catch(e){}grp=null;G=null;show('menu')};
+$('fsBtn').onclick=()=>{try{if(document.fullscreenElement){const p=document.exitFullscreen();p&&p.catch&&p.catch(()=>{})}else if(isTouch)goLandscape();else{const p=$('scr').requestFullscreen();p&&p.catch&&p.catch(()=>{})}}catch(e){}};
+addEventListener('orientationchange',()=>setTimeout(()=>{if(!$('scr').classList.contains('hide'))resize()},300));
+$('quitS').onclick=()=>{try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}cancelAnimationFrame(raf);clearInterval(stTimer);try{grp&&grp.leave().catch(()=>{})}catch(e){}grp=null;G=null;show('menu')};
 
 /* ---------- CONTROLLER ---------- */
 let pg=null,pa={x:.5,y:.5},sens=1.6,drag=null,linked=0,linkT=0,lastPhase='',shots=0,myW=0,wLock=0,trigOn=false,tt=0,hbT=0,slot=-1;
@@ -608,7 +628,7 @@ function hudPad(m){const pl=m.pl||[],me=pl.find(p=>p.pid===pid);slot=me?me.i:-1;
  const bo=typeof m.boss==='number'&&m.boss>=0;$('bossRow').classList.toggle('hide',!bo);if(bo){$('bossN').textContent=m.bossn||'Boss';$('bossBar').style.width=clamp(m.boss*100,0,100)+'%'}
  if(me&&now()>wLock)myW=me.w;renderWeps(clamp(m.weps|0,1,5),myW);
  const lab={lobby:'Start game',clear:'Next level',over:'Retry level',win:'Play again'}[m.phase];$('actB').classList.toggle('hide',!lab);if(lab)$('actB').textContent=lab;$('tHint').classList.toggle('hide',!!lab||drag!=null);
- if(m.phase==='over'&&lastPhase!=='over')buzz([200,80,200]);if(m.phase==='boss'&&lastPhase!=='boss')buzz([80,60,80,60,200]);lastPhase=m.phase}
+ if(m.phase==='over'&&lastPhase!=='over')buzz([200,80,200]);if(m.phase==='boss'&&lastPhase!=='boss')buzz([80,60,80,60,200]);if((m.phase==='play'||m.phase==='boss')&&me)motionPopup();lastPhase=m.phase}
 track.addEventListener('pointerdown',e=>{if(e.target.closest('#actB'))return;track.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY};$('tHint').classList.add('hide')});
 track.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id||tiltOn)return;const r=track.getBoundingClientRect(),dx=(e.clientX-drag.x)/r.width,dy=(e.clientY-drag.y)/r.height;drag.x=e.clientX;drag.y=e.clientY;pa.x=clamp(pa.x+dx*sens,0,1);pa.y=clamp(pa.y+dy*sens,0,1);placeMini();sendAim()});
 const endDrag=e=>{if(drag&&e.pointerId===drag.id)drag=null};['pointerup','pointercancel','lostpointercapture'].forEach(t=>track.addEventListener(t,endDrag));
@@ -622,16 +642,32 @@ $('relB').addEventListener('pointerdown',e=>{e.preventDefault();pEmit('reload');
 $('actB').addEventListener('pointerdown',e=>e.stopPropagation());$('actB').addEventListener('click',()=>{audio();pEmit('act');buzz(20)});
 $('weps').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;e.preventDefault();myW=+b.dataset.i;wLock=now()+900;for(const x of $('weps').children)x.classList.toggle('on',x===b);pres({w:myW});pEmit('wep',{w:myW});buzz(10)});
 const SENS=[['Slow',1],['Mid',1.6],['Fast',2.4]];let sensI=1;$('sensB').onclick=()=>{sensI=(sensI+1)%3;sens=SENS[sensI][1];$('sensB').textContent=SENS[sensI][0]};
-let tiltOn=false,t0=null,tiltSeen=0,tiltChk=0;
-function onOri(e){if(e.alpha==null&&e.beta==null)return;tiltSeen=now();if(!t0){t0={a:e.alpha||0,b:e.beta||0};return}let da=(e.alpha||0)-t0.a;if(da>180)da-=360;if(da<-180)da+=360;const db=(e.beta||0)-t0.b;pa.x=clamp(.5-da/(32/sens*1.6),0,1);pa.y=clamp(.5-db/(26/sens*1.6),0,1);placeMini();sendAim()}
-$('tiltB').onclick=async()=>{const tb=$('tiltB');if(tiltOn){tiltOn=false;removeEventListener('deviceorientation',onOri);tb.classList.remove('on');tb.textContent='Tilt';return}
- try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')throw 0}}catch(e){tb.textContent='No tilt';return}
- tiltOn=true;t0=null;tiltSeen=0;addEventListener('deviceorientation',onOri);tb.classList.add('on');tb.textContent='Tilt on';$('tHint').innerHTML='Point at the screen<br>Tap here to re-centre';$('tHint').classList.remove('hide');clearTimeout(tiltChk);tiltChk=setTimeout(()=>{if(!tiltSeen){tiltOn=false;removeEventListener('deviceorientation',onOri);tb.classList.remove('on');tb.textContent='No tilt'}},1800)};
-track.addEventListener('click',e=>{if(tiltOn&&!e.target.closest('#actB')){t0=null;pa.x=.5;pa.y=.5;placeMini();sendAim()}});
+let tiltOn=false,t0=null,tiltSeen=0,tiltChk=0,motionAsked=false,tgt={x:.5,y:.5};
+let motionPref='on';try{motionPref=localStorage.getItem('ds_motion')||'on'}catch(e){}
+const needPerm=()=>!!(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function');
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function onOri(e){if(e.alpha==null&&e.beta==null)return;tiltSeen=now();if(!t0){t0={a:e.alpha||0,b:e.beta||0};return}let da=(e.alpha||0)-t0.a;if(da>180)da-=360;if(da<-180)da+=360;const db=(e.beta||0)-t0.b;tgt.x=clamp(.5-da/(32/sens*1.6),0,1);tgt.y=clamp(.5-db/(26/sens*1.6),0,1);pa.x+=(tgt.x-pa.x)*.45;pa.y+=(tgt.y-pa.y)*.45;placeMini();sendAim()}
+function tiltUI(){const tb=$('tiltB');tb.classList.toggle('on',tiltOn);tb.textContent=tiltOn?'Motion on':'Motion off'}
+function stopTilt(){tiltOn=false;removeEventListener('deviceorientation',onOri);clearTimeout(tiltChk);tiltUI()}
+async function startTilt(){if(tiltOn)return true;
+ if(!window.DeviceOrientationEvent){noMotion();return false}
+ try{if(isIOS&&needPerm()){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){noMotion('Motion access was not allowed. Drag on the pad to aim.');return false}}}catch(e){if(isIOS)return false}
+ tiltOn=true;t0=null;tiltSeen=0;addEventListener('deviceorientation',onOri);tiltUI();$('tHint').innerHTML='Point at the screen<br>Tap here to re-centre';$('tHint').classList.remove('hide');
+ clearTimeout(tiltChk);tiltChk=setTimeout(()=>{if(tiltOn&&!tiltSeen)noMotion()},2000);return true}
+function noMotion(msg){stopTilt();$('tiltB').textContent='No motion';const t=msg||"This phone doesn't share motion with the browser. Drag on the pad to aim.";$('tHint').textContent=t;$('tHint').classList.remove('hide');if(!$('mPop').classList.contains('hide')){$('mTxt').textContent=t;$('mOn').classList.add('hide');$('mOff').textContent='Got it'}}
+function motionPopup(){if(motionAsked)return;motionAsked=true;const pop=$('mPop');$('mOn').classList.remove('hide');
+ if(motionPref==='off'){$('mTxt').textContent='Motion aiming is off. Turn it on to aim by moving your phone, or keep dragging on the pad.';$('mOn').textContent='Turn motion on';$('mOff').textContent='Keep dragging'}
+ else if(isIOS&&needPerm()){$('mTxt').textContent='Aim by pointing the top of your phone at the screen and moving it. Tap below and allow motion access when your phone asks.';$('mOn').textContent='Use motion aiming';$('mOff').textContent='No thanks, drag to aim'}
+ else{startTilt();$('mTxt').textContent='Motion aiming is on. Point the top of your phone at the screen and move it to aim. Tap the aim pad any time to re-centre.';$('mOn').textContent='Keep motion on';$('mOff').textContent='Turn motion off and drag to aim'}
+ pop.classList.remove('hide')}
+$('mOn').onclick=async()=>{motionPref='on';try{localStorage.setItem('ds_motion','on')}catch(e){}const ok=await startTilt();if(ok)$('mPop').classList.add('hide')};
+$('mOff').onclick=()=>{if($('mOff').textContent!=='Got it'){motionPref='off';try{localStorage.setItem('ds_motion','off')}catch(e){}stopTilt()}$('mPop').classList.add('hide')};
+$('tiltB').onclick=async()=>{if(tiltOn){stopTilt();motionPref='off'}else{if(await startTilt())motionPref='on'}try{localStorage.setItem('ds_motion',motionPref)}catch(e){}};
+track.addEventListener('click',e=>{if(tiltOn&&!e.target.closest('#actB')){t0=null;pa.x=tgt.x=.5;pa.y=tgt.y=.5;placeMini();sendAim()}});
 $('joinBtn').onclick=joinPad;$('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')joinPad()});$('codeIn').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,4)});
 $('quitJ').onclick=()=>show('menu');
-$('quitP').onclick=()=>{trigUp();clearInterval(linkT);try{pg&&pg.leave().catch(()=>{})}catch(e){}pg=null;linked=0;showJoin();show('menu')};
-$('pickScreen').onclick=()=>{wake();startScreen()};loadAssets();
+$('quitP').onclick=()=>{trigUp();stopTilt();motionAsked=false;$('mPop').classList.add('hide');clearInterval(linkT);try{pg&&pg.leave().catch(()=>{})}catch(e){}pg=null;linked=0;showJoin();show('menu')};
+$('pickScreen').onclick=()=>{wake();goLandscape();startScreen()};loadAssets();
 let wl=null;function wake(){try{if('wakeLock' in navigator&&!wl)navigator.wakeLock.request('screen').then(l=>{wl=l;l.addEventListener('release',()=>{wl=null})}).catch(()=>{})}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('menu').classList.contains('hide'))wake()});
 const inClaude=!!(window.claude&&claude.use),standalone=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone;
