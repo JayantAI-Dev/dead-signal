@@ -106,14 +106,14 @@ h1{font:400 clamp(44px,11vw,84px)/1 Creepster,cursive;color:var(--grn);margin:0;
 .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .lvb{min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px}
 .lvb.on{border-color:var(--grn);color:var(--grn)}.lvb:disabled{opacity:.35;cursor:default}
-#msg{touch-action:pan-y;place-content:start center;padding:max(58px,env(safe-area-inset-top)) 14px 22px;background:radial-gradient(circle at 50% 0,#1a2a1f99,transparent 60%),#05080be0;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+#msg{touch-action:pan-y;place-content:start center;padding:max(58px,env(safe-area-inset-top)) 14px 22px;background:radial-gradient(circle at 50% 0,#1a2a1f,transparent 60%),#05080bf2}
 .deb{width:min(980px,100%);margin:auto;display:grid;gap:14px;text-align:left;animation:rise .45s ease-out}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 .deb h2{font:400 clamp(34px,6.4vw,62px)/1 Creepster,cursive;color:var(--org);text-align:center;margin:0;text-shadow:0 0 30px #ff5a2a55}
 .deb h2.win{color:var(--grn);text-shadow:0 0 30px #9be15d55}
 .tag{text-align:center;color:var(--mut);margin:-4px 0 0}
 .stars{display:flex;gap:8px;justify-content:center}.stars svg{width:34px;height:34px}
-.dgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
 @media(max-width:720px){.dgrid{grid-template-columns:minmax(0,1fr)}}
 .panel{background:#0e151bd9;border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:14px;align-content:start}
 .panel h3{margin:0;font-size:13px;color:var(--mut);font-weight:500}
@@ -137,7 +137,9 @@ h1{font:400 clamp(44px,11vw,84px)/1 Creepster,cursive;color:var(--grn);margin:0;
 .route i{flex:1;height:3px;background:#24313c;border-radius:2px}.route i.on{background:var(--grn)}
 .route span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:#141c24;border:2px solid #24313c;flex:none}
 .route span.done{background:var(--grn);color:#0b0f14;border-color:var(--grn)}.route span.now{border-color:var(--org);color:var(--org);box-shadow:0 0 12px #ff5a2a88}
-.prow{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px}.pn{display:flex;align-items:center;gap:8px}.pn b{color:var(--pc);font-size:17px}.mvp{background:#ffcf5a;color:#0b0f14;font-weight:700;font-size:12px;border-radius:6px;padding:1px 7px}.prow .stat.hi b{color:var(--pc)}
+.prow{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px}.pn{display:flex;align-items:center;gap:8px}.pn b{color:var(--pc);font-size:17px}.stats.s4{grid-template-columns:repeat(4,minmax(0,1fr))}.pmeta{margin-left:auto;font-size:12.5px;color:var(--mut)}
+@media (max-height:700px){.deb{gap:8px}.deb h2{font-size:clamp(30px,6vh,46px)}.panel{padding:12px;gap:10px}.stat{padding:6px 9px}.stat b{font-size:19px}.foe .pic{height:84px}.foe img{max-height:84px}.next{min-height:96px}.unlock .pic{height:84px}.stars svg{width:26px;height:26px}#msg{padding-top:max(44px,env(safe-area-inset-top))}}
+.mvp{background:#ffcf5a;color:#0b0f14;font-weight:700;font-size:12px;border-radius:6px;padding:1px 7px}.prow .stat.hi b{color:var(--pc)}
 .acts{display:grid;justify-items:center;gap:6px}.acts .btn{min-width:min(320px,100%)}.acts small{color:var(--mut);font-size:13px}
 .corner{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;display:flex;gap:8px;z-index:3}
 .corner button{min-height:40px;min-width:40px;border-radius:10px;border:1px solid #ffffff22;background:#0008;cursor:pointer;padding:0 10px}
@@ -270,7 +272,7 @@ const SPR={walker:{hy:.15,hx:.345},runner:{hy:.115,hx:.5},brute:{hy:.07,hx:.507}
 const GREAR={pistol:[209,288],shotgun:[399,321],smg:[386,249],rifle:[303,234],launcher:[517,429]};
 const GN=['pistol','shotgun','smg','rifle','launcher'],GT={"pistol": [15, 7], "shotgun": [215, 11], "smg": [280, 11], "rifle": [148, 11], "launcher": [147, 12]};
 const PH={tombstone:.55,cross:.7,deadtree:1.8,lamp:1.5,car:.7,streetlight:2.2,barrel:.5,hydrant:.4,pine:2.6,rock:.55,log:.38,sandbag:.5,crate:.5,tank:1.35,hazard:.5};
-const ASSETS=["bg_yard", "bg_city", "bg_forest", "bg_base", "bg_lab", "z_walker", "z_runner", "z_brute", "z_lord", "z_butcher", "z_queen", "z_jug", "z_zero", "g_pistol", "g_shotgun", "g_smg", "g_rifle", "g_launcher", "p_tombstone", "p_cross", "p_deadtree", "p_lamp", "p_car", "p_streetlight", "p_barrel", "p_hydrant", "p_pine", "p_rock", "p_log", "p_sandbag", "p_crate", "p_tank", "p_hazard", "f_crate", "f_health", "f_grenade", "f_ammo", "f_muzzle", "f_boom", "f_acid", "f_splat"],IMG={};let aLoaded=0,BG=null,fx=[];
+const ASSETS=["bg_yard", "bg_city", "bg_forest", "bg_base", "bg_lab", "z_walker", "z_runner", "z_brute", "z_lord", "z_butcher", "z_queen", "z_jug", "z_zero", "g_pistol", "g_shotgun", "g_smg", "g_rifle", "g_launcher", "g_pistol_b", "g_shotgun_b", "g_smg_b", "g_rifle_b", "g_launcher_b", "p_tombstone", "p_cross", "p_deadtree", "p_lamp", "p_car", "p_streetlight", "p_barrel", "p_hydrant", "p_pine", "p_rock", "p_log", "p_sandbag", "p_crate", "p_tank", "p_hazard", "f_crate", "f_health", "f_grenade", "f_ammo", "f_muzzle", "f_boom", "f_acid", "f_splat"],IMG={};let aLoaded=0,BG=null,fx=[];
 function loadAssets(){if(loadAssets.done)return;loadAssets.done=1;const done=()=>{aLoaded++;const e=document.getElementById('aProg');if(e)e.textContent=aLoaded<ASSETS.length?`Loading art ${aLoaded}/${ASSETS.length}…`:'';if(aLoaded===ASSETS.length&&W){resize();buildWorld()}};for(const n of ASSETS){const im=new Image();im.onload=()=>{IMG[n]=im;done()};im.onerror=done;im.src='assets/'+n+'.webp'}}
 const TC=new Map();function tint(n,col){const k=n+col;let c=TC.get(k);if(!c){const im=IMG[n];c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle=col;g.fillRect(0,0,c.width,c.height);TC.set(k,c)}return c}
 const RIG={
@@ -441,7 +443,7 @@ function drawZV(z,b,f,dy){const h=b.h,x=b.x,y=b.y,sw=Math.sin(z.ph),c=cx,hit=z.h
 function metal(c,u,a,b){const g=c.createLinearGradient(-u*.1,0,u*.1,0);g.addColorStop(0,b);g.addColorStop(.45,a);g.addColorStop(1,b);return g}
 function hand(c,x,y,r){c.fillStyle='#c89a78';c.beginPath();c.ellipse(x,y,r,r*1.15,0,0,TAU);c.fill();c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.ellipse(x+r*.3,y+r*.2,r*.6,r*.8,0,0,TAU);c.fill()}
 function sleeve(c,u,y0,w){c.fillStyle='#202a22';c.beginPath();c.moveTo(-w,u*.2);c.lineTo(w,u*.2);c.lineTo(w*.7,y0);c.lineTo(-w*.7,y0);c.fill();c.fillStyle='#2e3a30';c.fillRect(-w*.7,y0-u*.02,w*1.4,u*.04)}
-function drawGun(){const n=GN[G.w],im=IMG['g_'+n];if(!im)return drawGunV();const mir=cur.i===1,MX=x=>mir?W-x:x;
+function drawGun(){const n=GN[G.w],im=(cur.i===1&&IMG['g_'+n+'_b'])||IMG['g_'+n];if(!im)return drawGunV();const mir=two()&&cur.i===0,MX=x=>mir?W-x:x;
  const gh=Math.min(H*(two()?.5:.62),W*(two()?.4:.56)*im.height/im.width),sc=gh/im.height,T=GT[n],Rr=GREAR[n],ax=MX(cur.aim.x*W),ay=cur.aim.y*H;
  const bdx=T[0]-Rr[0],bdy=T[1]-Rr[1],a0=Math.atan2(bdy,bdx),blen=Math.hypot(bdx,bdy)*sc;
  const dn=cur.swapT>0?Math.sin(cur.swapT/.22*Math.PI)*gh*.4:0,rl=G.rel>0?Math.sin(clamp(1-G.rel/WP[G.w].rel,0,1)*Math.PI)*gh*.35:0,sw=Math.sin(now()/600+cur.i*2)*gh*.006;
@@ -489,8 +491,8 @@ function msg(kind){const lv=G.lv,ps=actP(),tp=ps.reduce((a,p)=>a+p.pel,0),th=ps.
  const foe=kind!=='over'?`<div class="foe"><div class="pic"><img src="assets/z_${B.kind}.webp" alt=""><span class="stamp">DEFEATED</span></div><div><h3>Boss</h3><b>${B.n}</b><p>${L.n} · ${L.sub}</p></div></div>`:
   `<div class="foe"><div class="pic"><img src="assets/z_${G.boss?B.kind:'walker'}.webp" alt="" style="filter:none"></div><div><h3>Killed by</h3><b>${G.boss?B.n:'The horde'}</b><p>Health hit zero at ${L.n}.</p></div></div>`;
  const mvp=ps.length>1?(ps[0].score>=ps[1].score?ps[0]:ps[1]):null;
- const prow=p=>{const a=p.pel?Math.round(100*p.pelHit/p.pel):0;return`<div class="prow" style="--pc:${p.col}"><div class="pn"><b>${p.name}</b>${mvp===p?'<span class="mvp">MVP</span>':''}</div><div class="stats">${st(p.score.toLocaleString(),'Score',1)}${st(p.kills,'Kills')}${st(p.heads,'Headshots')}${st(a+'%','Accuracy')}${st('×'+p.best,'Best combo')}${st(p.run.toLocaleString(),'Run total')}</div></div>`};
- const stats=`<div class="stats">${st((G.score-(G.lvScore||0)).toLocaleString(),ps.length>1?'Team score':'Level score',1)}${st(G.kills,'Kills')}${st(G.heads,'Headshots')}${st(acc+'%','Accuracy')}${st(fmtT(secs),'Time')}${st(Math.max(0,G.hp),'Health left')}</div>${ps.length>1?ps.map(prow).join(''):''}`;
+ const prow=p=>{const a=p.pel?Math.round(100*p.pelHit/p.pel):0;return`<div class="prow" style="--pc:${p.col}"><div class="pn"><b>${p.name}</b>${mvp===p?'<span class="mvp">MVP</span>':''}<span class="pmeta">Best combo ×${p.best} · run total ${p.run.toLocaleString()}</span></div><div class="stats s4">${st(p.score.toLocaleString(),'Score',1)}${st(p.kills,'Kills')}${st(p.heads,'Headshots')}${st(a+'%','Accuracy')}</div></div>`};
+ const stats=ps.length>1?`<div class="stats">${st((G.score-(G.lvScore||0)).toLocaleString(),'Team score',1)}${st(fmtT(secs),'Time')}${st(Math.max(0,G.hp),'Health left')}</div>${ps.map(prow).join('')}`:`<div class="stats">${st((G.score-(G.lvScore||0)).toLocaleString(),'Level score',1)}${st(G.kills,'Kills')}${st(G.heads,'Headshots')}${st(acc+'%','Accuracy')}${st(fmtT(secs),'Time')}${st(Math.max(0,G.hp),'Health left')}</div>`;
  let right='';
  if(kind==='clear'){const n=lv+1,w=WP[n],nl=LV[n],dmg=Math.min(1,w.dmg*w.pel/7),rate=Math.min(1,w.rate/11),mag=Math.min(1,w.mag/36);
   right=`<div class="panel"><h3>New gun unlocked</h3><div class="unlock"><div class="pic"><img src="assets/g_${GN[n]}.webp" alt=""></div><div><b>${w.n}</b><div class="meter">Damage<i><b style="width:${dmg*100}%"></b></i></div><div class="meter">Fire rate<i><b style="width:${rate*100}%"></b></i></div><div class="meter">Magazine<i><b style="width:${mag*100}%"></b></i></div></div></div>
@@ -501,7 +503,9 @@ function msg(kind){const lv=G.lv,ps=actP(),tp=ps.reduce((a,p)=>a+p.pel,0),th=ps.
  $('deb').innerHTML=`<h2 class="${kind==='over'?'':'win'}">${title}</h2><p class="tag">${tag}</p>${kind!=='over'?`<div class="stars">${star(stars>0)}${star(stars>1)}${star(stars>2)}</div>`:''}
   <div class="dgrid"><div class="panel">${foe}${stats}</div>${right}</div>
   <div class="acts"><button class="btn" id="mBtn">${btn}</button><small>Or press the green button on the controller.</small></div>`;
- $('msg').scrollTop=0;$('msg').classList.remove('hide');setTimeout(()=>{const b=$('mBtn');b&&b.focus()},60)}
+ $('msg').scrollTop=0;$('msg').classList.remove('hide');fitDeb();setTimeout(()=>{fitDeb();const b=$('mBtn');b&&b.focus({preventScroll:true})},80)}
+function fitDeb(){const m=$('msg'),d=$('deb');if(!m||!d||m.classList.contains('hide'))return;const zs='zoom' in d.style;d.style.zoom='';d.style.transform='';const cs=getComputedStyle(m),avail=m.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-4,h=d.scrollHeight;if(h>avail&&avail>200){const k=Math.max(.5,avail/h);if(zs)d.style.zoom=k;else{d.style.transformOrigin='top center';d.style.transform=`scale(${k})`}}}
+addEventListener('resize',()=>fitDeb());
 function act(){audio();if(!G||G.phase==='lobby'||G.phase==='win'){G=null;PL.forEach(p=>p.run=0);startLevel(selLv);return}if(G.phase==='clear')startLevel(G.lv+1);else if(G.phase==='over')startLevel(G.lv);else doReload()}
 function selectW(i){if(!G||i<0||i>G.lv||i===G.w)return;G.w=i;G.rel=0;G.queue=0;cur.swapT=.22;sfx.swap();send()}
 function pull(){if(!G)return;G.queue=Math.min(2,G.queue+1)}
