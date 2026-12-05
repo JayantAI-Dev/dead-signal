@@ -30,28 +30,68 @@ button,input{font:inherit;color:inherit}
 </style></head><body>
 
 <style>
-#menu{position:fixed;inset:0;overflow:auto;touch-action:pan-y;padding:max(5vw,18px);display:grid;place-content:center;gap:22px;background:radial-gradient(circle at 70% 10%,#1d2c22 0,transparent 55%),var(--bg)}
-h1{font:400 clamp(44px,11vw,84px)/1 Creepster,cursive;color:var(--grn);margin:0;text-shadow:0 0 24px #9be15d55;letter-spacing:.02em}
-.sub{color:var(--mut);margin:6px 0 0;max-width:34em}
-.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;max-width:760px}
-.role{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:left;cursor:pointer;min-height:44px;display:grid;gap:6px}
-.role:hover,.role:focus-visible{border-color:var(--grn);outline:none}
-.role b{font-size:22px}.role span{color:var(--mut);font-size:14px}
-.role svg{width:44px;height:44px}
-.steps{color:var(--mut);font-size:14px;max-width:640px;margin:0;padding-left:1.2em}
+#menu{position:fixed;inset:0;overflow:auto;touch-action:pan-y;background:#05080b;isolation:isolate}
+#menu .mbg{position:fixed;inset:0;z-index:-2;background:url(assets/bg_city.webp) center/cover;opacity:.42;transform:scale(1.06);animation:mDrift 30s ease-in-out infinite alternate}
+#menu::before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,#05080b 0,#05080be8 38%,#05080b70 70%,#05080b40),linear-gradient(transparent 50%,#05080b 96%),radial-gradient(circle at 18% 22%,#9be15d1c,transparent 45%)}
+#menu .fog{position:fixed;left:-20%;right:-20%;bottom:-6%;height:42%;z-index:-1;background:radial-gradient(ellipse at 30% 70%,#b8d6c218,transparent 60%),radial-gradient(ellipse at 75% 80%,#b8d6c214,transparent 55%);animation:mFog 18s linear infinite alternate;pointer-events:none}
+#menu .horde{position:fixed;right:-4vw;bottom:0;height:min(74vh,680px);width:min(46vw,640px);z-index:-1;pointer-events:none}
+#menu .horde img{position:absolute;bottom:0;filter:drop-shadow(0 0 30px #000) brightness(.72) saturate(.9);-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+#menu .horde .z1{height:100%;right:14%;animation:mSway 5s ease-in-out infinite}
+#menu .horde .z2{height:72%;right:52%;opacity:.75;animation:mSway 6s ease-in-out -2s infinite;filter:drop-shadow(0 0 30px #000) brightness(.5) blur(.6px)}
+#menu .horde .z3{height:62%;right:-6%;opacity:.6;animation:mSway 7s ease-in-out -4s infinite;filter:drop-shadow(0 0 30px #000) brightness(.42) blur(1px)}
+@keyframes mDrift{to{transform:scale(1.14) translate(-1.5%,-1%)}}
+@keyframes mFog{to{transform:translateX(12%)}}
+@keyframes mSway{50%{transform:translateY(-1.2%) rotate(.8deg)}}
+.mwrap{min-height:100%;max-width:1180px;margin:0 auto;padding:max(4vh,22px) max(5vw,18px) max(4vh,22px);display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3.2vh,30px)}
+.mtag{display:inline-flex;align-items:center;gap:8px;font:700 12px/1 'Chakra Petch',system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--grn)}
+.mtag i{width:8px;height:8px;border-radius:50%;background:#ff5a2a;box-shadow:0 0 12px #ff5a2a;animation:mBlink 1.6s steps(2) infinite}
+@keyframes mBlink{50%{opacity:.2}}
+#menu h1{font:400 clamp(56px,11vw,128px)/.92 Creepster,cursive;color:var(--grn);margin:10px 0 0;letter-spacing:.02em;text-shadow:0 0 34px #9be15d66,0 4px 0 #2b4a1a;animation:mFlick 6s infinite}
+@keyframes mFlick{0%,92%,100%{opacity:1}93%{opacity:.55}94%{opacity:1}96%{opacity:.7}}
+.sub{color:#c9d6cc;margin:14px 0 0;max-width:30em;font-size:clamp(15px,1.5vw,18px);line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid #ffffff1a;border-radius:999px;background:#0c1217b0;backdrop-filter:blur(6px);font-size:13px;color:#dfe8e0}
+.chips b{color:var(--grn);font-size:15px}
+.roles{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;max-width:980px}
+.role{position:relative;overflow:hidden;background:linear-gradient(160deg,#141d25e6,#0b1116e6);backdrop-filter:blur(8px);border:1px solid #ffffff14;border-radius:20px;padding:20px 20px 18px;text-align:left;cursor:pointer;min-height:44px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto;column-gap:14px;row-gap:6px;align-content:start;color:var(--ink);transition:transform .18s,border-color .18s,box-shadow .18s}
+.role::after{content:'';position:absolute;inset:auto -30% -60% auto;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#9be15d26,transparent 65%);opacity:0;transition:opacity .25s}
+.role:hover,.role:focus-visible{border-color:#9be15d99;outline:none;transform:translateY(-3px);box-shadow:0 14px 40px #0008,0 0 0 1px #9be15d40}
+.role:hover::after,.role:focus-visible::after{opacity:1}
+.role .ic{grid-row:1/3;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#9be15d14;border:1px solid #9be15d33}
+.role svg{width:30px;height:30px}
+.role b{font:700 21px/1.15 'Chakra Petch',system-ui,sans-serif;align-self:end}
+.role span{color:var(--mut);font-size:14px;line-height:1.45}
+.role .go{grid-column:1/-1;margin-top:10px;display:flex;align-items:center;justify-content:space-between;font:700 13px/1 'Chakra Petch',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--grn)}
+.role .go svg{width:18px;height:18px;transition:transform .18s}
+.role:hover .go svg,.role:focus-visible .go svg{transform:translateX(4px)}
+.role.pri{background:linear-gradient(150deg,#1f3a1ee6,#0d1a10e6);border-color:#9be15d55}
+.role.pri .ic{background:#9be15d;border-color:#9be15d}.role.pri .ic svg{stroke:#0a1406}
+.role.pri .go{color:#0a1406;background:var(--grn);margin:12px -4px -2px;padding:12px 14px;border-radius:12px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:980px;counter-reset:st}
+.steps li{counter-increment:st;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:#0b1116b8;border:1px solid #ffffff0f;color:#aebcb2;font-size:13.5px;line-height:1.45}
+.steps li::before{content:counter(st);flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:#ff5a2a1f;color:#ff7a4a;font:700 14px/1 'Chakra Petch',system-ui,sans-serif;border:1px solid #ff5a2a44}
+.steps li b{color:var(--ink);font-weight:600}
 .err{color:var(--org);font-size:14px}
-.inst{display:flex;gap:12px;align-items:center;flex-wrap:wrap;max-width:640px;color:var(--mut);font-size:14px}.inst .btn{justify-self:start}
+.inst{display:flex;gap:12px;align-items:center;flex-wrap:wrap;max-width:980px;color:var(--mut);font-size:14px}.inst .btn{justify-self:start}
+@media (max-width:860px){.roles{grid-template-columns:1fr 1fr}.role.pri{grid-column:1/-1}.steps{grid-template-columns:1fr}#menu .horde{opacity:.45;width:80vw}}
+@media (max-width:520px){.roles{grid-template-columns:1fr}.role .go{display:none}.role.pri .go{display:flex}#menu::before{background:linear-gradient(#05080b99,#05080bee 55%,#05080b)}}
+@media (orientation:landscape) and (max-height:520px){.mwrap{justify-content:flex-start;gap:14px}.roles{grid-template-columns:repeat(3,1fr)}.role.pri{grid-column:auto}.role{padding:14px}.role .ic{width:42px;height:42px}.role b{font-size:18px}.role span{font-size:12.5px}.chips{margin-top:10px}.sub{margin-top:8px}.steps{display:none}#menu h1{font-size:56px}.role .go{display:none}.role.pri .go{display:flex}}
+@media (prefers-reduced-motion:reduce){#menu *,#menu .mbg{animation:none!important}}
 </style>
 <section id="menu">
-  <div><h1>Dead Signal</h1><p class="sub">Five places, five bosses, five guns. One phone is the screen (cast it to a projector), the other is your gun. Hold the line — they come straight at you.</p></div>
+  <div class="mbg"></div><div class="horde" aria-hidden="true"><img class="z2" src="assets/z_runner.webp" alt=""><img class="z1" src="assets/z_queen.webp" alt=""><img class="z3" src="assets/z_walker.webp" alt=""></div><div class="fog"></div>
+  <div class="mwrap">
+  <div><span class="mtag"><i></i>Signal lost · survivors needed</span><h1>Dead Signal</h1><p class="sub">The big screen is the world. Your phone is the gun. Hold the line as the horde comes straight at you — alone or with a friend.</p>
+  <div class="chips"><span><b>5</b>places</span><span><b>5</b>bosses</span><span><b>5</b>guns</span><span><b>1–2</b>players</span><span>Phone motion aim</span></div></div>
   <div class="roles">
-    <button class="role" id="pickScreen"><svg viewBox="0 0 44 44" fill="none" stroke="#9be15d" stroke-width="2.5"><rect x="4" y="9" width="36" height="22" rx="3"/><path d="M15 37h14M22 31v6"/><circle cx="22" cy="20" r="5" stroke="#ff5a2a"/></svg><b>Screen</b><span>Shows the world and a room code. Put this one on the projector.</span></button>
-    <button class="role" id="pickTV"><svg viewBox="0 0 44 44" fill="none" stroke="#9be15d" stroke-width="2.5"><rect x="3" y="8" width="38" height="24" rx="3"/><path d="M14 38h16"/><path d="M17 20l4 3 6-6" stroke="#ff5a2a"/></svg><b>TV console</b><span>Open this on a smart TV or laptop. Choose games with the remote; phones join by scanning a QR code.</span></button>
-    <button class="role" id="pickPad"><svg viewBox="0 0 44 44" fill="none" stroke="#9be15d" stroke-width="2.5"><rect x="12" y="4" width="20" height="36" rx="4"/><circle cx="22" cy="28" r="5" fill="#ff5a2a" stroke="none"/><path d="M17 12h10"/></svg><b>Controller</b><span>Drag to aim, hold the trigger, swap guns.</span></button>
+    <button class="role pri" id="pickScreen"><span class="ic"><svg viewBox="0 0 44 44" fill="none" stroke="#9be15d" stroke-width="3"><rect x="4" y="9" width="36" height="22" rx="3"/><path d="M15 37h14M22 31v6"/><circle cx="22" cy="20" r="5"/></svg></span><b>Screen</b><span>Shows the game and a room code. Put this on the projector or a big screen.</span><span class="go">Start the game<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+    <button class="role" id="pickPad"><span class="ic"><svg viewBox="0 0 44 44" fill="none" stroke="#9be15d" stroke-width="3"><rect x="12" y="4" width="20" height="36" rx="4"/><circle cx="22" cy="28" r="5" fill="#ff5a2a" stroke="none"/><path d="M17 12h10"/></svg></span><b>Controller</b><span>Turn this phone into your gun. Aim, shoot, swap weapons.</span><span class="go">Join a game<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+    <button class="role" id="pickTV"><span class="ic"><svg viewBox="0 0 44 44" fill="none" stroke="#9be15d" stroke-width="3"><rect x="3" y="8" width="38" height="24" rx="3"/><path d="M14 38h16"/><path d="M17 20l4 3 6-6" stroke="#ff5a2a"/></svg></span><b>TV console</b><span>For smart TVs and laptops. Pick games with the remote; phones join with a QR code.</span><span class="go">Open console<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
   </div>
-  <ol class="steps"><li>Open this page on the big screen and on one or two phones.</li><li>Big screen → Screen. Each phone → Controller, then type the 4-letter code. The first phone is Player 1, the second is Player 2.</li><li>Press Start. Headshots do triple damage. Shoot falling supply crates for health and grenades.</li></ol>
+  <ol class="steps"><li><span>Open this page on the <b>big screen</b> and on <b>one or two phones</b>.</span></li><li><span>Big screen → <b>Screen</b>. Each phone → <b>Controller</b> + the 4-letter code. First phone is Player 1.</span></li><li><span>Press <b>Start</b>. Headshots do triple damage. Shoot falling crates for health and grenades.</span></li></ol>
   <div class="inst hide" id="instBox"><button class="btn" id="instBtn">Install the app</button><span id="instTxt">Plays full screen and keeps working on weak Wi-Fi.</span></div>
   <p class="err hide" id="noRoom">The phone link couldn't load, so the controller can't connect. You can still play solo on the Screen with touch or mouse.</p>
+  </div>
 </section>
 
 <style>
