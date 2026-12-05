@@ -184,7 +184,7 @@ h1{font:400 clamp(44px,11vw,84px)/1 Creepster,cursive;color:var(--grn);margin:0;
     <div class="mpop hide" id="mPop" role="dialog" aria-modal="true" aria-labelledby="mTitle2"><div class="mcard">
       <div class="mpic"><svg viewBox="0 0 120 90" fill="none"><g class="mphone"><rect x="44" y="14" width="32" height="60" rx="6" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="62" r="4" fill="currentColor"/></g><path d="M22 45a38 38 0 0 1 8-20M98 45a38 38 0 0 0-8-20" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M26 22l4 3-5 2M94 22l-4 3 5 2" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/></svg></div>
       <h3 id="mTitle2">Aim by moving your phone</h3>
-      <p id="mTxt">Motion aiming is on. Point the top of your phone at the screen and move it to aim. Tap the aim pad any time to re-centre.</p>
+      <p id="mTxt">Motion aiming is on. Point the top of your phone at the screen and move it to aim. If the crosshair drifts, tap the aim pad to re-centre.</p>
       <button class="btn" id="mOn">Keep motion on</button>
       <button class="btn ghost" id="mOff">Turn motion off and drag to aim</button>
     </div></div>
@@ -630,7 +630,7 @@ function hudPad(m){const pl=m.pl||[],me=pl.find(p=>p.pid===pid);slot=me?me.i:-1;
  const lab={lobby:'Start game',clear:'Next level',over:'Retry level',win:'Play again'}[m.phase];$('actB').classList.toggle('hide',!lab);if(lab)$('actB').textContent=lab;$('tHint').classList.toggle('hide',!!lab||drag!=null);
  if(m.phase==='over'&&lastPhase!=='over')buzz([200,80,200]);if(m.phase==='boss'&&lastPhase!=='boss')buzz([80,60,80,60,200]);if((m.phase==='play'||m.phase==='boss')&&me)motionPopup();lastPhase=m.phase}
 track.addEventListener('pointerdown',e=>{if(e.target.closest('#actB'))return;track.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY};$('tHint').classList.add('hide')});
-track.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id||tiltOn)return;const r=track.getBoundingClientRect(),dx=(e.clientX-drag.x)/r.width,dy=(e.clientY-drag.y)/r.height;drag.x=e.clientX;drag.y=e.clientY;pa.x=clamp(pa.x+dx*sens,0,1);pa.y=clamp(pa.y+dy*sens,0,1);placeMini();sendAim()});
+track.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const r=track.getBoundingClientRect(),dx=(e.clientX-drag.x)/r.width,dy=(e.clientY-drag.y)/r.height;drag.x=e.clientX;drag.y=e.clientY;dragMoved+=Math.abs(dx)+Math.abs(dy);if(tiltOn){offX=clamp(offX+dx*sens,-.5,.5);offY=clamp(offY+dy*sens,-.5,.5);return}pa.x=clamp(pa.x+dx*sens,0,1);pa.y=clamp(pa.y+dy*sens,0,1);placeMini();sendAim()});
 const endDrag=e=>{if(drag&&e.pointerId===drag.id)drag=null};['pointerup','pointercancel','lostpointercapture'].forEach(t=>track.addEventListener(t,endDrag));
 function trigDown(e){e.preventDefault();if(trigOn)return;trigOn=true;fb.classList.add('down');shots++;tt++;pres({shots,trig:true,tt});clearInterval(hbT);hbT=setInterval(()=>{if(!trigOn){clearInterval(hbT);return}tt++;pres({trig:true,tt})},150);buzz(15);try{fb.setPointerCapture(e.pointerId)}catch(x){}}
 function trigUp(){if(!trigOn)return;trigOn=false;fb.classList.remove('down');clearInterval(hbT);pres({trig:false});pEmit('trig',{on:false})}
@@ -646,24 +646,35 @@ let tiltOn=false,t0=null,tiltSeen=0,tiltChk=0,motionAsked=false,tgt={x:.5,y:.5};
 let motionPref='on';try{motionPref=localStorage.getItem('ds_motion')||'on'}catch(e){}
 const needPerm=()=>!!(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function');
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-function onOri(e){if(e.alpha==null&&e.beta==null)return;tiltSeen=now();if(!t0){t0={a:e.alpha||0,b:e.beta||0};return}let da=(e.alpha||0)-t0.a;if(da>180)da-=360;if(da<-180)da+=360;const db=(e.beta||0)-t0.b;tgt.x=clamp(.5-da/(32/sens*1.6),0,1);tgt.y=clamp(.5-db/(26/sens*1.6),0,1);pa.x+=(tgt.x-pa.x)*.45;pa.y+=(tgt.y-pa.y)*.45;placeMini();sendAim()}
+const D2R=Math.PI/180;let offX=0,offY=0,dragMoved=0;
+function scrAngle(){const a=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(typeof window.orientation==='number'?window.orientation:0);return((a%360)+360)%360}
+function pointDir(al,be,ga){const cA=Math.cos(al*D2R),sA=Math.sin(al*D2R),cB=Math.cos(be*D2R),sB=Math.sin(be*D2R),cG=Math.cos(ga*D2R),sG=Math.sin(ga*D2R);
+ const X=[cA*cG-sA*sG*sB,sA*cG+cA*sG*sB,-sG*cB],Y=[-sA*cB,cA*cB,sB],th=scrAngle()*D2R,u=-Math.sin(th),v=Math.cos(th);
+ const P=[u*X[0]+v*Y[0],u*X[1]+v*Y[1],u*X[2]+v*Y[2]],n=Math.hypot(P[0],P[1],P[2])||1;
+ return{yaw:Math.atan2(P[0],P[1])/D2R,pitch:Math.asin(clamp(P[2]/n,-1,1))/D2R,flat:Math.hypot(P[0],P[1])/n}}
+function onOri(e){if(e.alpha==null||e.beta==null||e.gamma==null)return;tiltSeen=now();const d=pointDir(e.alpha,e.beta,e.gamma);
+ if(!t0){t0={yaw:d.yaw,pitch:d.pitch,ang:scrAngle()};offX=offY=0;return}
+ if(t0.ang!==scrAngle()){t0={yaw:d.yaw,pitch:d.pitch,ang:scrAngle()};return}
+ let dy=d.yaw-t0.yaw;if(dy>180)dy-=360;if(dy<-180)dy+=360;if(d.flat<.25)dy=0;const dp=d.pitch-t0.pitch,k=sens/1.6;
+ tgt.x=clamp(.5+offX+dy/(40/k),0,1);tgt.y=clamp(.5+offY-dp/(30/k),0,1);pa.x+=(tgt.x-pa.x)*.4;pa.y+=(tgt.y-pa.y)*.4;placeMini();sendAim()}
 function tiltUI(){const tb=$('tiltB');tb.classList.toggle('on',tiltOn);tb.textContent=tiltOn?'Motion on':'Motion off'}
 function stopTilt(){tiltOn=false;removeEventListener('deviceorientation',onOri);clearTimeout(tiltChk);tiltUI()}
 async function startTilt(){if(tiltOn)return true;
  if(!window.DeviceOrientationEvent){noMotion();return false}
  try{if(isIOS&&needPerm()){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted'){noMotion('Motion access was not allowed. Drag on the pad to aim.');return false}}}catch(e){if(isIOS)return false}
- tiltOn=true;t0=null;tiltSeen=0;addEventListener('deviceorientation',onOri);tiltUI();$('tHint').innerHTML='Point at the screen<br>Tap here to re-centre';$('tHint').classList.remove('hide');
+ tiltOn=true;t0=null;tiltSeen=0;addEventListener('deviceorientation',onOri);tiltUI();$('tHint').innerHTML='Point the top of your phone at the screen<br>Tap here to re-centre · drag to nudge';$('tHint').classList.remove('hide');
  clearTimeout(tiltChk);tiltChk=setTimeout(()=>{if(tiltOn&&!tiltSeen)noMotion()},2000);return true}
 function noMotion(msg){stopTilt();$('tiltB').textContent='No motion';const t=msg||"This phone doesn't share motion with the browser. Drag on the pad to aim.";$('tHint').textContent=t;$('tHint').classList.remove('hide');if(!$('mPop').classList.contains('hide')){$('mTxt').textContent=t;$('mOn').classList.add('hide');$('mOff').textContent='Got it'}}
 function motionPopup(){if(motionAsked)return;motionAsked=true;const pop=$('mPop');$('mOn').classList.remove('hide');
  if(motionPref==='off'){$('mTxt').textContent='Motion aiming is off. Turn it on to aim by moving your phone, or keep dragging on the pad.';$('mOn').textContent='Turn motion on';$('mOff').textContent='Keep dragging'}
  else if(isIOS&&needPerm()){$('mTxt').textContent='Aim by pointing the top of your phone at the screen and moving it. Tap below and allow motion access when your phone asks.';$('mOn').textContent='Use motion aiming';$('mOff').textContent='No thanks, drag to aim'}
- else{startTilt();$('mTxt').textContent='Motion aiming is on. Point the top of your phone at the screen and move it to aim. Tap the aim pad any time to re-centre.';$('mOn').textContent='Keep motion on';$('mOff').textContent='Turn motion off and drag to aim'}
+ else{startTilt();$('mTxt').textContent='Motion aiming is on. Point the top of your phone at the screen and move it to aim. If the crosshair drifts, tap the aim pad to re-centre.';$('mOn').textContent='Keep motion on';$('mOff').textContent='Turn motion off and drag to aim'}
  pop.classList.remove('hide')}
 $('mOn').onclick=async()=>{motionPref='on';try{localStorage.setItem('ds_motion','on')}catch(e){}const ok=await startTilt();if(ok)$('mPop').classList.add('hide')};
 $('mOff').onclick=()=>{if($('mOff').textContent!=='Got it'){motionPref='off';try{localStorage.setItem('ds_motion','off')}catch(e){}stopTilt()}$('mPop').classList.add('hide')};
 $('tiltB').onclick=async()=>{if(tiltOn){stopTilt();motionPref='off'}else{if(await startTilt())motionPref='on'}try{localStorage.setItem('ds_motion',motionPref)}catch(e){}};
-track.addEventListener('click',e=>{if(tiltOn&&!e.target.closest('#actB')){t0=null;pa.x=tgt.x=.5;pa.y=tgt.y=.5;placeMini();sendAim()}});
+track.addEventListener('pointerdown',()=>{dragMoved=0},true);
+track.addEventListener('click',e=>{if(tiltOn&&!e.target.closest('#actB')&&dragMoved<.02){t0=null;offX=offY=0;pa.x=tgt.x=.5;pa.y=tgt.y=.5;placeMini();sendAim()}});
 $('joinBtn').onclick=joinPad;$('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')joinPad()});$('codeIn').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,4)});
 $('quitJ').onclick=()=>show('menu');
 $('quitP').onclick=()=>{trigUp();stopTilt();motionAsked=false;$('mPop').classList.add('hide');clearInterval(linkT);try{pg&&pg.leave().catch(()=>{})}catch(e){}pg=null;linked=0;showJoin();show('menu')};
