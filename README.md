@@ -39,3 +39,8 @@ The phones link directly with WebRTC through the free [PeerJS](https://peerjs.co
 ## Host it yourself
 
 Any static host works. For GitHub Pages: push this folder to a repository, then **Settings → Pages → Deploy from a branch → `main` / root**.
+
+
+## Box Cricket
+
+A second game in the same console: rooftop box cricket under floodlights. Open `cricket/` on the big screen, then on each phone choose Controller and enter the code (or scan the QR). Swing the phone like a bat to hit; drag the target and press Bowl (or flick the phone) to bowl. Modes: vs computer, 2 players, chase. Only straight hits score boundaries: in the air is six, along the ground is four.

@@ -62,6 +62,7 @@ button,input{font:inherit;color:inherit}
 #menu h1{font:400 clamp(56px,11vw,128px)/.92 Creepster,cursive;color:var(--grn);margin:10px 0 0;letter-spacing:.02em;text-shadow:0 0 34px #9be15d66,0 4px 0 #2b4a1a;animation:mFlick 6s infinite}
 @keyframes mFlick{0%,92%,100%{opacity:1}93%{opacity:.55}94%{opacity:1}96%{opacity:.7}}
 .sub{color:#c9d6cc;margin:14px 0 0;max-width:30em;font-size:clamp(15px,1.5vw,18px);line-height:1.55}
+.newg{display:inline-flex;gap:10px;align-items:center;margin-top:14px;padding:9px 14px 9px 9px;border-radius:999px;background:#c8ff3d14;border:1px solid #c8ff3d55;color:#e8f6c8;text-decoration:none;font-size:14px}.newg b{background:#c8ff3d;color:#0b1204;border-radius:999px;padding:3px 9px;font-size:12px;text-transform:uppercase;letter-spacing:.06em}.newg:hover{border-color:#c8ff3d}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .chips span{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid #ffffff1a;border-radius:999px;background:#0c1217b0;backdrop-filter:blur(6px);font-size:13px;color:#dfe8e0}
 .chips b{color:var(--grn);font-size:15px}
@@ -95,7 +96,7 @@ button,input{font:inherit;color:inherit}
   <div class="mbg"></div><div class="horde" aria-hidden="true"><img class="z2" src="assets/z_butcher.webp" alt=""><img class="z1" src="assets/z_lord.webp" alt=""><img class="z3" src="assets/z_runner.webp" alt=""></div><div class="fog"></div>
   <div class="mwrap">
   <div><span class="mtag"><i></i>Signal lost · survivors needed</span><h1>Dead Signal</h1><p class="sub">The big screen is the world. Your phone is the gun. Hold the line as the horde comes straight at you — alone or with a friend.</p>
-  <div class="chips"><span><b>5</b>places</span><span><b>5</b>bosses</span><span><b>5</b>guns</span><span><b>1–2</b>players</span><span>Phone motion aim</span></div></div>
+  <div class="chips"><span><b>5</b>places</span><span><b>5</b>bosses</span><span><b>5</b>guns</span><span><b>1–2</b>players</span><span>Phone motion aim</span></div><a class="newg" href="cricket/" id="newCricket"><b>New</b> Box Cricket: swing your phone like a bat →</a></div>
   <div class="roles">
     <button class="role pri" id="pickScreen"><span class="ic"><svg viewBox="0 0 44 44" fill="none" stroke="#9be15d" stroke-width="3"><rect x="4" y="9" width="36" height="22" rx="3"/><path d="M15 37h14M22 31v6"/><circle cx="22" cy="20" r="5"/></svg></span><b>Screen</b><span>Shows the game and a room code. Put this on the projector or a big screen.</span><span class="go">Start the game<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
     <button class="role" id="pickPad"><span class="ic"><svg viewBox="0 0 44 44" fill="none" stroke="#9be15d" stroke-width="3"><rect x="12" y="4" width="20" height="36" rx="4"/><circle cx="22" cy="28" r="5" fill="#ff5a2a" stroke="none"/><path d="M17 12h10"/></svg></span><b>Controller</b><span>Turn this phone into your gun. Aim, shoot, swap weapons.</span><span class="go">Join a game<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
@@ -137,7 +138,7 @@ button,input{font:inherit;color:inherit}
   <header class="tvh"><h1>Dead Signal</h1><p>Big-screen games you play with your phone. Pick a game with the remote, then scan the code on screen with your phone.</p></header>
   <div class="tiles" id="tiles">
     <button class="tile" data-game="dead-signal"><span class="art" style="background:linear-gradient(#0000,#05080b99),url(assets/bg_city.webp) center/cover"></span><img class="hero" src="assets/z_walker.webp" alt=""><span class="cap"><b>Dead Signal</b><small>Zombie shooter · 1 or 2 players</small></span></button>
-    <button class="tile" data-game="cricket"><span class="art" style="background:radial-gradient(circle at 50% 35%,#3f8a3a,#14301a)"></span><svg viewBox="0 0 100 100" fill="none"><rect x="44" y="8" width="12" height="66" rx="5" fill="#d8b27a" transform="rotate(28 50 50)"/><rect x="47" y="70" width="6" height="22" rx="3" fill="#6b4a2a" transform="rotate(28 50 50)"/><circle cx="74" cy="74" r="9" fill="#c8ff4a"/></svg><span class="soon">Coming soon</span><span class="cap"><b>Box Cricket</b><small>Swing your phone like a bat</small></span></button>
+    <button class="tile" data-game="cricket"><span class="art" style="background:linear-gradient(#0000 40%,#05080bcc),url(cricket/assets/cover.webp) 62% center/cover"></span><span class="soon" style="background:#c8ff3d;color:#0b1204;font-weight:700">New</span><span class="cap"><b>Box Cricket</b><small>Swing your phone like a bat · 1 or 2 players</small></span></button>
     <button class="tile" data-game="math"><span class="art" style="background:radial-gradient(circle at 50% 35%,#3a3f8a,#14163a)"></span><svg viewBox="0 0 100 100"><text x="50" y="62" text-anchor="middle" font-size="44" font-weight="700" fill="#e8f1e4" font-family="Chakra Petch,sans-serif">7×8</text></svg><span class="soon">Coming soon</span><span class="cap"><b>Carry the One</b><small>Maths race · 2 to 4 players</small></span></button>
     <button class="tile" data-game="raksha"><span class="art" style="background:radial-gradient(circle at 50% 35%,#a8551b,#2a1206)"></span><svg viewBox="0 0 100 100" fill="none" stroke="#ffcf5a" stroke-width="5"><circle cx="50" cy="50" r="26"/><path d="M50 10v22M50 68v22M10 50h22M68 50h22"/></svg><span class="soon">Coming soon</span><span class="cap"><b>Raksha</b><small>Shooter set in India</small></span></button>
   </div>
@@ -783,6 +784,7 @@ $('pickScreen').onclick=()=>{wake();goLandscape();startScreen()};loadAssets();
 let wl=null;function wake(){try{if('wakeLock' in navigator&&!wl)navigator.wakeLock.request('screen').then(l=>{wl=l;l.addEventListener('release',()=>{wl=null})}).catch(()=>{})}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('menu').classList.contains('hide'))wake()});
 const inClaude=!!(window.claude&&claude.use),standalone=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone;
+if(inClaude){const nc=document.getElementById('newCricket');if(nc)nc.hidden=true}
 if(!inClaude&&'serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;if(!standalone){$('instBox').classList.remove('hide');$('instBtn').classList.remove('hide')}});
 $('instBtn').onclick=async()=>{if(!instEv)return;instEv.prompt();try{const r=await instEv.userChoice;if(r.outcome==='accepted')$('instBox').classList.add('hide')}catch(e){}instEv=null};
@@ -800,7 +802,7 @@ function showJoinInfo(){const base=location.origin+location.pathname,url=base+'#
 function openTV(){tvMode=true;show('tvl');loadAssets();$('tvMsg').textContent='';setTimeout(()=>{const t=$('tiles').querySelector('[data-game="dead-signal"]');t&&t.focus({preventScroll:true})},60)}
 function goFull(){try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
 $('pickTV').onclick=()=>{goFull();openTV()};
-$('tiles').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;audio();if(t.dataset.game==='dead-signal'){goFull();wake();startScreen()}else{$('tvMsg').textContent=t.querySelector('b').textContent+' is coming soon. Dead Signal is ready to play.'}});
+$('tiles').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;audio();if(t.dataset.game==='dead-signal'){goFull();wake();startScreen()}else if(t.dataset.game==='cricket'&&!inClaude){location.href='cricket/#tv'}else{$('tvMsg').textContent=t.querySelector('b').textContent+' is coming soon. Dead Signal is ready to play.'}});
 function activeLayer(){if(!$('tvl').classList.contains('hide'))return $('tvl');if(!$('scr').classList.contains('hide')){if(!$('msg').classList.contains('hide'))return $('msg');if(!$('lobby').classList.contains('hide'))return $('lobby');return null}if(!$('menu').classList.contains('hide'))return $('menu');return null}
 const BACKS=new Set(['Escape','GoBack','BrowserBack','XF86Back','Back']);
 function isBack(e){return BACKS.has(e.key)||e.keyCode===10009||e.keyCode===461||(tvMode&&e.key==='Backspace')}
