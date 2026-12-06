@@ -96,7 +96,7 @@ button,input{font:inherit;color:inherit}
   <div class="mbg"></div><div class="horde" aria-hidden="true"><img class="z2" src="assets/z_butcher.webp" alt=""><img class="z1" src="assets/z_lord.webp" alt=""><img class="z3" src="assets/z_runner.webp" alt=""></div><div class="fog"></div>
   <div class="mwrap">
   <div><span class="mtag"><i></i>Signal lost · survivors needed</span><h1>Dead Signal</h1><p class="sub">The big screen is the world. Your phone is the gun. Hold the line as the horde comes straight at you — alone or with a friend.</p>
-  <div class="chips"><span><b>5</b>places</span><span><b>5</b>bosses</span><span><b>5</b>guns</span><span><b>1–2</b>players</span><span>Phone motion aim</span></div><a class="newg" href="cricket/" id="newCricket"><b>New</b> Box Cricket: swing your phone like a bat →</a></div>
+  <div class="chips"><span><b>5</b>places</span><span><b>5</b>bosses</span><span><b>5</b>guns</span><span><b>1–2</b>players</span><span>Phone motion aim</span></div></div>
   <div class="roles">
     <button class="role pri" id="pickScreen"><span class="ic"><svg viewBox="0 0 44 44" fill="none" stroke="#9be15d" stroke-width="3"><rect x="4" y="9" width="36" height="22" rx="3"/><path d="M15 37h14M22 31v6"/><circle cx="22" cy="20" r="5"/></svg></span><b>Screen</b><span>Shows the game and a room code. Put this on the projector or a big screen.</span><span class="go">Start the game<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
     <button class="role" id="pickPad"><span class="ic"><svg viewBox="0 0 44 44" fill="none" stroke="#9be15d" stroke-width="3"><rect x="12" y="4" width="20" height="36" rx="4"/><circle cx="22" cy="28" r="5" fill="#ff5a2a" stroke="none"/><path d="M17 12h10"/></svg></span><b>Controller</b><span>Turn this phone into your gun. Aim, shoot, swap weapons.</span><span class="go">Join a game<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
@@ -138,7 +138,7 @@ button,input{font:inherit;color:inherit}
   <header class="tvh"><h1>Dead Signal</h1><p>Big-screen games you play with your phone. Pick a game with the remote, then scan the code on screen with your phone.</p></header>
   <div class="tiles" id="tiles">
     <button class="tile" data-game="dead-signal"><span class="art" style="background:linear-gradient(#0000,#05080b99),url(assets/bg_city.webp) center/cover"></span><img class="hero" src="assets/z_walker.webp" alt=""><span class="cap"><b>Dead Signal</b><small>Zombie shooter · 1 or 2 players</small></span></button>
-    <button class="tile" data-game="cricket"><span class="art" style="background:linear-gradient(#0000 40%,#05080bcc),url(cricket/assets/cover.webp) 62% center/cover"></span><span class="soon" style="background:#c8ff3d;color:#0b1204;font-weight:700">New</span><span class="cap"><b>Box Cricket</b><small>Swing your phone like a bat · 1 or 2 players</small></span></button>
+    <button class="tile" data-game="cricket"><span class="art" style="background:radial-gradient(circle at 50% 35%,#3f8a3a,#14301a)"></span><svg viewBox="0 0 100 100" fill="none"><rect x="44" y="8" width="12" height="66" rx="5" fill="#d8b27a" transform="rotate(28 50 50)"/><rect x="47" y="70" width="6" height="22" rx="3" fill="#6b4a2a" transform="rotate(28 50 50)"/><circle cx="74" cy="74" r="9" fill="#c8ff4a"/></svg><span class="soon">Coming soon</span><span class="cap"><b>Box Cricket</b><small>Swing your phone like a bat</small></span></button>
     <button class="tile" data-game="math"><span class="art" style="background:radial-gradient(circle at 50% 35%,#3a3f8a,#14163a)"></span><svg viewBox="0 0 100 100"><text x="50" y="62" text-anchor="middle" font-size="44" font-weight="700" fill="#e8f1e4" font-family="Chakra Petch,sans-serif">7×8</text></svg><span class="soon">Coming soon</span><span class="cap"><b>Carry the One</b><small>Maths race · 2 to 4 players</small></span></button>
     <button class="tile" data-game="raksha"><span class="art" style="background:radial-gradient(circle at 50% 35%,#a8551b,#2a1206)"></span><svg viewBox="0 0 100 100" fill="none" stroke="#ffcf5a" stroke-width="5"><circle cx="50" cy="50" r="26"/><path d="M50 10v22M50 68v22M10 50h22M68 50h22"/></svg><span class="soon">Coming soon</span><span class="cap"><b>Raksha</b><small>Shooter set in India</small></span></button>
   </div>
@@ -160,6 +160,31 @@ button,input{font:inherit;color:inherit}
 .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .lvb{min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px}
 .lvb.on{border-color:var(--grn);color:var(--grn)}.lvb:disabled{opacity:.35;cursor:default}
+#solo{position:absolute;inset:0;pointer-events:none;z-index:3}
+#solo button{pointer-events:auto;font:inherit;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:none}
+.sWeps{position:absolute;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px;padding:8px;border-radius:18px;background:#05080bb8;border:1px solid #ffffff14;backdrop-filter:blur(6px)}
+.sWeps button{position:relative;width:clamp(62px,8.2vw,92px);height:clamp(58px,9vh,74px);border-radius:12px;border:2px solid #ffffff1c;background:#111a20;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:4px 4px 5px;overflow:hidden}
+.sWeps button img{position:absolute;inset:2px 4px 18px;width:calc(100% - 8px);height:calc(100% - 20px);object-fit:contain;filter:brightness(1.6) contrast(1.1) drop-shadow(0 2px 4px #000)}
+.sWeps button span{position:relative;font:700 11px/1 'Chakra Petch',sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.sWeps button kbd{position:absolute;left:5px;top:4px;font:700 11px/1 'Chakra Petch',sans-serif;color:var(--mut)}
+.sWeps button.on{border-color:var(--grn);background:#1d3418;box-shadow:0 0 18px #9be15d55}
+.sWeps button.on span{color:var(--grn)}
+.sWeps button:disabled{opacity:.35;cursor:default}.sWeps button:disabled img{filter:grayscale(1) brightness(.5)}
+.sWeps button .am{position:absolute;right:5px;top:4px;font:700 11px/1 'Chakra Petch',sans-serif;color:#ffcf5a;font-style:normal}
+.sAct{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.sAct button{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 14px;border-radius:14px;border:1px solid #ffffff22;background:#05080bc7;backdrop-filter:blur(6px);font:700 14px/1 'Chakra Petch',sans-serif!important;text-transform:uppercase;letter-spacing:.04em}
+.sAct button img{width:22px;height:26px;object-fit:contain}.sAct button svg{width:22px;height:22px}
+.sAct button kbd{font:700 11px/1 'Chakra Petch',sans-serif;color:var(--mut);border:1px solid #ffffff30;border-radius:5px;padding:2px 5px}
+.sAct button:active{background:#1d3418}
+#sNade{background:#3a1d10d9;border-color:#ff8a3a66}#sNade:disabled{opacity:.4}
+#sQ{min-height:40px!important;width:40px;justify-content:center;padding:0!important}
+.sHelp{position:absolute;left:50%;top:max(64px,12vh);transform:translateX(-50%);max-width:min(92vw,720px);text-align:center;padding:12px 18px;border-radius:14px;background:#05080bd9;border:1px solid #9be15d44;font:600 15px/1.5 'Chakra Petch',sans-serif;transition:opacity .4s;pointer-events:none}
+.sHelp b{color:var(--grn)}.sHelp kbd{font:700 12px/1 'Chakra Petch',sans-serif;border:1px solid #ffffff40;border-bottom-width:2px;border-radius:5px;padding:1px 6px;margin:0 2px}
+.sHelp.off{opacity:0}
+body.coarse .sAct kbd,body.coarse .sWeps kbd{display:none}
+body.coarse .sAct button{min-height:64px;min-width:64px;padding:10px 16px;font-size:15px!important}
+body.coarse .sWeps button{width:clamp(58px,11vw,84px)}
+@media (max-height:430px){.sWeps button{height:52px}.sAct button{min-height:48px}body.coarse .sAct button{min-height:54px}}
 #msg{touch-action:pan-y;place-content:start center;padding:max(58px,env(safe-area-inset-top)) 14px 22px;background:radial-gradient(circle at 50% 0,#1a2a1f,transparent 60%),#05080bf2}
 .deb{width:min(980px,100%);margin:auto;display:grid;gap:14px;text-align:left;animation:rise .45s ease-out}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
@@ -209,9 +234,14 @@ button,input{font:inherit;color:inherit}
       <span class="pill"><i class="dot" id="pDot"></i><span id="pTxt">Opening room…</span></span>
       <p id="joinTxt">On each phone: open this page → Controller → enter the code. Up to two players.</p>
       <p id="aProg"></p><div class="row" id="lvPick"></div>
-      <div class="row"><button class="btn ghost" id="soloBtn">Play solo (touch / mouse)</button></div>
+      <div class="row"><button class="btn ghost" id="soloBtn">Play on this screen, no phone</button></div>
     </div>
   </div></div>
+  <div id="solo" class="hide">
+    <div class="sHelp" id="sHelp"></div>
+    <div class="sWeps" id="sWeps"></div>
+    <div class="sAct"><button id="sNade" aria-label="Throw grenade"><img src="assets/f_grenade.webp" alt=""><b id="sNadeN">×3</b><kbd>G</kbd></button><button id="sRel" aria-label="Reload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg><b>Reload</b><kbd>R</kbd></button><button id="sQ" aria-label="Show controls">?</button></div>
+  </div>
   <div class="ov hide" id="msg"><div class="deb" id="deb"></div></div>
 </section>
 
@@ -652,7 +682,17 @@ function drawCrateV(c,p){const y=p.y-c.alt*p.h,s=p.h*.32;if(c.alt>0){cx.strokeSt
 function drawWx(){if(L.wx==='rain'){cx.strokeStyle='rgba(180,200,255,.35)';cx.lineWidth=1;cx.beginPath();for(const p of wx){const x=p.x*W,y=p.y*H;cx.moveTo(x,y);cx.lineTo(x-3,y+14+p.v*10)}cx.stroke();return}
  const col=L.wx==='flies'?'255,240,120':L.wx==='embers'?'255,140,60':L.wx==='spores'?'120,255,190':'200,220,210';
  for(const p of wx){const a=L.wx==='mist'?.028:(.3+.5*Math.abs(Math.sin(now()/600+p.v*30)));cx.fillStyle=`rgba(${col},${a})`;cx.beginPath();cx.arc(p.x*W,p.y*H*(L.wx==='mist'?.3:1)+(L.wx==='mist'?HY*.9:0),L.wx==='mist'?40+p.v*80:1.5+p.v*1.8,0,TAU);cx.fill()}}
-function hud(){const m=tvMode?Math.max(14,W*.035):14,top=tvMode?Math.max(14,H*.045):Math.max(14,H*.025),bw=Math.min(220,W*.32);cx.textAlign='left';cx.font='700 15px "Chakra Petch"';
+let soloOn=false,soloSig='',helpT=0;
+function p0Phone(){const p=PL[0];return !!(p.pid&&now()-p.seen<3000)}
+function buildSolo(){$('sWeps').innerHTML=WP.map((x,i)=>`<button data-i="${i}"><kbd>${i+1}</kbd><i class="am"></i><img src="assets/g_${GN[i]}.webp" alt=""><span>${x.n}</span></button>`).join('')}
+function showHelp(){const h=$('sHelp');h.innerHTML=isTouch?'<b>Tap or hold</b> on a zombie to shoot · <b>Tap a gun</b> below to switch · Grenade and Reload on the right':'<b>Mouse</b> to aim · <b>Click or hold</b> to shoot · <kbd>1</kbd>–<kbd>5</kbd> or <b>scroll</b> to switch guns · <kbd>R</kbd> reload · <kbd>G</kbd> grenade';h.classList.remove('off');helpT=now()+7000}
+function soloUI(){const want=!!G&&['play','boss'].includes(G.phase)&&!p0Phone()&&$('msg').classList.contains('hide');
+ if(want!==soloOn){soloOn=want;$('solo').classList.toggle('hide',!want);soloSig='';if(want&&!soloUI.seen){soloUI.seen=1;showHelp()}}
+ if(!want)return;if(helpT&&now()>helpT){$('sHelp').classList.add('off');helpT=0}
+ const p=PL[0],sig=[G.lv,p.w,p.rel>0,p.ammo.join(','),G.nades].join('|');if(sig===soloSig)return;soloSig=sig;
+ [...$('sWeps').children].forEach((b,i)=>{b.disabled=i>G.lv;b.classList.toggle('on',i===p.w);b.querySelector('.am').textContent=i>G.lv?'🔒':i===p.w&&p.rel>0?'…':p.ammo[i]});
+ $('sNadeN').textContent='×'+G.nades;$('sNade').disabled=G.nades<=0}
+function hud(){soloUI();const m=tvMode?Math.max(14,W*.035):14,top=tvMode?Math.max(14,H*.045):Math.max(14,H*.025),bw=Math.min(220,W*.32);cx.textAlign='left';cx.font='700 15px "Chakra Petch"';
  cx.fillStyle='#000a';cx.fillRect(m,top,bw,14);cx.fillStyle=G.hp>30?'#ff8a3a':'#ff2a2a';cx.fillRect(m,top,bw*G.hp/100,14);
  cx.fillStyle='#e8f1e4';cx.fillText(`${L.n} · ${G.phase==='boss'?'Boss':'Wave '+(Math.max(0,G.wave)+1)+'/'+L.waves.length}`,m,top+34);cx.fillStyle='#9be15d';cx.fillText(G.score,m,top+54);
  cx.textAlign='center';
@@ -661,7 +701,7 @@ function hud(){const m=tvMode?Math.max(14,W*.035):14,top=tvMode?Math.max(14,H*.0
  const ps=actP(),by=H-m;for(const p of ps){const right=p.i===1,x=right?W-m:m,Wd=WP[p.w];cx.textAlign=right?'right':'left';
   if(ps.length>1){cx.fillStyle=p.col;cx.font='700 13px "Chakra Petch"';cx.fillText(p.name.toUpperCase()+'  ·  '+p.score.toLocaleString()+'  ·  '+p.kills+' kills  ·  '+p.heads+' HS',x,by-52)}
   cx.fillStyle='#e8f1e4';cx.font='700 17px "Chakra Petch"';cx.fillText(Wd.n,x,by-32);cx.font='700 14px "Chakra Petch"';cx.fillStyle=p.rel>0?'#ff5a2a':'#ffcf5a';cx.fillText(p.rel>0?'Reloading…':`${p.ammo[p.w]} / ${Wd.mag}`,x,by-14);
-  cx.fillStyle='#8ea397';cx.font='700 12px "Chakra Petch"';cx.fillText(WP.slice(0,G.lv+1).map((w,i)=>(i===p.w?'▸':'')+(i+1)+' '+w.n).join('  '),x,by);
+  if(!(soloOn&&p.i===0)){cx.fillStyle='#8ea397';cx.font='700 12px "Chakra Petch"';cx.fillText(WP.slice(0,G.lv+1).map((w,i)=>(i===p.w?'▸':'')+(i+1)+' '+w.n).join('  '),x,by)}
   if(p.comboT>0&&p.combo>=3){cx.font='700 18px "Chakra Petch"';cx.fillStyle=ps.length>1?p.col:'#ffcf5a';cx.fillText('COMBO ×'+Math.min(4,1+Math.floor((p.combo-1)/3))+'  ('+p.combo+')',x,by-(ps.length>1?72:56))}}
  cx.textAlign='right';cx.fillStyle=now()-lastPad<3000?'#9be15d':'#8ea397';cx.font='700 12px "Chakra Petch"';cx.fillText(code?code+'  ·  '+PL.filter(p=>p.pid&&now()-p.seen<3000).length+' controller'+(PL.filter(p=>p.pid&&now()-p.seen<3000).length===1?'':'s'):'solo',W-m,top+70);
  }
@@ -692,8 +732,14 @@ addEventListener('resize',()=>{if(!$('scr').classList.contains('hide'))resize()}
 cv.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons){const q=gameXY(e);PL[0].aimT.x=q.x/W;PL[0].aimT.y=q.y/H}});
 cv.addEventListener('pointerdown',e=>{audio();const p=PL[0],q=gameXY(e);p.aimT.x=p.aim.x=q.x/W;p.aimT.y=p.aim.y=q.y/H;if(G){as(p,pull);trigLocal=true}});
 addEventListener('pointerup',()=>trigLocal=false);
-addEventListener('keydown',e=>{if($('scr').classList.contains('hide')||!G)return;if(e.key==='r')as(PL[0],doReload);if(e.key==='g')as(PL[0],nade);if(e.key>='1'&&e.key<='5')as(PL[0],()=>selectW(+e.key-1));if(e.key==='Enter'&&!(document.activeElement&&document.activeElement.tagName==='BUTTON'))act()});
-$('soloBtn').onclick=()=>act();$('msg').addEventListener('click',e=>{if(e.target.closest('#mBtn'))act()});
+addEventListener('keydown',e=>{if($('scr').classList.contains('hide')||!G)return;if(e.key==='r')as(PL[0],doReload);if(e.key==='g')as(PL[0],nade);if(e.key>='1'&&e.key<='5')as(PL[0],()=>selectW(+e.key-1));if((e.key==='q'||e.key==='e')&&G){const p=PL[0],d=e.key==='e'?1:-1;let n=p.w;for(let k=0;k<5;k++){n=(n+d+5)%5;if(n<=G.lv)break}as(p,()=>selectW(n))}if(e.key==='Enter'&&!(document.activeElement&&document.activeElement.tagName==='BUTTON'))act()});
+$('soloBtn').onclick=()=>act();
+buildSolo();if(isTouch)document.body.classList.add('coarse');
+$('sWeps').addEventListener('pointerdown',e=>{const b=e.target.closest('button');e.preventDefault();e.stopPropagation();if(!b||b.disabled||!G)return;audio();as(PL[0],()=>selectW(+b.dataset.i))});
+$('sNade').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();audio();as(PL[0],nade)});
+$('sRel').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();as(PL[0],doReload)});
+$('sQ').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();showHelp()});
+cv.addEventListener('wheel',e=>{if(!G||!soloOn)return;e.preventDefault();const p=PL[0],d=e.deltaY>0?1:-1;let n=p.w;for(let k=0;k<5;k++){n=(n+d+5)%5;if(n<=G.lv)break}as(p,()=>selectW(n))},{passive:false});$('msg').addEventListener('click',e=>{if(e.target.closest('#mBtn'))act()});
 $('fsBtn').onclick=()=>{try{if(document.fullscreenElement){const p=document.exitFullscreen();p&&p.catch&&p.catch(()=>{})}else if(isTouch)goLandscape();else{const p=$('scr').requestFullscreen();p&&p.catch&&p.catch(()=>{})}}catch(e){}};
 addEventListener('orientationchange',()=>setTimeout(()=>{if(!$('scr').classList.contains('hide'))resize()},300));
 $('quitS').onclick=()=>{try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}cancelAnimationFrame(raf);clearInterval(stTimer);try{grp&&grp.leave().catch(()=>{})}catch(e){}grp=null;G=null;if(tvMode)openTV();else show('menu')};
@@ -784,7 +830,6 @@ $('pickScreen').onclick=()=>{wake();goLandscape();startScreen()};loadAssets();
 let wl=null;function wake(){try{if('wakeLock' in navigator&&!wl)navigator.wakeLock.request('screen').then(l=>{wl=l;l.addEventListener('release',()=>{wl=null})}).catch(()=>{})}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('menu').classList.contains('hide'))wake()});
 const inClaude=!!(window.claude&&claude.use),standalone=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone;
-if(inClaude){const nc=document.getElementById('newCricket');if(nc)nc.hidden=true}
 if(!inClaude&&'serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;if(!standalone){$('instBox').classList.remove('hide');$('instBtn').classList.remove('hide')}});
 $('instBtn').onclick=async()=>{if(!instEv)return;instEv.prompt();try{const r=await instEv.userChoice;if(r.outcome==='accepted')$('instBox').classList.add('hide')}catch(e){}instEv=null};
@@ -802,7 +847,7 @@ function showJoinInfo(){const base=location.origin+location.pathname,url=base+'#
 function openTV(){tvMode=true;show('tvl');loadAssets();$('tvMsg').textContent='';setTimeout(()=>{const t=$('tiles').querySelector('[data-game="dead-signal"]');t&&t.focus({preventScroll:true})},60)}
 function goFull(){try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
 $('pickTV').onclick=()=>{goFull();openTV()};
-$('tiles').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;audio();if(t.dataset.game==='dead-signal'){goFull();wake();startScreen()}else if(t.dataset.game==='cricket'&&!inClaude){location.href='cricket/#tv'}else{$('tvMsg').textContent=t.querySelector('b').textContent+' is coming soon. Dead Signal is ready to play.'}});
+$('tiles').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;audio();if(t.dataset.game==='dead-signal'){goFull();wake();startScreen()}else{$('tvMsg').textContent=t.querySelector('b').textContent+' is coming soon. Dead Signal is ready to play.'}});
 function activeLayer(){if(!$('tvl').classList.contains('hide'))return $('tvl');if(!$('scr').classList.contains('hide')){if(!$('msg').classList.contains('hide'))return $('msg');if(!$('lobby').classList.contains('hide'))return $('lobby');return null}if(!$('menu').classList.contains('hide'))return $('menu');return null}
 const BACKS=new Set(['Escape','GoBack','BrowserBack','XF86Back','Back']);
 function isBack(e){return BACKS.has(e.key)||e.keyCode===10009||e.keyCode===461||(tvMode&&e.key==='Backspace')}
