@@ -20,7 +20,7 @@ Five levels, one bad habit each, with a boss who is that habit:
 |---|---|---|---|
 | 1 | Hollow Rest | Laziness | Grave Lord |
 | 2 | Route 9 | Junk food | Junk King |
-| 3 | Blackpine | Lying | Spitter Queen |
+| 3 | Blackpine | Lying | Malice |
 | 4 | Fort Ash | Selfishness | Juggernaut |
 | 5 | Site Zero | Screen addiction | Patient Zero |
 

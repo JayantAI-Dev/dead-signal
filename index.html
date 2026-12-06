@@ -403,11 +403,11 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),now=()=>performance.now(),TAU=Mat
 const wrap=a=>{a%=TAU;if(a>Math.PI)a-=TAU;if(a<-Math.PI)a+=TAU;return a};
 function rng(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
 const hexC=new Map();function hx(c){let v=hexC.get(c);if(!v){v=c[0]==='#'?[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)):c.match(/\d+/g).slice(0,3).map(Number);if(hexC.size>4000)hexC.clear();hexC.set(c,v)}return v}
-const SPR={walker:{hy:.15,hx:.345},runner:{hy:.115,hx:.5},brute:{hy:.07,hx:.507},lord:{hy:.12,hx:.517},butcher:{hy:.09,hx:.514},queen:{hy:.1,hx:.5},jug:{hy:.09,hx:.5},zero:{hy:.09,hx:.523}};
+const SPR={walker:{hy:.15,hx:.345},runner:{hy:.115,hx:.5},brute:{hy:.07,hx:.507},lord:{hy:.12,hx:.517},butcher:{hy:.09,hx:.514},malice:{hy:.08,hx:.68},jug:{hy:.09,hx:.5},zero:{hy:.09,hx:.523}};
 const GREAR={pistol:[352,266],shotgun:[600,316],smg:[740,250],rifle:[560,270],launcher:[600,244]};
 const GN=['pistol','shotgun','smg','rifle','launcher'],GT={"pistol":[8,7],"shotgun":[152,52],"smg":[242,62],"rifle":[88,12],"launcher":[282,58]};
 const PH={tombstone:.55,cross:.7,deadtree:1.8,lamp:1.5,car:.7,streetlight:2.2,barrel:.5,hydrant:.4,pine:2.6,rock:.55,log:.38,sandbag:.5,crate:.5,tank:1.35,hazard:.5};
-const ASSETS=["bg_yard", "bg_city", "bg_forest", "bg_base", "bg_lab", "z_walker", "z_runner", "z_brute", "z_lord", "z_butcher", "z_queen", "z_jug", "z_zero", "c_pistol", "c_shotgun", "c_smg", "c_rifle", "c_launcher", "c_pistol_b", "c_shotgun_b", "c_smg_b", "c_rifle_b", "c_launcher_b", "p_tombstone", "p_cross", "p_deadtree", "p_lamp", "p_car", "p_streetlight", "p_barrel", "p_hydrant", "p_pine", "p_rock", "p_log", "p_sandbag", "p_crate", "p_tank", "p_hazard", "f_crate", "f_health", "f_vial", "f_ammo", "f_mist", "f_cloud", "f_acid", "f_cure"],IMG={};let aLoaded=0,BG=null,fx=[];
+const ASSETS=["bg_yard", "bg_city", "bg_forest", "bg_base", "bg_lab", "z_walker", "z_runner", "z_brute", "z_lord", "z_butcher", "z_malice", "z_jug", "z_zero", "c_pistol", "c_shotgun", "c_smg", "c_rifle", "c_launcher", "c_pistol_b", "c_shotgun_b", "c_smg_b", "c_rifle_b", "c_launcher_b", "p_tombstone", "p_cross", "p_deadtree", "p_lamp", "p_car", "p_streetlight", "p_barrel", "p_hydrant", "p_pine", "p_rock", "p_log", "p_sandbag", "p_crate", "p_tank", "p_hazard", "f_crate", "f_health", "f_vial", "f_ammo", "f_mist", "f_cloud", "f_acid", "f_lie", "f_cure"],IMG={};let aLoaded=0,BG=null,fx=[];
 function loadAssets(){if(loadAssets.done)return;loadAssets.done=1;const done=()=>{aLoaded++;const e=document.getElementById('aProg');if(e)e.textContent=aLoaded<ASSETS.length?`Loading art ${aLoaded}/${ASSETS.length}…`:'';if(aLoaded===ASSETS.length&&W){resize();buildWorld()}};for(const n of ASSETS){const im=new Image();im.onload=()=>{IMG[n]=im;done()};im.onerror=done;im.src='assets/'+n+'.webp'}}
 const TC=new Map();function tint(n,col){const k=n+col;let c=TC.get(k);if(!c){const im=IMG[n];c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='source-in';g.fillStyle=col;g.fillRect(0,0,c.width,c.height);TC.set(k,c)}return c}
 const RIG={
@@ -416,7 +416,7 @@ const RIG={
  brute:{head:[.36,0,.64,.16],neck:[.5,.15],aL:[[0,.12],[.22,.12],[.25,.7],[0,.7]],pL:[.19,.17],aR:[[.78,.12],[1,.12],[1,.7],[.75,.7]],pR:[.81,.17],hip:.56,mid:.5},
  lord:{head:[.38,0,.64,.19],neck:[.51,.19],aL:[[0,.12],[.28,.12],[.3,.5],[.2,1],[0,1]],pL:[.23,.22],aR:[[.73,.17],[1,.17],[1,.66],[.75,.66]],pR:[.76,.21],hip:.8,mid:.5,float:1},
  butcher:{head:[.38,0,.63,.17],neck:[.5,.17],aL:[[0,.12],[.21,.12],[.24,.76],[0,.76]],pL:[.17,.18],aR:[[.8,.12],[1,.12],[1,.62],[.78,.62]],pR:[.83,.18],hip:.74,mid:.5},
- queen:{head:[.38,0,.62,.16],neck:[.5,.15],aL:[[0,.17],[.21,.17],[.2,.62],[0,.62]],pL:[.2,.2],aR:[[.79,.17],[1,.17],[1,.62],[.8,.62]],pR:[.8,.2],hip:.62,mid:.5},
+ malice:{head:[.5,0,.86,.18],neck:[.66,.18],aL:[[0,.16],[.25,.16],[.25,.76],[0,.76]],pL:[.2,.2],aR:[[.74,.17],[1,.17],[1,.6],[.74,.6]],pR:[.82,.2],hip:.58,mid:.55},
  jug:{head:[.38,0,.62,.16],neck:[.5,.16],aL:[[0,.14],[.2,.14],[.2,.62],[0,.62]],pL:[.17,.18],aR:[[.8,.14],[1,.14],[1,.62],[.8,.62]],pR:[.83,.18],hip:.6,mid:.5},
  zero:{head:[.38,0,.63,.16],neck:[.5,.16],aL:[[0,.19],[.26,.19],[.26,.62],[0,.62]],pL:[.22,.22],aR:[[.74,.19],[1,.19],[1,.62],[.74,.62]],pR:[.78,.22],hip:.62,mid:.5,float:1}};
 const RIGC={},TCC=new Map();
@@ -445,7 +445,7 @@ const LV=[
  {n:'Route 9',trait:'Junk food',sub:'The city',sky:['#0b0716','#3a2232'],gr:['#24242a','#101014'],fog:'#3a2c38',dot:'#33333a',sil:'city',bgk:'city',hz:0.55,props:['car','streetlight','barrel','hydrant'],wx:'rain',waves:[8,10,12],spread:1.2,
   boss:{n:'Junk King',hp:110,ab:['charge'],kind:'butcher',skin:'#9a8a78',shirt:'#5a1f1f'}},
  {n:'Blackpine',trait:'Lying',sub:'The forest',sky:['#030a0c','#14302a'],gr:['#132219','#070d09'],fog:'#1d3a32',dot:'#1f3324',sil:'forest',bgk:'forest',hz:0.55,props:['pine','rock','log','pine'],wx:'flies',waves:[9,12,13],spread:1.7,
-  boss:{n:'Spitter Queen',hp:130,ab:['spit'],kind:'queen',skin:'#7aa070',shirt:'#3a4a2a'}},
+  boss:{n:'Malice',hp:130,ab:['spit'],kind:'malice',skin:'#8a8a96',shirt:'#2a2230'}},
  {n:'Fort Ash',trait:'Selfishness',sub:'The army base',sky:['#120806','#4a2a1a'],gr:['#2e2418','#120d08'],fog:'#4a3424',dot:'#3a2e20',sil:'base',bgk:'base',hz:0.5,props:['sandbag','crate','barrel','hazard'],wx:'embers',waves:[10,13,15],spread:2.3,
   boss:{n:'Juggernaut',hp:170,ab:['armor','charge'],kind:'jug',skin:'#8a8f80',shirt:'#3c4430'}},
  {n:'Site Zero',trait:'Screen addiction',sub:'The lab',sky:['#020c0e','#0f3a3a'],gr:['#15242a','#081014'],fog:'#1a4442',dot:'#1d3036',sil:'lab',bgk:'lab',hz:0.63,props:['tank','hazard','crate','barrel'],wx:'spores',waves:[12,15,17],spread:3.1,
@@ -560,7 +560,7 @@ function drawZV(z,b,f,dy){const h=b.h,x=b.x,y=b.y,sw=Math.sin(z.ph),c=cx,hit=z.h
  if(z.kind==='butcher'){c.fillStyle=C('#c8c0b0');c.fillRect(x-h*.12,y-h*.72,h*.24,h*.3);c.fillStyle=hit?'#fff':'rgba(140,20,20,.8)';c.fillRect(x-h*.05,y-h*.6,h*.1,h*.08)}
  if(z.kind==='zero'){c.fillStyle=C('#e8ecea');c.fillRect(x-h*.19,y-h*.79,h*.07,h*.42);c.fillRect(x+h*.12,y-h*.79,h*.07,h*.42);c.strokeStyle=`rgba(120,255,200,${.7*(1-f)})`;c.lineWidth=h*.008;c.beginPath();c.moveTo(x-h*.05,y-h*.75);c.lineTo(x,y-h*.62);c.lineTo(x-h*.03,y-h*.5);c.stroke()}
  if(z.kind==='jug'){c.fillStyle=C('#5a6068');c.beginPath();c.roundRect(x-h*.16,y-h*.78,h*.32,h*.3,h*.04);c.fill();c.fillStyle='rgba(255,255,255,.15)';c.fillRect(x-h*.14,y-h*.76,h*.05,h*.26)}
- if(z.kind==='queen'){[[-.09,-.6],[.08,-.68],[.02,-.52]].forEach(([a,bb])=>{const gq=c.createRadialGradient(x+a*h,y+bb*h,0,x+a*h,y+bb*h,h*.07);gq.addColorStop(0,'#d8ff6a');gq.addColorStop(1,'#5a8a2a');c.fillStyle=hit?'#fff':gq;c.beginPath();c.arc(x+a*h,y+bb*h,h*.06,0,TAU);c.fill()})}
+ if(z.kind==='queen_unused'){[[-.09,-.6],[.08,-.68],[.02,-.52]].forEach(([a,bb])=>{const gq=c.createRadialGradient(x+a*h,y+bb*h,0,x+a*h,y+bb*h,h*.07);gq.addColorStop(0,'#d8ff6a');gq.addColorStop(1,'#5a8a2a');c.fillStyle=hit?'#fff':gq;c.beginPath();c.arc(x+a*h,y+bb*h,h*.06,0,TAU);c.fill()})}
  const reach=Math.sin(z.ph*.5)*h*.02;c.lineWidth=h*.07*w;
  [[-1,sw],[1,-sw]].forEach(([s,a])=>{const sx=x+s*h*.16*w,sy=y-h*.75,ex=x+s*h*.2*w,ey=y-h*.62+a*h*.02,hx2=x+s*h*.12*w,hy2=y-h*.56+reach+a*h*.03;
   c.strokeStyle=C(z.shirt);c.beginPath();c.moveTo(sx,sy);c.lineTo(ex,ey);c.stroke();c.strokeStyle=C(z.skin);c.lineWidth=h*.075*w;c.beginPath();c.moveTo(ex,ey);c.lineTo(hx2,hy2);c.stroke();c.lineWidth=h*.07*w;
@@ -617,7 +617,7 @@ const STORY=[
  [['s0_1','Once, our city was loud with life. People ran, cooked, laughed and helped each other.'],['s0_2','Then the Signal came. Every screen glowed. Every snack was one tap away. Nobody had to get up.'],['s0_3',"One bad habit at a time, people went Hollow. But one lab kept the cure. It's in your hands now."]],
  [['s1_1','It started with “five more minutes.”'],['s1_2','Then the couch became a bed, and the bed became a grave.'],['s1_3',"The Grave Lord hasn't stood up in years. Wake them all."]],
  [['s2_1','Route 9 never sleeps. The fryers never stop.'],['s2_2','Every meal came in a packet. Every packet left them hungrier.'],['s2_3','The Junk King feeds the city. Time to change the menu.']],
- [['s3_1','In Blackpine, a small lie grew like a vine.'],['s3_2','Soon nobody believed anybody. Friends turned into strangers.'],['s3_3',"The Spitter Queen's venom is lies. Cure the forest."]],
+ [['s3_1','In Blackpine, a small lie grew like a vine.'],['s3_2','Soon nobody believed anybody. Friends turned into strangers.'],['s3_3','Malice hides behind a smiling mask and spreads lies. Cure the forest.']],
  [['s4_1','Fort Ash was built to protect everyone.'],['s4_2','Then every soldier guarded only himself. The gates closed.'],['s4_3','The Juggernaut walled himself in. Break through with kindness.']],
  [['s5_1','Site Zero is where the Signal began.'],['s5_2','Patient Zero was the first to scroll and never look up.'],['s5_3','Shut down the Signal. Bring the last one home.']],
  [['s6_1','The screens went dark, and for the first time in years, people looked up.'],['s6_2','They ran again, cooked again, told the truth, and helped each other again.'],['s6_3',"The cure was never just in the gun. It's in what we do every day. Thanks for playing The Cure Signal."]]];
@@ -740,7 +740,7 @@ function draw(){const sx=(Math.random()-.5)*shake,sy=(Math.random()-.5)*shake;cx
  if(G){for(const z of G.zs){const b=zBox(z);if(Math.abs(b.r)>FOV*.7)continue;items.push({d:z.d,f:()=>drawZ(z,b,clamp((z.d-4)/30,0,.72))})}
   for(const dz of G.dying){const b=zBox(dz.z);if(Math.abs(b.r)>FOV*.7)continue;items.push({d:dz.z.d,f:()=>drawCured(dz,b,clamp((dz.z.d-4)/30,0,.72))})}
   for(const c of G.crates){const p=P(c.th,c.d);if(Math.abs(p.r)>FOV*.7)continue;items.push({d:c.d,f:()=>drawCrate(c,p)})}
-  for(const pr of G.projs){const p=P(pr.th,pr.d);if(Math.abs(p.r)>FOV*.7)continue;items.push({d:pr.d-.01,f:()=>{const y=p.y-p.h*pr.y;if(IMG.f_acid){const s=p.h*.3+10,a=now()/300;cx.save();cx.translate(p.x,y);cx.rotate(Math.sin(a)*.3);cx.drawImage(IMG.f_acid,-s/2,-s/2,s,s*IMG.f_acid.height/IMG.f_acid.width);cx.restore();return}const r=p.h*.1+3,g=cx.createRadialGradient(p.x,y,0,p.x,y,r*1.6);g.addColorStop(0,'#f4ff9a');g.addColorStop(.5,'#9be15d');g.addColorStop(1,'rgba(90,160,40,0)');cx.fillStyle=g;cx.beginPath();cx.arc(p.x,y,r*1.6,0,TAU);cx.fill()}})}}
+  for(const pr of G.projs){const p=P(pr.th,pr.d);if(Math.abs(p.r)>FOV*.7)continue;items.push({d:pr.d-.01,f:()=>{const y=p.y-p.h*pr.y;const AI=(G.boss&&G.boss.spr==='malice'&&IMG.f_lie)||IMG.f_acid;if(AI){const s=p.h*.3+10,a=now()/300;cx.save();cx.translate(p.x,y);cx.rotate(Math.sin(a)*.3);cx.drawImage(AI,-s/2,-s/2,s,s*AI.height/AI.width);cx.restore();return}const r=p.h*.1+3,g=cx.createRadialGradient(p.x,y,0,p.x,y,r*1.6);g.addColorStop(0,'#f4ff9a');g.addColorStop(.5,'#9be15d');g.addColorStop(1,'rgba(90,160,40,0)');cx.fillStyle=g;cx.beginPath();cx.arc(p.x,y,r*1.6,0,TAU);cx.fill()}})}}
  items.sort((a,b)=>b.d-a.d).forEach(i=>i.f());
  gr=cx.createLinearGradient(0,HY-H*.06,0,HY+H*.16);const fc=hx(L.fog);gr.addColorStop(0,`rgba(${fc},0)`);gr.addColorStop(.45,`rgba(${fc},${BG?.18:.35})`);gr.addColorStop(1,`rgba(${fc},0)`);cx.fillStyle=gr;cx.fillRect(-20,HY-H*.06,W+40,H*.22);
  drawWx();
