@@ -610,17 +610,19 @@ function drawZV(z,b,f,dy){const h=b.h,x=b.x,y=b.y,sw=Math.sin(z.ph),c=cx,hit=z.h
 function metal(c,u,a,b){const g=c.createLinearGradient(-u*.1,0,u*.1,0);g.addColorStop(0,b);g.addColorStop(.45,a);g.addColorStop(1,b);return g}
 function hand(c,x,y,r){c.fillStyle='#c89a78';c.beginPath();c.ellipse(x,y,r,r*1.15,0,0,TAU);c.fill();c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.ellipse(x+r*.3,y+r*.2,r*.6,r*.8,0,0,TAU);c.fill()}
 function sleeve(c,u,y0,w){c.fillStyle='#202a22';c.beginPath();c.moveTo(-w,u*.2);c.lineTo(w,u*.2);c.lineTo(w*.7,y0);c.lineTo(-w*.7,y0);c.fill();c.fillStyle='#2e3a30';c.fillRect(-w*.7,y0-u*.02,w*1.4,u*.04)}
-function drawGun(){const n=GN[G.w],im=(cur.i===1&&IMG['c_'+n+'_b'])||IMG['c_'+n];if(!im)return drawGunV();let mir=two()&&cur.i===0;if(!two()){const u=(cur.aim.x-.5)/.5;if(!cur.flip&&u>.3){cur.flip=1;cur.swapT=Math.max(cur.swapT,.18)}else if(cur.flip&&u<-.3){cur.flip=0;cur.swapT=Math.max(cur.swapT,.18)}mir=!!cur.flip}const MX=x=>mir?W-x:x;
+function drawGun(){const n=GN[G.w],im=(cur.i===1&&IMG['c_'+n+'_b'])||IMG['c_'+n];if(!im)return drawGunV();const mir=two()&&cur.i===0,MX=x=>mir?W-x:x;
  const gh=Math.min(H*(two()?.5:.62),W*(two()?.4:.56)*im.height/im.width),sc=gh/im.height,T=GT[n],Rr=GREAR[n],ax=MX(cur.aim.x*W),ay=cur.aim.y*H;
  const bdx=T[0]-Rr[0],bdy=T[1]-Rr[1],a0=Math.atan2(bdy,bdx),blen=Math.hypot(bdx,bdy)*sc;
  const dn=cur.swapT>0?Math.sin(cur.swapT/.22*Math.PI)*gh*.4:0,rl=G.rel>0?Math.sin(clamp(1-G.rel/WP[G.w].rel,0,1)*Math.PI)*gh*.35:0,sw=Math.sin(now()/600+cur.i*2)*gh*.006;
- // FPS hold: each gun has a natural upright pose, leans toward the crosshair and moves under it so the barrel lines up with it.
- // The arms stay attached to the bottom edge; two-handed guns lean less so the arms never swing sideways.
- const GP=GPOSE[n],ux=two()?(ax-W*.75)/(W*.25):(ax-W*.5)/(W*.5),lean=(ux>0?Math.min(ux,1)*GP[3]:Math.max(ux,-1)*GP[1])-(ay/H-.45)*.08,dir=GP[0]+lean,rot=dir-a0,dx=Math.cos(dir),dy=Math.sin(dir),ca=Math.cos(rot),sa=Math.sin(rot);
- const back=blen+Math.min(W,H)*.05+cur.kick*gh*.08;let px=ax-dx*back,py=ay-dy*back;
- const P2=(x,y)=>py+(x-Rr[0])*sc*sa+(y-Rr[1])*sc*ca,arms=()=>Math.min(...GP[2].map(f=>P2(f*im.width,im.height)));
- let l=arms();if(l<H+4){const t=(H+4-l)/(-dy);px-=dx*t;py-=dy*t}
- const tipY=P2(T[0],T[1]),minTop=H-gh*.6;if(tipY>minTop)py-=tipY-minTop;const rx=px+(im.width*.5-Rr[0])*sc*ca,xmax=W*(two()?1.02:.97);if(rx>xmax)px-=rx-xmax;
+ // Always point at the crosshair. The turn is measured from a far pivot placed along each gun's painted barrel line,
+ // so aiming at the middle keeps the gun at its natural angle and the turn stays gentle everywhere else.
+ const c0=two()?W*.75:W*.5,R=Math.max(W,H)*.6,pvx=c0-Math.cos(a0)*R,pvy=H*.45-Math.sin(a0)*R;
+ const rot=clamp(Math.atan2(ay-pvy,ax-pvx)-a0,-.5,.85),dir=a0+rot,dx=Math.cos(dir),dy=Math.sin(dir),ca=Math.cos(rot),sa=Math.sin(rot);
+ const back=blen+Math.min(W,H)*.06+cur.kick*gh*.08;let px=ax-dx*back,py=ay-dy*back;
+ const GP=GPOSE[n],P2=(x,y)=>py+(x-Rr[0])*sc*sa+(y-Rr[1])*sc*ca,arms=()=>Math.min(...GP[2].map(f=>P2(f*im.width,im.height)));
+ const l=arms();if(l<H+4&&dy<-.1){const t=(H+4-l)/(-dy);px-=dx*t;py-=dy*t}
+ const tipY=P2(T[0],T[1]),minTop=H-gh*.62;if(tipY>minTop)py-=tipY-minTop;
+ const rx=px+(im.width*.5-Rr[0])*sc*ca,xmax=W*(two()?1.02:(n==='pistol'?.95:.88));if(rx>xmax)px-=rx-xmax;{const t2=P2(T[0],T[1]),mt=H-gh*.68;if(t2>mt)py-=t2-mt}
  py+=dn+rl+sw;const lx=bdx*sc,ly=bdy*sc;
  cx.save();if(mir){cx.translate(W,0);cx.scale(-1,1)}cx.translate(px,py);cx.rotate(rot);cx.drawImage(im,-Rr[0]*sc,-Rr[1]*sc,im.width*sc,gh);
  if(cur.mf>.3&&IMG.f_mist){const m=IMG.f_mist,ms=gh*(G.w===1||G.w===4?.45:.3)*(.6+.4*Math.min(1,cur.mf)),mh=ms*m.height/m.width;cx.save();cx.translate(lx,ly);cx.rotate(a0+Math.PI/2);cx.globalAlpha=Math.min(1,cur.mf*1.3);cx.globalCompositeOperation='lighter';cx.drawImage(m,-ms/2,-mh*.96,ms,mh);cx.restore()}
