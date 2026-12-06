@@ -432,6 +432,7 @@ const wrap=a=>{a%=TAU;if(a>Math.PI)a-=TAU;if(a<-Math.PI)a+=TAU;return a};
 function rng(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
 const hexC=new Map();function hx(c){let v=hexC.get(c);if(!v){v=c[0]==='#'?[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)):c.match(/\d+/g).slice(0,3).map(Number);if(hexC.size>4000)hexC.clear();hexC.set(c,v)}return v}
 const SPR={walker:{hy:.15,hx:.345},runner:{hy:.115,hx:.5},brute:{hy:.07,hx:.507},lord:{hy:.12,hx:.517},butcher:{hy:.09,hx:.514},malice:{hy:.08,hx:.68},jug:{hy:.09,hx:.5},zero:{hy:.09,hx:.523}};
+const GPOSE={pistol:[-1.95,.45,[.62],.55],shotgun:[-2.2,.3,[.18,.82],.62],smg:[-2.25,.3,[.2,.85],.62],rifle:[-2.25,.3,[.15,.8],.6],launcher:[-2.2,.3,[.15,.85],.62]};
 const GREAR={pistol:[352,266],shotgun:[600,316],smg:[740,250],rifle:[560,270],launcher:[600,244]};
 const GN=['pistol','shotgun','smg','rifle','launcher'],GT={"pistol":[8,7],"shotgun":[152,52],"smg":[242,62],"rifle":[88,12],"launcher":[282,58]};
 const PH={tombstone:.55,cross:.7,deadtree:1.8,lamp:1.5,car:.7,streetlight:2.2,barrel:.5,hydrant:.4,pine:2.6,rock:.55,log:.38,sandbag:.5,crate:.5,tank:1.35,hazard:.5};
@@ -609,17 +610,17 @@ function drawZV(z,b,f,dy){const h=b.h,x=b.x,y=b.y,sw=Math.sin(z.ph),c=cx,hit=z.h
 function metal(c,u,a,b){const g=c.createLinearGradient(-u*.1,0,u*.1,0);g.addColorStop(0,b);g.addColorStop(.45,a);g.addColorStop(1,b);return g}
 function hand(c,x,y,r){c.fillStyle='#c89a78';c.beginPath();c.ellipse(x,y,r,r*1.15,0,0,TAU);c.fill();c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.ellipse(x+r*.3,y+r*.2,r*.6,r*.8,0,0,TAU);c.fill()}
 function sleeve(c,u,y0,w){c.fillStyle='#202a22';c.beginPath();c.moveTo(-w,u*.2);c.lineTo(w,u*.2);c.lineTo(w*.7,y0);c.lineTo(-w*.7,y0);c.fill();c.fillStyle='#2e3a30';c.fillRect(-w*.7,y0-u*.02,w*1.4,u*.04)}
-function drawGun(){const n=GN[G.w],im=(cur.i===1&&IMG['c_'+n+'_b'])||IMG['c_'+n];if(!im)return drawGunV();const mir=two()&&cur.i===0,MX=x=>mir?W-x:x;
+function drawGun(){const n=GN[G.w],im=(cur.i===1&&IMG['c_'+n+'_b'])||IMG['c_'+n];if(!im)return drawGunV();let mir=two()&&cur.i===0;if(!two()){const u=(cur.aim.x-.5)/.5;if(!cur.flip&&u>.3){cur.flip=1;cur.swapT=Math.max(cur.swapT,.18)}else if(cur.flip&&u<-.3){cur.flip=0;cur.swapT=Math.max(cur.swapT,.18)}mir=!!cur.flip}const MX=x=>mir?W-x:x;
  const gh=Math.min(H*(two()?.5:.62),W*(two()?.4:.56)*im.height/im.width),sc=gh/im.height,T=GT[n],Rr=GREAR[n],ax=MX(cur.aim.x*W),ay=cur.aim.y*H;
  const bdx=T[0]-Rr[0],bdy=T[1]-Rr[1],a0=Math.atan2(bdy,bdx),blen=Math.hypot(bdx,bdy)*sc;
  const dn=cur.swapT>0?Math.sin(cur.swapT/.22*Math.PI)*gh*.4:0,rl=G.rel>0?Math.sin(clamp(1-G.rel/WP[G.w].rel,0,1)*Math.PI)*gh*.35:0,sw=Math.sin(now()/600+cur.i*2)*gh*.006;
- // hold the gun at (nearly) its painted angle, which looks natural; follow the crosshair by moving the gun so the barrel lines up with it
- const want=Math.atan2(ay-H*1.15,ax-W*(two()?.86:.7))-a0,rot=clamp(want*.2,-.12,.12),dir=a0+rot,dx=Math.cos(dir),dy=Math.sin(dir),ca=Math.cos(rot),sa=Math.sin(rot);
- const back=blen+Math.min(W,H)*.06+cur.kick*gh*.08;let px=ax-dx*back,py=ay-dy*back;
- const bvy=(im.height-Rr[1])*sc,cornerY=x=>py+(x-Rr[0])*sc*sa+bvy*ca;
- let low=Math.min(cornerY(0),cornerY(im.width));if(low<H+6&&dy<-.1){const t=(H+6-low)/(-dy);px-=dx*t;py-=dy*t}
- const xmax=two()?(mir?W*.97:W*.97):W*.9,xmin=two()?W*.55:W*.32;if(px>xmax)px=xmax;if(px<xmin)px=xmin;
- low=Math.min(cornerY(0),cornerY(im.width));if(low<H+6)py+=H+6-low;
+ // FPS hold: each gun has a natural upright pose, leans toward the crosshair and moves under it so the barrel lines up with it.
+ // The arms stay attached to the bottom edge; two-handed guns lean less so the arms never swing sideways.
+ const GP=GPOSE[n],ux=two()?(ax-W*.75)/(W*.25):(ax-W*.5)/(W*.5),lean=(ux>0?Math.min(ux,1)*GP[3]:Math.max(ux,-1)*GP[1])-(ay/H-.45)*.08,dir=GP[0]+lean,rot=dir-a0,dx=Math.cos(dir),dy=Math.sin(dir),ca=Math.cos(rot),sa=Math.sin(rot);
+ const back=blen+Math.min(W,H)*.05+cur.kick*gh*.08;let px=ax-dx*back,py=ay-dy*back;
+ const P2=(x,y)=>py+(x-Rr[0])*sc*sa+(y-Rr[1])*sc*ca,arms=()=>Math.min(...GP[2].map(f=>P2(f*im.width,im.height)));
+ let l=arms();if(l<H+4){const t=(H+4-l)/(-dy);px-=dx*t;py-=dy*t}
+ const tipY=P2(T[0],T[1]),minTop=H-gh*.6;if(tipY>minTop)py-=tipY-minTop;const rx=px+(im.width*.5-Rr[0])*sc*ca,xmax=W*(two()?1.02:.97);if(rx>xmax)px-=rx-xmax;
  py+=dn+rl+sw;const lx=bdx*sc,ly=bdy*sc;
  cx.save();if(mir){cx.translate(W,0);cx.scale(-1,1)}cx.translate(px,py);cx.rotate(rot);cx.drawImage(im,-Rr[0]*sc,-Rr[1]*sc,im.width*sc,gh);
  if(cur.mf>.3&&IMG.f_mist){const m=IMG.f_mist,ms=gh*(G.w===1||G.w===4?.45:.3)*(.6+.4*Math.min(1,cur.mf)),mh=ms*m.height/m.width;cx.save();cx.translate(lx,ly);cx.rotate(a0+Math.PI/2);cx.globalAlpha=Math.min(1,cur.mf*1.3);cx.globalCompositeOperation='lighter';cx.drawImage(m,-ms/2,-mh*.96,ms,mh);cx.restore()}
