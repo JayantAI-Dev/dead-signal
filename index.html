@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Dead Signal</title>
 <meta name="theme-color" content="#0b0f14">
 <meta name="description" content="Free zombie shooter for the big screen. Your phone is the gun. Play solo or with a friend.">
@@ -147,6 +147,8 @@ button,input{font:inherit;color:inherit}
 
 <style>
 #scr{position:fixed;inset:0;background:#000}
+#scr,#scr canvas,#solo,#solo *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#scr .ov,#scr #msg{touch-action:pan-y}
 #scr.rot{inset:auto;top:0;left:0;transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
 #cv{position:absolute;inset:0;width:100%;height:100%;cursor:none}
 .ov{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:12px;padding:20px;background:#05080bd9;overflow:auto}
@@ -701,6 +703,8 @@ let soloOn=false,soloSig='',helpT=0,soloFire=false;
 function p0Phone(){const p=PL[0];return !!(p.pid&&now()-p.seen<3000)}
 function buildSolo(){}
 function showHelp(){const h=$('sHelp');h.innerHTML=isTouch?'<b>Drag anywhere</b> on the screen to aim · <b>FIRE</b> shoots (hold for auto guns) · <b>Gun button</b> switches weapons':'<b>Mouse</b> to aim · <b>Click</b> to shoot · <kbd>Q</kbd>/<kbd>E</kbd>, <kbd>1</kbd>–<kbd>5</kbd> or scroll to switch guns · <kbd>R</kbd> reload · <kbd>G</kbd> grenade';h.classList.remove('off');helpT=now()+6500}
+function iosTip(){try{if(!/iPhone|iPod/.test(navigator.userAgent)||matchMedia('(display-mode: standalone)').matches||navigator.standalone||localStorage.getItem('ds_iostip'))return;localStorage.setItem('ds_iostip','1')}catch(e){return}
+ const h=$('sHelp');h.innerHTML='<b>Want true full screen on iPhone?</b> Tap <b>Share</b> → <b>Add to Home Screen</b>, then open Dead Signal from the home screen icon.';h.classList.remove('off');helpT=now()+8000}
 function nextGun(d=1){const p=PL[0];let n=p.w;for(let k=0;k<5;k++){n=(n+d+5)%5;if(n<=G.lv)break}if(n!==p.w)as(p,()=>selectW(n))}
 function soloStick(){}
 function soloUI(){const want=!!G&&['play','boss'].includes(G.phase)&&!p0Phone()&&$('msg').classList.contains('hide');
@@ -750,13 +754,16 @@ cv.addEventListener('pointermove',e=>{if(soloOn&&isTouch)return;if(e.pointerType
 cv.addEventListener('pointerdown',e=>{audio();if(soloOn&&isTouch)return;const p=PL[0],q=gameXY(e);p.aimT.x=p.aim.x=q.x/W;p.aimT.y=p.aim.y=q.y/H;if(G){as(p,pull);trigLocal=true}});
 addEventListener('pointerup',()=>trigLocal=false);
 addEventListener('keydown',e=>{if($('scr').classList.contains('hide')||!G)return;if(e.key==='r')as(PL[0],doReload);if(e.key==='g')as(PL[0],nade);if(e.key>='1'&&e.key<='5')as(PL[0],()=>selectW(+e.key-1));if((e.key==='q'||e.key==='e')&&G)nextGun(e.key==='e'?1:-1);if(e.key==='Enter'&&!(document.activeElement&&document.activeElement.tagName==='BUTTON'))act()});
-$('soloBtn').onclick=()=>act();
+$('soloBtn').onclick=()=>{goLandscape();act();setTimeout(iosTip,1500)};
 if(isTouch)document.body.classList.add('coarse');
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('dblclick',e=>{if(!$('scr').classList.contains('hide'))e.preventDefault()},{passive:false});
+for(const el of [cv,$('solo')]){el.addEventListener('touchstart',e=>{if(e.touches.length>1||e.target===cv||e.target.closest('#solo'))e.preventDefault()},{passive:false});el.addEventListener('touchend',e=>e.preventDefault(),{passive:false})}
 // drag anywhere to aim (relative, like a trackpad); buttons stop their own touches
-let drag2=null;const DRAG_SENS=1.35;
-cv.addEventListener('pointerdown',e=>{if(!(soloOn&&isTouch))return;if(drag2&&drag2.id!==e.pointerId)return;drag2={id:e.pointerId,x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(x){}$('dragHint').classList.add('off')});
-cv.addEventListener('pointermove',e=>{if(!drag2||e.pointerId!==drag2.id||!soloOn)return;const r=cv.getBoundingClientRect(),dx=(e.clientX-drag2.x)/r.width,dy=(e.clientY-drag2.y)/r.height;drag2.x=e.clientX;drag2.y=e.clientY;const p=PL[0];
- p.aimT.x=clamp(p.aimT.x+dx*DRAG_SENS,.02,.98);p.aimT.y=clamp(p.aimT.y+dy*DRAG_SENS,.06,.94);p.aim.x+=(p.aimT.x-p.aim.x)*.6;p.aim.y+=(p.aimT.y-p.aim.y)*.6});
+let drag2=null;const DRAG_SENS=1.15;
+cv.addEventListener('pointerdown',e=>{if(!(soloOn&&isTouch))return;if(drag2&&drag2.id!==e.pointerId)return;const g0=gameXY(e);drag2={id:e.pointerId,x:g0.x,y:g0.y};try{cv.setPointerCapture(e.pointerId)}catch(x){}$('dragHint').classList.add('off')});
+cv.addEventListener('pointermove',e=>{if(!drag2||e.pointerId!==drag2.id||!soloOn)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[];const last=evs.length?evs[evs.length-1]:e;const g=gameXY(last),dx=(g.x-drag2.x)/W,dy=(g.y-drag2.y)/H;drag2.x=g.x;drag2.y=g.y;const p=PL[0];
+ p.aimT.x=clamp(p.aimT.x+dx*DRAG_SENS,.02,.98);p.aimT.y=clamp(p.aimT.y+dy*DRAG_SENS,.06,.94);p.aim.x=p.aimT.x;p.aim.y=p.aimT.y});
 ['pointerup','pointercancel','lostpointercapture'].forEach(t=>cv.addEventListener(t,e=>{if(drag2&&e.pointerId===drag2.id)drag2=null}));
 const fE=$('sFire');
 fE.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();audio();try{fE.setPointerCapture(e.pointerId)}catch(x){}fE.classList.add('on');soloFire=true;if(G)as(PL[0],pull)});
