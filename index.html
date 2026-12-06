@@ -617,12 +617,13 @@ function drawGun(){const n=GN[G.w],im=(cur.i===1&&IMG['c_'+n+'_b'])||IMG['c_'+n]
  // Always point at the crosshair. The turn is measured from a far pivot placed along each gun's painted barrel line,
  // so aiming at the middle keeps the gun at its natural angle and the turn stays gentle everywhere else.
  const c0=two()?W*.75:W*.5,R=Math.max(W,H)*.6,pvx=c0-Math.cos(a0)*R,pvy=H*.45-Math.sin(a0)*R;
- const rot=clamp(Math.atan2(ay-pvy,ax-pvx)-a0,-.5,.85),dir=a0+rot,dx=Math.cos(dir),dy=Math.sin(dir),ca=Math.cos(rot),sa=Math.sin(rot);
+ const rot=clamp(Math.atan2(ay-pvy,ax-pvx)-a0,-.75,.85),dir=a0+rot,dx=Math.cos(dir),dy=Math.sin(dir),ca=Math.cos(rot),sa=Math.sin(rot);
  const back=blen+Math.min(W,H)*.06+cur.kick*gh*.08;let px=ax-dx*back,py=ay-dy*back;
  const GP=GPOSE[n],P2=(x,y)=>py+(x-Rr[0])*sc*sa+(y-Rr[1])*sc*ca,arms=()=>Math.min(...GP[2].map(f=>P2(f*im.width,im.height)));
  const l=arms();if(l<H+4&&dy<-.1){const t=(H+4-l)/(-dy);px-=dx*t;py-=dy*t}
- const tipY=P2(T[0],T[1]),minTop=H-gh*.62;if(tipY>minTop)py-=tipY-minTop;
- const rx=px+(im.width*.5-Rr[0])*sc*ca,xmax=W*(two()?1.02:(n==='pistol'?.95:.88));if(rx>xmax)px-=rx-xmax;{const t2=P2(T[0],T[1]),mt=H-gh*.68;if(t2>mt)py-=t2-mt}
+ // lift a lowered gun so the barrel stays in view, but never so far that the cut end of the sleeve shows
+ const lift=k=>{const need=P2(T[0],T[1])-(H-gh*k),room=arms()-(H+4);if(need>0&&room>0)py-=Math.min(need,room)};lift(.36);
+ const rx=px+(im.width*.5-Rr[0])*sc*ca,xmax=W*(two()?1.02:(n==='pistol'?.95:.88));if(rx>xmax)px-=rx-xmax;lift(.36);
  py+=dn+rl+sw;const lx=bdx*sc,ly=bdy*sc;
  cx.save();if(mir){cx.translate(W,0);cx.scale(-1,1)}cx.translate(px,py);cx.rotate(rot);cx.drawImage(im,-Rr[0]*sc,-Rr[1]*sc,im.width*sc,gh);
  if(cur.mf>.3&&IMG.f_mist){const m=IMG.f_mist,ms=gh*(G.w===1||G.w===4?.45:.3)*(.6+.4*Math.min(1,cur.mf)),mh=ms*m.height/m.width;cx.save();cx.translate(lx,ly);cx.rotate(a0+Math.PI/2);cx.globalAlpha=Math.min(1,cur.mf*1.3);cx.globalCompositeOperation='lighter';cx.drawImage(m,-ms/2,-mh*.96,ms,mh);cx.restore()}
