@@ -45,8 +45,8 @@ button,input{font:inherit;color:inherit}
 <style>
 #menu{position:fixed;inset:0;overflow:auto;touch-action:pan-y;background:#05080b;isolation:isolate}
 #menu .mbg{position:fixed;inset:0;z-index:-2;background:url(assets/cover.webp) 70% center/cover;opacity:.55;transform:scale(1.06);animation:mDrift 30s ease-in-out infinite alternate}
-#menu .mglow{position:fixed;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:screen;transform:scale(1.06);animation:mDrift 30s ease-in-out infinite alternate}
-#menu .mglow i,#menu .mglow b{position:absolute;inset:0;background:url(assets/cover_glow.webp) 70% center/cover}#menu .mglow i{animation:mBeam 2.4s ease-in-out infinite}#menu .mglow b{filter:blur(12px);animation:mBeam 2.4s ease-in-out -.7s infinite}@keyframes mBeam{0%,100%{opacity:.35}40%{opacity:.95}50%{opacity:.6}58%{opacity:1}}
+#menu .mglow{position:fixed;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:screen;opacity:.42;transform:scale(1.06);animation:mDrift 30s ease-in-out infinite alternate}
+#menu .mglow i,#menu .mglow b{position:absolute;inset:0;background:url(assets/cover_glow.webp) 70% center/cover}#menu .mglow i{animation:mBeam 3s ease-in-out infinite}#menu .mglow b{filter:blur(10px);opacity:.5;animation:mBeam2 3s ease-in-out -.9s infinite}@keyframes mBeam{0%,100%{opacity:.45}45%{opacity:.9}55%{opacity:.7}62%{opacity:1}}@keyframes mBeam2{0%,100%{opacity:.2}50%{opacity:.55}}
 #menu::before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,#05080b 0,#05080be8 38%,#05080b70 70%,#05080b40),linear-gradient(transparent 50%,#05080b 96%),radial-gradient(circle at 18% 22%,#9be15d1c,transparent 45%)}
 #menu .fog{position:fixed;left:-20%;right:-20%;bottom:-6%;height:42%;z-index:-1;background:radial-gradient(ellipse at 30% 70%,#b8d6c218,transparent 60%),radial-gradient(ellipse at 75% 80%,#b8d6c214,transparent 55%);animation:mFog 18s linear infinite alternate;pointer-events:none}
 #menu .horde{position:fixed;right:-4vw;bottom:0;height:min(74vh,680px);width:min(46vw,640px);z-index:-1;pointer-events:none}
