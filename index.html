@@ -75,7 +75,19 @@ if(/(^|\.)github\.io$/.test(location.hostname)){window.__ga=1;var _g=document.cr
 .chips b{color:var(--grn);font-size:15px}
 .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:860px}
 .role.mode{padding:26px 24px 22px}.role.mode .ic{width:64px;height:64px;border-radius:18px}.role.mode .ic svg{width:38px;height:38px}.role.mode b{font-size:26px}.role.mode span{font-size:15px}
-.multi{display:grid;gap:14px;max-width:980px;animation:rise .35s ease-out}.multi.hide,.modes.hide{display:none}
+.storytest{position:fixed;z-index:99;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);min-height:56px;padding:0 26px;font-size:18px;box-shadow:0 10px 40px #000c}
+.lvgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:1100px}
+.lv{position:relative;overflow:hidden;display:grid;align-content:end;gap:3px;min-height:220px;padding:14px;border-radius:18px;border:1px solid #ffffff1f;background:#0c1217;color:var(--ink);text-align:left;cursor:pointer;font:inherit;isolation:isolate;transition:transform .15s,border-color .15s}
+.lv .lvimg{position:absolute;inset:0;z-index:-1;background:var(--bg) center/cover;opacity:.75}.lv .lvimg::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 20%,#05080bf0 78%)}
+.lv:hover,.lv:focus-visible{transform:translateY(-3px);border-color:#9be15d;outline:none}
+.lv.cur{border:2px solid #9be15d;box-shadow:0 0 28px #9be15d40}.lv.done .lvimg{opacity:.6}
+.lv.lock{cursor:not-allowed;filter:grayscale(1);opacity:.62}.lv.lock:hover{transform:none;border-color:#ffffff1f}
+.lvbadge{position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:5px;font:700 12px/1 'Chakra Petch',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:#0b0f14d9;color:#dfe8e0}
+.lv.cur .lvbadge{background:#9be15d;color:#0a1406}.lv.done .lvbadge{color:#ffd36a}.lvbadge svg{width:13px;height:13px}
+.lvn{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#c9d3cc}.lv b{font-size:21px;line-height:1.15}.lvt{font-size:13.5px;color:#c9d3cc}.lvl{font-size:12.5px;color:#ffb48a}
+@media (max-width:900px){.lvgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.lvgrid{grid-template-columns:1fr}.lv{min-height:118px}}
+.multi{display:grid;gap:14px;max-width:1100px;animation:rise .35s ease-out}.multi.hide,.modes.hide{display:none}
 .mhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.mhead b{font:700 15px/1.2 'Chakra Petch',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#dfe8e0}
 .mback{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #ffffff2a;background:#0c1217b0;color:var(--ink);font:700 14px/1 'Chakra Petch',system-ui,sans-serif;cursor:pointer}.mback svg{width:18px;height:18px}.mback:hover,.mback:focus-visible{border-color:#9be15d99;outline:none}
 .roles{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;max-width:980px}
@@ -113,6 +125,7 @@ if(/(^|\.)github\.io$/.test(location.hostname)){window.__ga=1;var _g=document.cr
     <button class="role pri mode" id="pickSolo"><span class="ic"><svg viewBox="0 0 44 44" fill="none" stroke="#9be15d" stroke-width="3"><rect x="4" y="8" width="36" height="24" rx="3"/><path d="M15 38h14M22 32v6"/><path d="M18 17l9 3-9 3z" fill="#9be15d" stroke-linejoin="round"/></svg></span><b>Play on this device</b><span>Just this phone, laptop or TV. Aim with touch or the mouse. Nothing to set up.</span><span class="go">Play now<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
     <button class="role mode" id="pickMulti"><span class="ic"><svg viewBox="0 0 44 44" fill="none" stroke="#9be15d" stroke-width="3"><rect x="3" y="6" width="26" height="18" rx="2"/><path d="M11 30h10M16 24v6"/><rect x="31" y="14" width="10" height="20" rx="2.5"/><circle cx="36" cy="29" r="1.8" fill="#ff5a2a" stroke="none"/><rect x="21" y="30" width="8" height="12" rx="2" stroke-width="2.5"/></svg></span><b>Play with phones</b><span>A big screen shows the game. One or two phones become the cure guns.</span><span class="go">Set it up<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
   </div>
+  <div class="multi hide" id="mLevels"><div class="mhead"><button class="mback" id="lBack" aria-label="Back to how you want to play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button><b>Play on this device · choose a level</b></div><div class="lvgrid" id="lvGrid"></div></div>
   <div class="multi hide" id="mMulti"><div class="mhead"><button class="mback" id="mBack" aria-label="Back to how you want to play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button><b>Play with phones · what is this device?</b></div>
   <div class="roles">
     <button class="role pri" id="pickScreen"><span class="ic"><svg viewBox="0 0 44 44" fill="none" stroke="#9be15d" stroke-width="3"><rect x="4" y="9" width="36" height="22" rx="3"/><path d="M15 37h14M22 31v6"/><circle cx="22" cy="20" r="5"/></svg></span><b>Big screen</b><span>Shows the game and a room code. Put this on the projector, TV or laptop.</span><span class="go">Start the game<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
@@ -668,7 +681,7 @@ function spawn(){const r=Math.random(),lv=G.lv;const t=lv>=2&&r<.1+lv*.03?'brute
 function spawnBoss(){const B=L.boss,z=mkZ('brute',rnd(-.15,.15),30);Object.assign(z,{boss:1,kind:B.kind,k:1.9,hp:B.hp,max:B.hp,spd:1.25+G.lv*.1,skin:B.skin,shirt:B.shirt,pants:'#1a1816',spr:B.kind,flip:1});G.boss=z;G.zs.push(z);G.bt={summon:6,charge:5,spit:3,tele:6,ch:0};banner='BOSS';bannerSub=B.n;bannerT=3;sfx.roar();shake=10;G.phase='boss';send()}
 function hurt(z,n){G.hp-=n;hurtF=1;if(!claws.length||claws[claws.length-1].t>.35)claws.push({t:0,x:rnd(.3,.7),a:rnd(-.25,.25)});buzzPad();shake=Math.max(shake,12);sfx.hurt();hurtDir.push({r:wrap(z.th-yaw),t:1});send();if(G.hp<=0){G.hp=0;over()}}
 function over(){G.phase='over';gaEv('game_over',{level:G.lv+1,wave:G.wave+1});msg('over');send()}
-function clearLevel(){G.score+=1000*(G.lv+1);save.max=Math.max(save.max,Math.min(4,G.lv+1));saveIt();const lv=G.lv;G.phase=lv>=4?'win':'clear';gaEv('level_complete',{level:lv+1,saved:G.kills,clean_cures:G.heads});if(lv>=4)gaEv('game_win',{saved:G.kills});G.zs=[];setTimeout(()=>{if(!G||G.lv!==lv)return;playCard(lv,()=>{if(lv>=4)playStory([6],()=>msg('win'));else msg('clear')})},1800);send()}
+function clearLevel(){G.score+=1000*(G.lv+1);save.max=Math.max(save.max,Math.min(4,G.lv+1));save.done=Math.max(save.done||0,G.lv+1);saveIt();const lv=G.lv;G.phase=lv>=4?'win':'clear';gaEv('level_complete',{level:lv+1,saved:G.kills,clean_cures:G.heads});if(lv>=4)gaEv('game_win',{saved:G.kills});G.zs=[];setTimeout(()=>{if(!G||G.lv!==lv)return;playCard(lv,()=>{if(lv>=4)playStory([6],()=>msg('win'));else msg('clear')})},1800);send()}
 function fmtT(sec){sec=Math.max(0,Math.round(sec));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
 function msg(kind){const lv=G.lv,ps=actP(),tp=ps.reduce((a,p)=>a+p.pel,0),th=ps.reduce((a,p)=>a+p.pelHit,0),acc=tp?Math.round(100*th/tp):0,hs=G.kills?Math.round(100*G.heads/G.kills):0,secs=(now()-(G.t0||now()))/1000;
  const stars=kind==='over'?0:(acc>=45&&G.hp>=60?3:(acc>=28||G.hp>=40?2:1));
@@ -982,8 +995,17 @@ function showJoinInfo(){const base=location.origin+location.pathname,url=base+'#
 function openTV(){tvMode=true;show('tvl');loadAssets();$('tvMsg').textContent='';setTimeout(()=>{const t=$('tiles').querySelector('[data-game="dead-signal"]');t&&t.focus({preventScroll:true})},60)}
 function goFull(){try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
 $('pickTV').onclick=()=>{window.__solo=0;gaEv('device_role',{role:'tv_console'});goFull();openTV()};
-$('pickSolo').onclick=()=>{window.__solo=1;gaEv('play_mode',{mode:'this_device'});wake();goLandscape();startScreen(true);act();setTimeout(iosTip,1500)};
-function menuMode(m){$('mModes').classList.toggle('hide',m==='multi');$('mMulti').classList.toggle('hide',m!=='multi');try{sessionStorage.setItem('cs_mode',m)}catch(e){}setTimeout(()=>{const t=m==='multi'?$('pickScreen'):$('pickSolo');t&&t.focus({preventScroll:true})},30)}
+$('pickSolo').onclick=()=>{gaEv('play_mode',{mode:'this_device'});menuMode('levels')};
+$('lBack').onclick=()=>menuMode('modes');
+(()=>{const q=new URLSearchParams(location.search).get('story');if(q===null)return;const map={intro:[0],end:[6],ending:[6],all:[0,1,2,3,4,5,6]},ids=map[q]||(/^[1-5]$/.test(q)?[+q]:map.all);
+ const b=document.createElement('button');b.className='btn storytest';b.textContent='▶ Play story test ('+(q||'all')+')';document.body.appendChild(b);
+ b.onclick=()=>{b.remove();wake();goLandscape();startScreen(true);playStory(ids,()=>{location.href=location.pathname})}})();
+function renderLevels(){const mx=Math.min(4,save.max||0),done=save.done||0,lock='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+ $('lvGrid').innerHTML=LV.map((l,i)=>{const st=i>mx?'lock':(i<mx||done>i)?'done':'cur';const badge=st==='lock'?`${lock}Locked`:st==='done'?'✓ Cured':'▶ Play next';
+  return `<button class="lv ${st}" data-i="${i}" ${st==='lock'?'disabled aria-disabled="true"':''} style="--bg:url(assets/bg_${l.bgk}.webp)"><span class="lvimg"></span><span class="lvbadge">${badge}</span><span class="lvn">Level ${i+1}</span><b>${l.n}</b><span class="lvt">${l.trait} · Boss: ${l.boss.n}</span>${st==='lock'?`<span class="lvl">Cure ${LV[i-1].n} to unlock</span>`:''}</button>`}).join('');
+ document.querySelectorAll('#lvGrid .lv:not(.lock)').forEach(b=>b.onclick=()=>startSolo(+b.dataset.i))}
+function startSolo(i){window.__solo=1;gaEv('level_pick',{level:i+1});selLv=i;wake();goLandscape();startScreen(true);act();setTimeout(iosTip,1500)}
+function menuMode(m){$('mModes').classList.toggle('hide',m==='multi'||m==='levels');$('mMulti').classList.toggle('hide',m!=='multi');$('mLevels').classList.toggle('hide',m!=='levels');if(m==='levels')renderLevels();try{sessionStorage.setItem('cs_mode',m)}catch(e){}setTimeout(()=>{const t=m==='multi'?$('pickScreen'):m==='levels'?document.querySelector('#lvGrid .lv.cur,#lvGrid .lv:not(.lock)'):$('pickSolo');t&&t.focus({preventScroll:true})},30)}
 $('pickMulti').onclick=()=>{gaEv('play_mode',{mode:'with_phones'});menuMode('multi')};$('mBack').onclick=()=>menuMode('modes');
 try{if(sessionStorage.getItem('cs_mode')==='multi')menuMode('multi')}catch(e){}
 $('tiles').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;audio();if(t.dataset.game==='dead-signal'){goFull();wake();startScreen()}else{$('tvMsg').textContent=t.querySelector('b').textContent+' is coming soon. The Cure Signal is ready to play.'}});
