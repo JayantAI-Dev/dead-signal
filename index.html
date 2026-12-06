@@ -638,7 +638,12 @@ const STORY=[
  [['s6_1','The screens went dark, and for the first time in years, people looked up.'],['s6_2','They ran again, cooked again, told the truth, and helped each other again.'],['s6_3',"The cure was never just in the gun. It's in what we do every day. Thanks for playing The Cure Signal."]]];
 const STITLE=['The Signal','Level 1 · Hollow Rest · Laziness','Level 2 · Route 9 · Junk food','Level 3 · Blackpine · Lying','Level 4 · Fort Ash · Selfishness','Level 5 · Site Zero · Screen addiction','Look up'];
 let storyOn=null;const storySeen={};
-function playStory(ids,cb){const seq=[];ids.forEach(k=>STORY[k].forEach((p,j)=>seq.push({src:'assets/story/'+p[0]+'.webp',cap:p[1],ttl:j===0?STITLE[k]:''})));playSeq(seq,cb)}
+const VO={},voP={};let voSrc=null;
+function loadVO(id){audio();if(!ac)return Promise.resolve(null);if(VO[id])return Promise.resolve(VO[id]);if(!voP[id])voP[id]=fetch('assets/vo/'+id+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((ok,no)=>ac.decodeAudioData(b,ok,no))).then(b=>VO[id]=b).catch(()=>null);return voP[id]}
+function voStop(){if(voSrc){try{voSrc.stop()}catch(e){}voSrc=null}duck(0)}
+function duck(on){if(!smus||!ac)return;const t=ac.currentTime;if(smus.rg)smus.rg.gain.setTargetAtTime(on?.18:.6,t,.25);smus.g.gain.setTargetAtTime(on?.012:.035,t,.25)}
+function voPlay(b){voStop();try{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;g.gain.value=1.15;s.connect(g);g.connect(ac.destination);s.onended=()=>{if(voSrc===s){voSrc=null;duck(0)}};s.start();voSrc=s;duck(1)}catch(e){}}
+function playStory(ids,cb){const seq=[];ids.forEach(k=>STORY[k].forEach((p,j)=>seq.push({src:'assets/story/'+p[0]+'.webp',cap:p[1],ttl:j===0?STITLE[k]:'',vo:'S'+k+'-'+(j+1)})));seq.forEach(x=>loadVO(x.vo));playSeq(seq,cb)}
 function playCard(lv,cb){const M=MSG[lv],l=LV[lv];playSeq([{src:'assets/bg_'+l.bgk+'.webp',card:1,dur:9000,ttl:'Level '+(lv+1)+' cured · '+l.trait,cap:`<span class="mt">${M.t}</span>${M.l}<span class="mtip"><b>Tip</b>${M.tip}</span>`}],cb)}
 function playSeq(seq,cb){
  const el=$('story');let i=-1,tm=0,layer=0;storyOn={cb,seq};el.classList.remove('hide');el.querySelector('.sbar').innerHTML=seq.map(()=>'<i><b></b></i>').join('');storyMusic(1);
@@ -646,8 +651,9 @@ function playSeq(seq,cb){
  const show=()=>{i++;clearTimeout(tm);if(i>=seq.length){endStory();return}const s=seq[i],L2=el.querySelectorAll('.simg')[layer^=1],O2=el.querySelectorAll('.simg')[layer^1];
   L2.style.backgroundImage=`url(${s.src})`;L2.className='simg k'+(i%3);el.classList.toggle('card',!!s.card);void L2.offsetWidth;L2.classList.add('on');O2.classList.remove('on');
   const c=el.querySelector('.scap');c.classList.remove('on');c.querySelector('p')[s.card?'innerHTML':'textContent']=s.cap;c.querySelector('small').textContent=s.ttl;void c.offsetWidth;setTimeout(()=>c.classList.add('on'),350);
-  el.querySelectorAll('.sbar i').forEach((b,j)=>{b.className=j<i?'done':j===i?'now':'';b.firstChild.style.animationDuration=(s.dur||6200)+'ms'});$('sSkip').textContent=s.card?'Continue ›':'Skip story ›';el.querySelector('.shint').textContent=s.card?'Tap or press the green button to continue':'Tap or press the green button for the next picture';tm=setTimeout(show,s.dur||6200)};
- storyOn.next=show;storyOn.end=()=>{clearTimeout(tm)};show()}
+  const t0=now(),me=i;let dur=s.dur||6200;const bars=el.querySelectorAll('.sbar i');bars.forEach((b,j)=>{b.className=j<i?'done':j===i?'now':'';b.firstChild.style.animationDuration=dur+'ms'});voStop();
+  if(s.vo){const go=b=>{if(!b||!storyOn||me!==i)return;setTimeout(()=>{if(storyOn&&me===i)voPlay(b)},Math.max(0,450-(now()-t0)));const need=(b.duration+1.5)*1000+Math.max(0,450-(now()-t0));if(need>dur){dur=need;clearTimeout(tm);tm=setTimeout(show,Math.max(0,dur-(now()-t0)));bars[i]&&(bars[i].firstChild.style.animationDuration=dur+'ms')}};if(VO[s.vo])go(VO[s.vo]);else loadVO(s.vo).then(b=>{if(now()-t0<1600)go(b)})}$('sSkip').textContent=s.card?'Continue ›':'Skip story ›';el.querySelector('.shint').textContent=s.card?'Tap or press the green button to continue':'Tap or press the green button for the next picture';clearTimeout(tm);tm=setTimeout(show,dur)};
+ storyOn.next=show;storyOn.end=()=>{clearTimeout(tm);voStop()};show()}
 function endStory(){if(!storyOn)return;const s=storyOn;storyOn=null;s.end&&s.end();$('story').classList.add('hide');storyMusic(0);s.cb&&s.cb()}
 let smus=null;function storyMusic(on){try{audio();if(!ac)return;if(!on){if(smus){const t=ac.currentTime;smus.g.gain.setTargetAtTime(0,t,.4);if(smus.rg)smus.rg.gain.setTargetAtTime(0,t,.5);const o=smus;setTimeout(()=>o.os.forEach(x=>{try{x.stop()}catch(e){}}),1500);smus=null}return}if(smus)return;
  const g=ac.createGain();g.gain.value=0;g.connect(ac.destination);g.gain.setTargetAtTime(.035,ac.currentTime,1.2);const os=[];[220,277.18,329.63,440].forEach((f,k)=>{const o=ac.createOscillator(),lg=ac.createGain();o.type=k%2?'triangle':'sine';o.frequency.value=f;o.detune.value=rnd(-6,6);lg.gain.value=k===3?.25:.5;o.connect(lg);lg.connect(g);o.start();os.push(o)});smus={g,os};rainOn()}catch(e){}}
