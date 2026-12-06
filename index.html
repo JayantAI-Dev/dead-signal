@@ -186,7 +186,9 @@ button,input{font:inherit;color:inherit}
 .sHelp{position:absolute;left:50%;top:max(64px,12vh);transform:translateX(-50%);max-width:min(92vw,680px);text-align:center;padding:12px 18px;border-radius:14px;background:#05080bd9;border:1px solid #9be15d44;font:600 15px/1.5 'Chakra Petch',sans-serif;transition:opacity .4s;pointer-events:none}
 .sHelp b{color:var(--grn)}.sHelp kbd{font:700 12px/1 'Chakra Petch',sans-serif;border:1px solid #ffffff40;border-bottom-width:2px;border-radius:5px;padding:1px 6px;margin:0 2px}
 .sHelp.off{opacity:0}
-body.coarse .stick,body.coarse .sFire{display:block}
+body.coarse .sFire{display:block}
+.dragHint{display:none;position:absolute;left:max(22px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom));font:700 11px/1 'Chakra Petch',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#ffffff70;padding:8px 12px;border:1px dashed #ffffff30;border-radius:999px;transition:opacity .4s}
+body.coarse .dragHint{display:block}.dragHint.off{opacity:0}
 body.coarse #solo kbd{display:none}
 body.coarse .sCl{gap:12px}
 body.coarse .sGun{grid-column:1;grid-row:2}
@@ -246,7 +248,7 @@ body.coarse.solo-on .corner{opacity:.55}
   </div></div>
   <div id="solo" class="hide">
     <div class="sHelp" id="sHelp"></div>
-    <div class="stick" id="stick"><i id="knob"></i><span>Aim</span></div>
+    <div class="dragHint" id="dragHint">Drag anywhere to aim</div>
     <div class="sCl">
       <button class="sGun" id="sGun" aria-label="Switch gun"><img id="sGunI" src="assets/g_pistol.webp" alt=""><span><b id="sGunN">Pistol</b><small id="sGunA">12 / 12</small></span><kbd>Q</kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></button>
       <button class="sSm" id="sRel" aria-label="Reload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg><kbd>R</kbd></button>
@@ -695,14 +697,14 @@ function drawCrateV(c,p){const y=p.y-c.alt*p.h,s=p.h*.32;if(c.alt>0){cx.strokeSt
 function drawWx(){if(L.wx==='rain'){cx.strokeStyle='rgba(180,200,255,.35)';cx.lineWidth=1;cx.beginPath();for(const p of wx){const x=p.x*W,y=p.y*H;cx.moveTo(x,y);cx.lineTo(x-3,y+14+p.v*10)}cx.stroke();return}
  const col=L.wx==='flies'?'255,240,120':L.wx==='embers'?'255,140,60':L.wx==='spores'?'120,255,190':'200,220,210';
  for(const p of wx){const a=L.wx==='mist'?.028:(.3+.5*Math.abs(Math.sin(now()/600+p.v*30)));cx.fillStyle=`rgba(${col},${a})`;cx.beginPath();cx.arc(p.x*W,p.y*H*(L.wx==='mist'?.3:1)+(L.wx==='mist'?HY*.9:0),L.wx==='mist'?40+p.v*80:1.5+p.v*1.8,0,TAU);cx.fill()}}
-let soloOn=false,soloSig='',helpT=0,soloFire=false,stick={id:null,x:0,y:0};
+let soloOn=false,soloSig='',helpT=0,soloFire=false;
 function p0Phone(){const p=PL[0];return !!(p.pid&&now()-p.seen<3000)}
 function buildSolo(){}
-function showHelp(){const h=$('sHelp');h.innerHTML=isTouch?'<b>Left stick</b> moves your aim · <b>FIRE</b> shoots (hold for auto guns) · <b>Gun button</b> switches weapons':'<b>Mouse</b> to aim · <b>Click</b> to shoot · <kbd>Q</kbd>/<kbd>E</kbd>, <kbd>1</kbd>–<kbd>5</kbd> or scroll to switch guns · <kbd>R</kbd> reload · <kbd>G</kbd> grenade';h.classList.remove('off');helpT=now()+6500}
+function showHelp(){const h=$('sHelp');h.innerHTML=isTouch?'<b>Drag anywhere</b> on the screen to aim · <b>FIRE</b> shoots (hold for auto guns) · <b>Gun button</b> switches weapons':'<b>Mouse</b> to aim · <b>Click</b> to shoot · <kbd>Q</kbd>/<kbd>E</kbd>, <kbd>1</kbd>–<kbd>5</kbd> or scroll to switch guns · <kbd>R</kbd> reload · <kbd>G</kbd> grenade';h.classList.remove('off');helpT=now()+6500}
 function nextGun(d=1){const p=PL[0];let n=p.w;for(let k=0;k<5;k++){n=(n+d+5)%5;if(n<=G.lv)break}if(n!==p.w)as(p,()=>selectW(n))}
-function soloStick(dt){if(!soloOn||!isTouch||stick.id==null)return;const p=PL[0],m=Math.hypot(stick.x,stick.y);if(m<.08)return;const k=Math.pow(Math.min(1,m),1.6)/m*1.05*dt;p.aimT.x=clamp(p.aimT.x+stick.x*k*(H/W),.02,.98);p.aimT.y=clamp(p.aimT.y+stick.y*k,.06,.94)}
+function soloStick(){}
 function soloUI(){const want=!!G&&['play','boss'].includes(G.phase)&&!p0Phone()&&$('msg').classList.contains('hide');
- if(want!==soloOn){soloOn=want;$('solo').classList.toggle('hide',!want);document.body.classList.toggle('solo-on',want);soloSig='';if(!want){soloFire=false;stick.id=null;stick.x=stick.y=0}if(want&&!soloUI.seen){soloUI.seen=1;showHelp()}}
+ if(want!==soloOn){soloOn=want;$('solo').classList.toggle('hide',!want);document.body.classList.toggle('solo-on',want);soloSig='';if(!want){soloFire=false;drag2=null}if(want&&!soloUI.seen){soloUI.seen=1;showHelp()}}
  if(!want)return;if(helpT&&now()>helpT){$('sHelp').classList.add('off');helpT=0}
  const p=PL[0],sig=[G.lv,p.w,p.rel>0,p.ammo[p.w],G.nades].join('|');if(sig===soloSig)return;soloSig=sig;
  $('sGunI').src='assets/g_'+GN[p.w]+'.webp';$('sGunN').textContent=WP[p.w].n;$('sGunA').textContent=p.rel>0?'Reloading…':p.ammo[p.w]+' / '+WP[p.w].mag;$('sGun').disabled=G.lv<1;
@@ -750,11 +752,12 @@ addEventListener('pointerup',()=>trigLocal=false);
 addEventListener('keydown',e=>{if($('scr').classList.contains('hide')||!G)return;if(e.key==='r')as(PL[0],doReload);if(e.key==='g')as(PL[0],nade);if(e.key>='1'&&e.key<='5')as(PL[0],()=>selectW(+e.key-1));if((e.key==='q'||e.key==='e')&&G)nextGun(e.key==='e'?1:-1);if(e.key==='Enter'&&!(document.activeElement&&document.activeElement.tagName==='BUTTON'))act()});
 $('soloBtn').onclick=()=>act();
 if(isTouch)document.body.classList.add('coarse');
-const stE=$('stick'),knob=$('knob');
-function stickMove(e){const r=stE.getBoundingClientRect(),cx0=r.left+r.width/2,cy0=r.top+r.height/2,R0=r.width/2;let dx=(e.clientX-cx0)/R0,dy=(e.clientY-cy0)/R0;const m=Math.hypot(dx,dy);if(m>1){dx/=m;dy/=m}stick.x=dx;stick.y=dy;knob.style.transform=`translate(${dx*R0*.62}px,${dy*R0*.62}px)`}
-stE.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();audio();stick.id=e.pointerId;try{stE.setPointerCapture(e.pointerId)}catch(x){}stE.classList.add('on');stickMove(e)});
-stE.addEventListener('pointermove',e=>{if(e.pointerId===stick.id)stickMove(e)});
-['pointerup','pointercancel','lostpointercapture'].forEach(t=>stE.addEventListener(t,e=>{if(e.pointerId!==stick.id)return;stick.id=null;stick.x=stick.y=0;knob.style.transform='';stE.classList.remove('on')}));
+// drag anywhere to aim (relative, like a trackpad); buttons stop their own touches
+let drag2=null;const DRAG_SENS=1.35;
+cv.addEventListener('pointerdown',e=>{if(!(soloOn&&isTouch))return;if(drag2&&drag2.id!==e.pointerId)return;drag2={id:e.pointerId,x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(x){}$('dragHint').classList.add('off')});
+cv.addEventListener('pointermove',e=>{if(!drag2||e.pointerId!==drag2.id||!soloOn)return;const r=cv.getBoundingClientRect(),dx=(e.clientX-drag2.x)/r.width,dy=(e.clientY-drag2.y)/r.height;drag2.x=e.clientX;drag2.y=e.clientY;const p=PL[0];
+ p.aimT.x=clamp(p.aimT.x+dx*DRAG_SENS,.02,.98);p.aimT.y=clamp(p.aimT.y+dy*DRAG_SENS,.06,.94);p.aim.x+=(p.aimT.x-p.aim.x)*.6;p.aim.y+=(p.aimT.y-p.aim.y)*.6});
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>cv.addEventListener(t,e=>{if(drag2&&e.pointerId===drag2.id)drag2=null}));
 const fE=$('sFire');
 fE.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();audio();try{fE.setPointerCapture(e.pointerId)}catch(x){}fE.classList.add('on');soloFire=true;if(G)as(PL[0],pull)});
 ['pointerup','pointercancel','lostpointercapture'].forEach(t=>fE.addEventListener(t,()=>{soloFire=false;fE.classList.remove('on')}));
