@@ -613,10 +613,13 @@ function drawGun(){const n=GN[G.w],im=(cur.i===1&&IMG['c_'+n+'_b'])||IMG['c_'+n]
  const gh=Math.min(H*(two()?.5:.62),W*(two()?.4:.56)*im.height/im.width),sc=gh/im.height,T=GT[n],Rr=GREAR[n],ax=MX(cur.aim.x*W),ay=cur.aim.y*H;
  const bdx=T[0]-Rr[0],bdy=T[1]-Rr[1],a0=Math.atan2(bdy,bdx),blen=Math.hypot(bdx,bdy)*sc;
  const dn=cur.swapT>0?Math.sin(cur.swapT/.22*Math.PI)*gh*.4:0,rl=G.rel>0?Math.sin(clamp(1-G.rel/WP[G.w].rel,0,1)*Math.PI)*gh*.35:0,sw=Math.sin(now()/600+cur.i*2)*gh*.006;
- const rot=clamp(Math.atan2(ay-H*1.1,ax-W*(two()?.86:.74))-a0,-.5,.5),dir=a0+rot,dx=Math.cos(dir),dy=Math.sin(dir),ca=Math.cos(rot),sa=Math.sin(rot);
- let back=blen+Math.min(W,H)*.1+cur.kick*gh*.08,px=ax-dx*back,py=ay-dy*back;
- const bvx=(im.width/2-Rr[0])*sc,bvy=(im.height-Rr[1])*sc,by0=()=>py+bvx*sa+bvy*ca,bl=()=>py+(-Rr[0]*sc)*sa+bvy*ca;
- const low=Math.min(by0(),bl());if(low<H+6&&dy<-.12){const t=(H+6-low)/(-dy);px-=dx*t;py-=dy*t}
+ // hold the gun at (nearly) its painted angle, which looks natural; follow the crosshair by moving the gun so the barrel lines up with it
+ const want=Math.atan2(ay-H*1.15,ax-W*(two()?.86:.7))-a0,rot=clamp(want*.2,-.12,.12),dir=a0+rot,dx=Math.cos(dir),dy=Math.sin(dir),ca=Math.cos(rot),sa=Math.sin(rot);
+ const back=blen+Math.min(W,H)*.06+cur.kick*gh*.08;let px=ax-dx*back,py=ay-dy*back;
+ const bvy=(im.height-Rr[1])*sc,cornerY=x=>py+(x-Rr[0])*sc*sa+bvy*ca;
+ let low=Math.min(cornerY(0),cornerY(im.width));if(low<H+6&&dy<-.1){const t=(H+6-low)/(-dy);px-=dx*t;py-=dy*t}
+ const xmax=two()?(mir?W*.97:W*.97):W*.9,xmin=two()?W*.55:W*.32;if(px>xmax)px=xmax;if(px<xmin)px=xmin;
+ low=Math.min(cornerY(0),cornerY(im.width));if(low<H+6)py+=H+6-low;
  py+=dn+rl+sw;const lx=bdx*sc,ly=bdy*sc;
  cx.save();if(mir){cx.translate(W,0);cx.scale(-1,1)}cx.translate(px,py);cx.rotate(rot);cx.drawImage(im,-Rr[0]*sc,-Rr[1]*sc,im.width*sc,gh);
  if(cur.mf>.3&&IMG.f_mist){const m=IMG.f_mist,ms=gh*(G.w===1||G.w===4?.45:.3)*(.6+.4*Math.min(1,cur.mf)),mh=ms*m.height/m.width;cx.save();cx.translate(lx,ly);cx.rotate(a0+Math.PI/2);cx.globalAlpha=Math.min(1,cur.mf*1.3);cx.globalCompositeOperation='lighter';cx.drawImage(m,-ms/2,-mh*.96,ms,mh);cx.restore()}
