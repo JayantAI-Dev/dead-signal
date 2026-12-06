@@ -40,7 +40,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Chakra Petch"
 button,input{font:inherit;color:inherit}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+function gaEv(n,p){try{if(window.__ga)gtag('event',n,p||{})}catch(e){}}
+if(/(^|\.)github\.io$/.test(location.hostname)){window.__ga=1;var _g=document.createElement('script');_g.async=1;_g.src='https://www.googletagmanager.com/gtag/js?id=G-XNEN70D47B';document.head.appendChild(_g);gtag('js',new Date());gtag('config','G-XNEN70D47B')}
+</script>
+</head><body>
 
 <style>
 #menu{position:fixed;inset:0;overflow:auto;touch-action:pan-y;background:#05080b;isolation:isolate}
@@ -630,7 +635,7 @@ let smus=null;function storyMusic(on){try{audio();if(!ac)return;if(!on){if(smus)
  const g=ac.createGain();g.gain.value=0;g.connect(ac.destination);g.gain.setTargetAtTime(.05,ac.currentTime,1.2);const os=[];[220,277.18,329.63,440].forEach((f,k)=>{const o=ac.createOscillator(),lg=ac.createGain();o.type=k%2?'triangle':'sine';o.frequency.value=f;o.detune.value=rnd(-6,6);lg.gain.value=k===3?.25:.5;o.connect(lg);lg.connect(g);o.start();os.push(o)});smus={g,os}}catch(e){}}
 function cureFx(b,big){const n=big?40:18;for(let i=0;i<n;i++){const a=rnd(0,TAU),v=rnd(40,big?320:200)*(b.h/H+.4);parts.push({x:b.x+rnd(-.15,.15)*b.h,y:b.y-b.h*rnd(.2,.8),vx:Math.cos(a)*v,vy:Math.sin(a)*v-70,l:rnd(.5,1.1),r:rnd(1.5,4),c:i%3?'#ffe08a':'#bff3e6',g:40})}fx.push({n:'f_cure',x:b.x,y:b.y-b.h*.5,s:b.h*(big?1:.75),t:0,life:.6,rot:rnd(-.3,.3)})}
 function drawCured(dz,b,f){const z=dz.z,t=dz.t;if(t<0)return drawZ(z,b,f);const zi=IMG['z_'+z.spr];if(!zi||!b.w)return;const k=clamp(t/.7,0,1),w=b.w;cx.save();cx.globalAlpha=(1-k)*(1-k);cx.translate(0,-k*b.h*.06);drawZ(z,b,f);cx.globalAlpha=Math.min(1,k*2.5)*(1-k);cx.globalCompositeOperation='lighter';cx.translate(b.x,b.y);cx.scale(z.flip*(1+k*.08),1+k*.08);cx.drawImage(tint('z_'+z.spr,'#ffcf5a'),-w/2,-b.h,w,b.h);cx.restore()}
-function startLevel(i){i=clamp(i,0,4);if(!storySeen[i]&&!(G&&G.phase==='over'&&G.lv===i)){storySeen[i]=1;$('msg').classList.add('hide');playStory(i===0?[0,1]:[i+1],()=>startLevel(i));return}const keep=G&&G.phase!=='lobby'&&G.phase!=='win'&&i>0&&G.lv===i-1;L=LV[i];resize();buildWorld();yaw=0;
+function startLevel(i){i=clamp(i,0,4);if(!storySeen[i]&&!(G&&G.phase==='over'&&G.lv===i)){storySeen[i]=1;$('msg').classList.add('hide');playStory(i===0?[0,1]:[i+1],()=>startLevel(i));return}gaEv('level_start',{level:i+1,players:PL[1].on?2:1,mode:window.__solo?'this_device':'phones'});const keep=G&&G.phase!=='lobby'&&G.phase!=='win'&&i>0&&G.lv===i-1;L=LV[i];resize();buildWorld();yaw=0;
  G={lv:i,hp:100,score:keep?G.score:(G&&G.phase==='over'&&G.lv===i?G.startScore:0),nades:3,zs:[],dying:[],projs:[],crates:[],boss:null,wave:-1,toSpawn:0,spawnT:2.5,phase:'play',kills:0,heads:0,crateT:rnd(14,22),bt:{}};G.startScore=G.score;bindPl(G);PL.forEach(p=>resetPl(p,i));
  pops=[];decals=[];heads=[];claws=[];G.combo=0;G.comboT=0;G.t0=now();G.lvScore=G.score;$('lobby').classList.add('hide');$('msg').classList.add('hide');banner=L.n;bannerSub=L.trait+' · '+L.sub+(i>0?` · New: ${WP[i].n}`:'');bannerT=3.2;nextWave();send()}
 function nextWave(){G.wave++;if(G.wave>=L.waves.length){spawnBoss();return}G.toSpawn=L.waves[G.wave];G.spawnT=G.wave?2.5:3.2;if(G.wave){banner='Wave '+(G.wave+1)+' of '+L.waves.length;bannerSub='';bannerT=2}}
@@ -638,8 +643,8 @@ function mkZ(t,th,d){const T=ZT[t],lv=G.lv;return{t,th,d,hp:T.hp+Math.floor(lv/2
 function spawn(){const r=Math.random(),lv=G.lv;const t=lv>=2&&r<.1+lv*.03?'brute':(lv>=1&&r<.4?'run':(lv===0&&r<.12?'run':'walk'));G.zs.push(mkZ(t,rnd(-1,1)*FOV*.38,rnd(24,30)));if(Math.random()<.3)sfx.groan()}
 function spawnBoss(){const B=L.boss,z=mkZ('brute',rnd(-.15,.15),30);Object.assign(z,{boss:1,kind:B.kind,k:1.9,hp:B.hp,max:B.hp,spd:1.25+G.lv*.1,skin:B.skin,shirt:B.shirt,pants:'#1a1816',spr:B.kind,flip:1});G.boss=z;G.zs.push(z);G.bt={summon:6,charge:5,spit:3,tele:6,ch:0};banner='BOSS';bannerSub=B.n;bannerT=3;sfx.roar();shake=10;G.phase='boss';send()}
 function hurt(z,n){G.hp-=n;hurtF=1;if(!claws.length||claws[claws.length-1].t>.35)claws.push({t:0,x:rnd(.3,.7),a:rnd(-.25,.25)});buzzPad();shake=Math.max(shake,12);sfx.hurt();hurtDir.push({r:wrap(z.th-yaw),t:1});send();if(G.hp<=0){G.hp=0;over()}}
-function over(){G.phase='over';msg('over');send()}
-function clearLevel(){G.score+=1000*(G.lv+1);save.max=Math.max(save.max,Math.min(4,G.lv+1));saveIt();const lv=G.lv;G.phase=lv>=4?'win':'clear';G.zs=[];setTimeout(()=>{if(!G||G.lv!==lv)return;playCard(lv,()=>{if(lv>=4)playStory([6],()=>msg('win'));else msg('clear')})},1800);send()}
+function over(){G.phase='over';gaEv('game_over',{level:G.lv+1,wave:G.wave+1});msg('over');send()}
+function clearLevel(){G.score+=1000*(G.lv+1);save.max=Math.max(save.max,Math.min(4,G.lv+1));saveIt();const lv=G.lv;G.phase=lv>=4?'win':'clear';gaEv('level_complete',{level:lv+1,saved:G.kills,clean_cures:G.heads});if(lv>=4)gaEv('game_win',{saved:G.kills});G.zs=[];setTimeout(()=>{if(!G||G.lv!==lv)return;playCard(lv,()=>{if(lv>=4)playStory([6],()=>msg('win'));else msg('clear')})},1800);send()}
 function fmtT(sec){sec=Math.max(0,Math.round(sec));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
 function msg(kind){const lv=G.lv,ps=actP(),tp=ps.reduce((a,p)=>a+p.pel,0),th=ps.reduce((a,p)=>a+p.pelHit,0),acc=tp?Math.round(100*th/tp):0,hs=G.kills?Math.round(100*G.heads/G.kills):0,secs=(now()-(G.t0||now()))/1000;
  const stars=kind==='over'?0:(acc>=45&&G.hp>=60?3:(acc>=28||G.hp>=40?2:1));
@@ -917,11 +922,11 @@ $('mOff').onclick=()=>{if($('mOff').textContent!=='Got it'){motionPref='off';try
 $('tiltB').onclick=async()=>{if(tiltOn){stopTilt();motionPref='off'}else{if(await startTilt())motionPref='on'}try{localStorage.setItem('ds_motion',motionPref)}catch(e){}};
 track.addEventListener('pointerdown',()=>{dragMoved=0},true);
 track.addEventListener('click',e=>{if(tiltOn&&!e.target.closest('#actB')&&dragMoved<.02){t0=null;offX=offY=0;pa.x=tgt.x=.5;pa.y=tgt.y=.5;placeMini();sendAim()}});
-$('story').addEventListener('click',e=>{if(!storyOn)return;if(e.target.id==='sSkip'){endStory();return}storyOn.next()});addEventListener('keydown',e=>{if(!storyOn)return;if(e.key==='Escape'){endStory();e.preventDefault();e.stopPropagation()}else if(e.key===' '||e.key==='Enter'||e.key==='ArrowRight'){storyOn.next();e.preventDefault();e.stopPropagation()}},true);
+$('story').addEventListener('click',e=>{if(!storyOn)return;if(e.target.id==='sSkip'){gaEv('story_skip',{at:(storyOn.seq[0]||{}).src||''});endStory();return}storyOn.next()});addEventListener('keydown',e=>{if(!storyOn)return;if(e.key==='Escape'){endStory();e.preventDefault();e.stopPropagation()}else if(e.key===' '||e.key==='Enter'||e.key==='ArrowRight'){storyOn.next();e.preventDefault();e.stopPropagation()}},true);
 $('joinBtn').onclick=joinPad;$('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')joinPad()});$('codeIn').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,4)});
 $('quitJ').onclick=()=>show('menu');
 $('quitP').onclick=()=>{trigUp();stopTilt();motionAsked=false;$('mPop').classList.add('hide');clearInterval(linkT);try{pg&&pg.leave().catch(()=>{})}catch(e){}pg=null;linked=0;showJoin();show('menu')};
-$('pickScreen').onclick=()=>{wake();goLandscape();startScreen()};loadAssets();
+$('pickScreen').onclick=()=>{window.__solo=0;gaEv('device_role',{role:'big_screen'});wake();goLandscape();startScreen()};loadAssets();
 let wl=null;function wake(){try{if('wakeLock' in navigator&&!wl)navigator.wakeLock.request('screen').then(l=>{wl=l;l.addEventListener('release',()=>{wl=null})}).catch(()=>{})}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('menu').classList.contains('hide'))wake()});
 const inClaude=!!(window.claude&&claude.use),standalone=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone;
@@ -930,7 +935,7 @@ let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();in
 $('instBtn').onclick=async()=>{if(!instEv)return;instEv.prompt();try{const r=await instEv.userChoice;if(r.outcome==='accepted')$('instBox').classList.add('hide')}catch(e){}instEv=null};
 addEventListener('appinstalled',()=>$('instBox').classList.add('hide'));
 if(!inClaude&&!standalone&&/iphone|ipad|ipod/i.test(navigator.userAgent)){$('instBox').classList.remove('hide');$('instBtn').classList.add('hide');$('instTxt').textContent='To install on iPhone: tap Share, then “Add to Home Screen”.'}
-$('pickPad').onclick=()=>{show('pad');renderWeps(1,0);if(pg)showGp();else{showJoin();setTimeout(()=>$('codeIn').focus(),50)}};
+$('pickPad').onclick=()=>{gaEv('device_role',{role:'controller'});show('pad');renderWeps(1,0);if(pg)showGp();else{showJoin();setTimeout(()=>$('codeIn').focus(),50)}};
 /* ---------- TV CONSOLE ---------- */
 const isTVua=/SmartTV|SMART-TV|Tizen|Web0S|WebOS|NetCast|BRAVIA|GoogleTV|Google TV|Android TV|\bAFT|CrKey|HbbTV|Viera|AQUOS|Roku|VIDAA/i.test(navigator.userAgent);
 function focusFirst(root){const it=focusables(root);if(it.length&&!root.contains(document.activeElement))it[0].focus({preventScroll:true})}
@@ -941,10 +946,10 @@ function showJoinInfo(){const base=location.origin+location.pathname,url=base+'#
  else{$('qrBox').classList.add('hide');$('joinTxt').textContent='On each phone: open this page → Controller → enter the code. Up to two players.'}}
 function openTV(){tvMode=true;show('tvl');loadAssets();$('tvMsg').textContent='';setTimeout(()=>{const t=$('tiles').querySelector('[data-game="dead-signal"]');t&&t.focus({preventScroll:true})},60)}
 function goFull(){try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
-$('pickTV').onclick=()=>{goFull();openTV()};
-$('pickSolo').onclick=()=>{wake();goLandscape();startScreen(true);act();setTimeout(iosTip,1500)};
+$('pickTV').onclick=()=>{window.__solo=0;gaEv('device_role',{role:'tv_console'});goFull();openTV()};
+$('pickSolo').onclick=()=>{window.__solo=1;gaEv('play_mode',{mode:'this_device'});wake();goLandscape();startScreen(true);act();setTimeout(iosTip,1500)};
 function menuMode(m){$('mModes').classList.toggle('hide',m==='multi');$('mMulti').classList.toggle('hide',m!=='multi');try{sessionStorage.setItem('cs_mode',m)}catch(e){}setTimeout(()=>{const t=m==='multi'?$('pickScreen'):$('pickSolo');t&&t.focus({preventScroll:true})},30)}
-$('pickMulti').onclick=()=>menuMode('multi');$('mBack').onclick=()=>menuMode('modes');
+$('pickMulti').onclick=()=>{gaEv('play_mode',{mode:'with_phones'});menuMode('multi')};$('mBack').onclick=()=>menuMode('modes');
 try{if(sessionStorage.getItem('cs_mode')==='multi')menuMode('multi')}catch(e){}
 $('tiles').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;audio();if(t.dataset.game==='dead-signal'){goFull();wake();startScreen()}else{$('tvMsg').textContent=t.querySelector('b').textContent+' is coming soon. The Cure Signal is ready to play.'}});
 function activeLayer(){if(!$('tvl').classList.contains('hide'))return $('tvl');if(!$('scr').classList.contains('hide')){if(!$('msg').classList.contains('hide'))return $('msg');if(!$('lobby').classList.contains('hide'))return $('lobby');return null}if(!$('menu').classList.contains('hide'))return $('menu');return null}
