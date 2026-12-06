@@ -1,7 +1,7 @@
 {
-  "name": "Dead Signal",
-  "short_name": "Dead Signal",
-  "description": "Two-phone zombie shooter. One screen, up to two phones as guns.",
+  "name": "The Cure Signal",
+  "short_name": "Cure Signal",
+  "description": "Your phone is the cure gun. Bring people back from five bad habits on the big screen.",
   "id": "./",
   "start_url": "./",
   "scope": "./",

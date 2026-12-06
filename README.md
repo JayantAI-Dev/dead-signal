@@ -1,10 +1,10 @@
-# Dead Signal
+# The Cure Signal
 
-A two-phone zombie shooter that runs in the browser. One phone (or a laptop, TV or projector) is the **Screen**; a second phone is the **Controller**.
+Bad habits turned people Hollow. A browser game where your phone is the cure gun: every shot is an antidote, and every Hollow you hit stands up as a person again and walks home. One phone (or a laptop, TV or projector) is the **Screen**; a second phone is the **Controller**.
 
 ## Play
 
-Up to **two players**: each phone that joins with the code gets its own crosshair, gun, score, kills and headshots (Player 1 orange, Player 2 cyan). Health is shared.
+Up to **two players**: each phone that joins with the code gets its own crosshair, cure gun, score, people saved and clean cures (Player 1 orange, Player 2 cyan). Health is shared.
 
 **Install it:** on Android/desktop Chrome tap *Install the app* on the menu; on iPhone use Share → *Add to Home Screen*. The installed app runs full screen and works offline once loaded (the phones still need a connection to link).
 
@@ -14,9 +14,19 @@ Up to **two players**: each phone that joins with the code gets its own crosshai
 3. On each phone choose **Controller**, type the code, and tap **Join**, then **Start game**. The second phone becomes Player 2.
 4. Drag on the pad to aim (or turn on **Tilt** and point the phone), hold **FIRE** to shoot.
 
-Five levels (Hollow Rest, Route 9, Blackpine, Fort Ash, Site Zero), each with a boss, and a new gun after every level. Headshots do triple damage. Shoot falling supply crates for health, grenades and ammo.
+Five levels, one bad habit each, with a boss who is that habit:
 
-No controller? Choose **Screen → Play solo** and use touch or a mouse (keys: 1–5 guns, R reload, G grenade).
+| Level | Place | Habit | Boss |
+|---|---|---|---|
+| 1 | Hollow Rest | Laziness | Grave Lord |
+| 2 | Route 9 | Junk food | Junk King |
+| 3 | Blackpine | Lying | Spitter Queen |
+| 4 | Fort Ash | Selfishness | Juggernaut |
+| 5 | Site Zero | Screen addiction | Patient Zero |
+
+Each level opens with a short illustrated story scene (tap, or press the green button, to move on; *Skip story* skips it) and ends with a message and one small, doable tip. You unlock a new cure gun after every level: serum pistol, cure spray, mist SMG, dart rifle and cure launcher. A head hit is a *clean cure* and works three times faster. Shoot falling supply crates for health, cure bombs and refills.
+
+No controller? Choose **Screen → Play solo** and use touch or a mouse (keys: 1–5 guns, R reload, G cure bomb).
 
 
 ## Play on a smart TV (console mode)
