@@ -264,12 +264,27 @@ body.coarse.solo-on .corner{opacity:.55}
 @media (max-height:700px){.deb{gap:8px}.deb h2{font-size:clamp(30px,6vh,46px)}.panel{padding:12px;gap:10px}.stat{padding:6px 9px}.stat b{font-size:19px}.foe .pic{height:84px}.foe img{max-height:84px}.next{min-height:96px}.unlock .pic{height:84px}.stars svg{width:26px;height:26px}#msg{padding-top:max(44px,env(safe-area-inset-top))}}
 .mvp{background:#ffcf5a;color:#0b0f14;font-weight:700;font-size:12px;border-radius:6px;padding:1px 7px}.prow .stat.hi b{color:var(--pc)}
 .acts{display:grid;justify-items:center;gap:6px}.acts .btn{min-width:min(320px,100%)}.acts small{color:var(--mut);font-size:13px}
-.corner{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;display:flex;gap:8px;z-index:3}
+.corner{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;display:flex;gap:8px;z-index:30}
+#msg.cmp{place-content:center;padding:12px max(18px,env(safe-area-inset-left)) 12px max(18px,env(safe-area-inset-right))}
+#msg.cmp .deb{width:min(1100px,100%);gap:10px}
+#msg.cmp .chead{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+#msg.cmp .deb h2{font-size:clamp(34px,10vh,52px)}#msg.cmp .tag{margin:0;text-align:center;font-size:clamp(15px,4.2vh,19px);color:#dfe8e0}
+#msg.cmp .stars svg{width:30px;height:30px}
+#msg.cmp .crow{display:grid;grid-template-columns:minmax(120px,.75fr) minmax(0,1.5fr) minmax(0,1.15fr);gap:12px;align-items:stretch}
+#msg.cmp .cfoe{position:relative;background:#0e151bd9;border:1px solid var(--line);border-radius:16px;padding:10px;display:grid;justify-items:center;align-content:center;gap:2px;text-align:center}
+#msg.cmp .cfoe img{height:clamp(70px,26vh,120px);object-fit:contain}#msg.cmp .cfoe.cured img{filter:sepia(.6) saturate(1.6) brightness(1.05) drop-shadow(0 0 10px #ffd36a99)}
+#msg.cmp .cfoe small{color:var(--mut);font-size:13px}#msg.cmp .cfoe b{font-size:19px}#msg.cmp .cfoe .stamp{top:12px;bottom:auto;left:6px}
+#msg.cmp .stats.c4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:stretch}
+#msg.cmp .stat{display:grid;align-content:center;padding:10px 14px;border-radius:14px}#msg.cmp .stat b{font-size:clamp(24px,8vh,34px)}#msg.cmp .stat span{font-size:14px}
+#msg.cmp .cside{display:grid;gap:10px;align-content:space-between}
+#msg.cmp .cunl{display:flex;align-items:center;gap:10px;background:#0e151bd9;border:1px solid var(--line);border-radius:14px;padding:8px 12px}#msg.cmp .cunl img{width:86px;height:46px;object-fit:contain}#msg.cmp .cunl small{display:block;color:var(--mut);font-size:12.5px}#msg.cmp .cunl b{font-size:18px;color:var(--org)}
+#msg.cmp .tip{font-size:15px;padding:9px 12px}#msg.cmp .btn{min-height:56px;font-size:19px;width:100%}
+.toast{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;width:min(560px,calc(100% - 32px));background:#0e151bf2;border:1px solid #9be15d66;border-radius:14px;padding:12px 16px;color:#f3f1ea;font-size:15px;line-height:1.4;box-shadow:0 10px 40px #000a;transition:opacity .3s}.toast.hide{opacity:0;pointer-events:none}.toast b{color:#9be15d}
 .corner button{min-height:40px;min-width:40px;border-radius:10px;border:1px solid #ffffff22;background:#0008;cursor:pointer;padding:0 10px}
 </style>
 <section id="scr" class="hide">
   <canvas id="cv"></canvas>
-  <div class="corner"><button id="fsBtn" aria-label="Fullscreen">⛶</button><button id="quitS" aria-label="Back to menu">✕</button></div>
+  <div class="toast hide" id="toast" role="status"></div><div class="corner"><button id="fsBtn" aria-label="Fullscreen">⛶</button><button id="quitS" aria-label="Back to menu">✕</button></div>
   <div class="ov" id="lobby"><div class="lob">
     <div class="qrb hide" id="qrBox"><div class="qr" id="qrImg"></div><p>Scan with your phone camera</p></div>
     <div class="lobT">
@@ -669,6 +684,14 @@ function msg(kind){const lv=G.lv,ps=actP(),tp=ps.reduce((a,p)=>a+p.pel,0),th=ps.
  else if(kind==='over'){right=`<div class="panel"><h3>Try again</h3><div class="next" style="background-image:url(assets/bg_${L.bgk}.webp)"><small>Level ${lv+1} of 5</small><b>${L.n}</b><small>${L.sub} · Boss: ${B.n}</small></div><p style="margin:0;color:var(--mut);font-size:14px">Aim for the head for a clean cure: it works three times faster. Shoot falling crates for health and cure bombs.</p>${route}</div>`}
  else{right=`<div class="panel"><h3>Your run</h3>${route}<p style="margin:0;color:var(--mut);font-size:14px">Every level stays unlocked. Pick any of them on the Screen to play again.</p></div>`}
  const btn={clear:`Continue to ${kind==='clear'?LV[lv+1].n:''}`,over:'Retry '+L.n,win:'Play again'}[kind];
+ const cmp=H<=560&&W>H;$('msg').classList.toggle('cmp',cmp);
+ if(cmp){const two=ps.length>1;const cst=two?`${st(ps[0].score.toLocaleString(),ps[0].name,1)}${st(ps[1].score.toLocaleString(),ps[1].name,1)}${st(G.kills,'Saved')}${st(acc+'%','Accuracy')}`:`${st((G.score-(G.lvScore||0)).toLocaleString(),'Score',1)}${st(G.kills,'Saved')}${st(G.heads,'Clean cures')}${st(acc+'%','Accuracy')}`;
+  const fimg=kind==='over'?`z_${G.boss?B.kind:'walker'}`:`z_${B.kind}`,fh=kind==='over'?'Stopped by':'Boss cured',fn=kind==='over'?(G.boss?B.n:'The Hollow'):B.n;
+  let side='';if(kind==='clear'){const w=WP[lv+1];side=`<div class="cunl"><img src="assets/i_${GN[lv+1]}.webp" alt=""><div><small>New cure gun</small><b>${w.n}</b></div></div><div class="tip"><b>Tip</b>${M.tip}</div>`}
+  else if(kind==='over')side=`<div class="tip"><b>Tip</b>Aim for the head: a clean cure works three times faster.</div>`;else side=`<div class="tip"><b>Tip</b>${M.tip}</div>`;
+  $('deb').innerHTML=`<div class="chead"><h2 class="${kind==='over'?'':'win'}">${title}</h2>${kind!=='over'?`<div class="stars">${star(stars>0)}${star(stars>1)}${star(stars>2)}</div>`:''}</div><p class="tag">${tag}</p>
+  <div class="crow"><div class="cfoe${kind==='over'?'':' cured'}"><img src="assets/${fimg}.webp" alt="">${kind==='over'?'':'<span class="stamp">CURED</span>'}<small>${fh}</small><b>${fn}</b></div><div class="stats c4">${cst}</div><div class="cside">${side}<button class="btn" id="mBtn">${btn}</button></div></div>`;
+  $('msg').scrollTop=0;$('msg').classList.remove('hide');fitDeb();setTimeout(()=>{fitDeb();const b=$('mBtn');b&&b.focus({preventScroll:true})},80);return}
  $('deb').innerHTML=`<h2 class="${kind==='over'?'':'win'}">${title}</h2><p class="tag">${tag}</p>${kind!=='over'?`<div class="stars">${star(stars>0)}${star(stars>1)}${star(stars>2)}</div>`:''}
   <div class="dgrid"><div class="panel">${foe}${stats}</div>${right}</div>
   <div class="acts"><button class="btn" id="mBtn">${btn}</button><small>Or press the green button on the controller.</small></div>`;
@@ -841,7 +864,10 @@ $('sNade').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagati
 $('sRel').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();as(PL[0],doReload)});
 $('sQ').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();showHelp()});
 cv.addEventListener('wheel',e=>{if(!G||!soloOn)return;e.preventDefault();nextGun(e.deltaY>0?1:-1)},{passive:false});$('msg').addEventListener('click',e=>{if(e.target.closest('#mBtn'))act()});
-$('fsBtn').onclick=()=>{try{if(document.fullscreenElement){const p=document.exitFullscreen();p&&p.catch&&p.catch(()=>{})}else if(isTouch)goLandscape();else{const p=$('scr').requestFullscreen();p&&p.catch&&p.catch(()=>{})}}catch(e){}};
+function toast(h,ms){const t=$('toast');t.innerHTML=h;t.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add('hide'),ms||6000)}
+const fsCan=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen),fsStand=(()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone}catch(e){return false}})();
+if(fsStand)$('fsBtn').style.display='none';
+$('fsBtn').onclick=()=>{if(!fsCan){$('sHelp').classList.add('off');toast(/iPhone|iPod/.test(navigator.userAgent)?'<b>iPhone browsers can\'t go full screen.</b> Tap <b>Share</b> → <b>Add to Home Screen</b>, then open The Cure Signal from the home screen icon. It opens full screen every time.':'This browser can\'t go full screen. Try Chrome, or add the game to your home screen.',8000);return}try{if(document.fullscreenElement){const p=document.exitFullscreen();p&&p.catch&&p.catch(()=>{})}else if(isTouch)goLandscape();else{const p=$('scr').requestFullscreen();p&&p.catch&&p.catch(()=>{})}}catch(e){}};
 addEventListener('orientationchange',()=>setTimeout(()=>{if(!$('scr').classList.contains('hide'))resize()},300));
 $('quitS').onclick=()=>{try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}cancelAnimationFrame(raf);clearInterval(stTimer);try{grp&&grp.leave().catch(()=>{})}catch(e){}grp=null;G=null;if(tvMode)openTV();else show('menu')};
 
