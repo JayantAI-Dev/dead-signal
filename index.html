@@ -671,7 +671,7 @@ function loadVO(id){audio();if(!ac)return Promise.resolve(null);if(VO[id])return
 function voStop(){if(voSrc){try{voSrc.stop()}catch(e){}voSrc=null}duck(0)}
 function duck(on){if(!smus||!ac)return;const t=ac.currentTime;if(smus.rg)smus.rg.gain.setTargetAtTime(on?.18:.6,t,.25);smus.g.gain.setTargetAtTime(on?.012:.035,t,.25)}
 function voPlay(b){voStop();try{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;g.gain.value=1.15;s.connect(g);g.connect(ac.destination);s.onended=()=>{if(voSrc===s){voSrc=null;duck(0)}};s.start();voSrc=s;duck(1)}catch(e){}}
-function playStory(ids,cb){const seq=[];ids.forEach(k=>STORY[k].forEach((p,j)=>seq.push({src:'assets/story/'+p[0]+'.webp',cap:p[1],ttl:j===0?STITLE[k]:'',vo:'S'+k+'-'+(j+1)})));seq.forEach(x=>loadVO(x.vo));playSeq(seq,cb)}
+function playStory(ids,cb){const seq=[];ids.forEach(k=>STORY[k].forEach((p,j)=>seq.push({src:'assets/story/'+p[0]+'.webp',cap:p[1],ttl:j===0?STITLE[k]:''})));playSeq(seq,cb)}
 function playCard(lv,cb){const M=MSG[lv],l=LV[lv];playSeq([{src:'assets/bg_'+l.bgk+'.webp',card:1,dur:9000,ttl:'Level '+(lv+1)+' cured · '+l.trait,cap:`<span class="mt">${M.t}</span>${M.l}<span class="mtip"><b>Tip</b>${M.tip}</span>`}],cb)}
 function playSeq(seq,cb){
  const el=$('story');let i=-1,tm=0,layer=0;storyOn={cb,seq};el.classList.remove('hide');el.querySelector('.sbar').innerHTML=seq.map(()=>'<i><b></b></i>').join('');storyMusic(1);
