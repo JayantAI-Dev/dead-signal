@@ -291,6 +291,25 @@ body.coarse.solo-on .corner{opacity:.55}
 #msg.cmp .stat{display:grid;align-content:center;padding:10px 14px;border-radius:14px}#msg.cmp .stat b{font-size:clamp(24px,8vh,34px)}#msg.cmp .stat span{font-size:14px}
 #msg.cmp .cside{display:grid;gap:10px;align-content:space-between}
 #msg.cmp .cunl{display:flex;align-items:center;gap:10px;background:#0e151bd9;border:1px solid var(--line);border-radius:14px;padding:8px 12px}#msg.cmp .cunl img{width:86px;height:46px;object-fit:contain}#msg.cmp .cunl small{display:block;color:var(--mut);font-size:12.5px}#msg.cmp .cunl b{font-size:18px;color:var(--org)}
+.newgun{position:relative;overflow:hidden;border-radius:14px;padding:14px 14px 12px;border:1.5px solid #ff7a3d;background:radial-gradient(120% 90% at 20% 30%,#ff5a2a2e,transparent 60%),#160f0c;box-shadow:0 0 0 1px #ff5a2a33,0 0 26px #ff5a2a55;animation:ngPulse 2.2s ease-in-out .6s infinite;display:grid;gap:10px}
+.newgun::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff2e,transparent);animation:ngShine 2.8s ease-in-out .5s infinite;pointer-events:none}
+.newgun h3{margin:0;font-size:15px!important;color:#ffb38a!important;font-weight:700!important;letter-spacing:.02em}
+.ngbadge{position:absolute;top:10px;right:10px;z-index:2;background:var(--org);color:#fff;font:800 11px/1 'Chakra Petch',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:999px;box-shadow:0 0 14px #ff5a2a99;animation:ngBadge 1.1s ease-in-out infinite alternate}
+.newgun .pic{background:radial-gradient(circle,#ff7a3d66,transparent 70%)!important;animation:ngPop .7s cubic-bezier(.2,1.6,.4,1) .15s both}
+.newgun .unlock b{font-size:22px;text-shadow:0 0 14px #ff5a2a88}
+.newgun .meter i b{width:var(--w);animation:ngFill 1.1s ease-out .5s both}
+.nghint{margin:0;font-size:13px;color:#ffcfb3}
+.cunl{position:relative;border:1.5px solid #ff7a3d!important;background:radial-gradient(120% 120% at 15% 50%,#ff5a2a33,transparent 60%),#160f0c!important;box-shadow:0 0 20px #ff5a2a55;animation:ngPulse 2.2s ease-in-out .6s infinite}
+.cunl img{animation:ngPop .7s cubic-bezier(.2,1.6,.4,1) .15s both}
+.cunl small{color:#ffb38a!important;font-weight:600}
+.cunl .ngbadge{top:-9px;right:10px;font-size:10px;padding:4px 8px}
+@keyframes ngPulse{0%,100%{box-shadow:0 0 0 1px #ff5a2a33,0 0 18px #ff5a2a44}50%{box-shadow:0 0 0 1px #ff5a2a77,0 0 34px #ff5a2a88}}
+@keyframes ngShine{0%{left:-60%}55%,100%{left:130%}}
+@keyframes ngBadge{to{transform:scale(1.08)}}
+@keyframes ngPop{0%{transform:scale(.4) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes ngFill{from{width:0}}
+@media (prefers-reduced-motion:reduce){.newgun,.newgun::after,.ngbadge,.cunl,.newgun .pic,.cunl img,.newgun .meter i b{animation:none!important}}
+
 #msg.cmp .tip{font-size:15px;padding:9px 12px}#msg.cmp .btn{min-height:56px;font-size:19px;width:100%}
 .toast{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;width:min(560px,calc(100% - 32px));background:#0e151bf2;border:1px solid #9be15d66;border-radius:14px;padding:12px 16px;color:#f3f1ea;font-size:15px;line-height:1.4;box-shadow:0 10px 40px #000a;transition:opacity .3s}.toast.hide{opacity:0;pointer-events:none}.toast b{color:#9be15d}
 .corner button{min-height:40px;min-width:40px;border-radius:10px;border:1px solid #ffffff22;background:#0008;cursor:pointer;padding:0 10px}
@@ -713,7 +732,7 @@ function msg(kind){const lv=G.lv,ps=actP(),tp=ps.reduce((a,p)=>a+p.pel,0),th=ps.
  const stats=ps.length>1?`<div class="stats">${st((G.score-(G.lvScore||0)).toLocaleString(),'Team score',1)}${st(fmtT(secs),'Time')}${st(Math.max(0,G.hp),'Health left')}</div>${ps.map(prow).join('')}`:`<div class="stats">${st((G.score-(G.lvScore||0)).toLocaleString(),'Level score',1)}${st(G.kills,'Saved')}${st(G.heads,'Clean cures')}${st(acc+'%','Accuracy')}${st(fmtT(secs),'Time')}${st(Math.max(0,G.hp),'Health left')}</div>`;
  let right='';
  if(kind==='clear'){const n=lv+1,w=WP[n],nl=LV[n],dmg=Math.min(1,w.dmg*w.pel/7),rate=Math.min(1,w.rate/11),mag=Math.min(1,w.mag/36);
-  right=`<div class="panel"><h3>New cure gun unlocked</h3><div class="unlock"><div class="pic"><img src="assets/c_${GN[n]}.webp" alt=""></div><div><b>${w.n}</b><div class="meter">Damage<i><b style="width:${dmg*100}%"></b></i></div><div class="meter">Fire rate<i><b style="width:${rate*100}%"></b></i></div><div class="meter">Magazine<i><b style="width:${mag*100}%"></b></i></div></div></div>
+  right=`<div class="panel"><div class="newgun"><span class="ngbadge">New gun</span><h3>🔓 New cure gun unlocked!</h3><div class="unlock"><div class="pic"><img src="assets/c_${GN[n]}.webp" alt=""></div><div><b>${w.n}</b><div class="meter">Damage<i><b style="--w:${dmg*100}%"></b></i></div><div class="meter">Fire rate<i><b style="--w:${rate*100}%"></b></i></div><div class="meter">Magazine<i><b style="--w:${mag*100}%"></b></i></div></div></div><p class="nghint">Ready to use from the next level. Switch guns any time.</p></div>
   <div class="next" style="background-image:url(assets/bg_${nl.bgk}.webp)"><small>Next · level ${n+1} of 5</small><b>${nl.n}</b><small>${nl.sub} · Boss: ${nl.boss.n}</small></div>${route}</div>`}
  else if(kind==='over'){right=`<div class="panel"><h3>Try again</h3><div class="next" style="background-image:url(assets/bg_${L.bgk}.webp)"><small>Level ${lv+1} of 5</small><b>${L.n}</b><small>${L.sub} · Boss: ${B.n}</small></div><p style="margin:0;color:var(--mut);font-size:14px">Aim for the head for a clean cure: it works three times faster. Shoot falling crates for health and cure bombs.</p>${route}</div>`}
  else{right=`<div class="panel"><h3>Your run</h3>${route}<p style="margin:0;color:var(--mut);font-size:14px">Every level stays unlocked. Pick any of them on the Screen to play again.</p></div>`}
@@ -721,7 +740,7 @@ function msg(kind){const lv=G.lv,ps=actP(),tp=ps.reduce((a,p)=>a+p.pel,0),th=ps.
  const cmp=H<=560&&W>H;$('msg').classList.toggle('cmp',cmp);
  if(cmp){const two=ps.length>1;const cst=two?`${st(ps[0].score.toLocaleString(),ps[0].name,1)}${st(ps[1].score.toLocaleString(),ps[1].name,1)}${st(G.kills,'Saved')}${st(acc+'%','Accuracy')}`:`${st((G.score-(G.lvScore||0)).toLocaleString(),'Score',1)}${st(G.kills,'Saved')}${st(G.heads,'Clean cures')}${st(acc+'%','Accuracy')}`;
   const fimg=kind==='over'?`z_${G.boss?B.kind:'walker'}`:`z_${B.kind}`,fh=kind==='over'?'Stopped by':'Boss cured',fn=kind==='over'?(G.boss?B.n:'The Hollow'):B.n;
-  let side='';if(kind==='clear'){const w=WP[lv+1];side=`<div class="cunl"><img src="assets/i_${GN[lv+1]}.webp" alt=""><div><small>New cure gun</small><b>${w.n}</b></div></div><div class="tip"><b>Tip</b>${M.tip}</div>`}
+  let side='';if(kind==='clear'){const w=WP[lv+1];side=`<div class="cunl"><span class="ngbadge">New</span><img src="assets/i_${GN[lv+1]}.webp" alt=""><div><small>🔓 New cure gun unlocked!</small><b>${w.n}</b></div></div><div class="tip"><b>Tip</b>${M.tip}</div>`}
   else if(kind==='over')side=`<div class="tip"><b>Tip</b>Aim for the head: a clean cure works three times faster.</div>`;else side=`<div class="tip"><b>Tip</b>${M.tip}</div>`;
   $('deb').innerHTML=`<div class="chead"><h2 class="${kind==='over'?'':'win'}">${title}</h2>${kind!=='over'?`<div class="stars">${star(stars>0)}${star(stars>1)}${star(stars>2)}</div>`:''}</div><p class="tag">${tag}</p>
   <div class="crow"><div class="cfoe${kind==='over'?'':' cured'}"><img src="assets/${fimg}.webp" alt="">${kind==='over'?'':'<span class="stamp">CURED</span>'}<small>${fh}</small><b>${fn}</b></div><div class="stats c4">${cst}</div><div class="cside">${side}<button class="btn" id="mBtn">${btn}</button></div></div>`;
