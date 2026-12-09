@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#05080b">
+<title>Body Runner · Motion test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05080b;--card:#0e151b;--line:#1f2b34;--txt:#e8f1e4;--mut:#8fa099;--grn:#9be15d;--org:#ff7a3d;--yel:#ffcf5a;--blu:#5ab8ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:"Chakra Petch",system-ui,sans-serif;overscroll-behavior:none}
+body{display:flex;flex-direction:column;min-height:100dvh;padding:max(12px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
+h1{margin:4px 0 2px;font-size:24px;letter-spacing:.02em}h1 span{color:var(--grn)}
+p{margin:6px 0;color:var(--mut);line-height:1.45;font-size:15px}
+.scr{display:none;flex-direction:column;gap:12px;flex:1}.scr.on{display:flex}
+.btn{appearance:none;border:0;border-radius:14px;padding:15px 18px;font:700 17px "Chakra Petch";background:var(--grn);color:#08110a;cursor:pointer;width:100%}
+.btn.sec{background:#17222b;color:var(--txt);border:1px solid var(--line)}
+.btn.small{padding:9px 12px;font-size:14px;width:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.how{display:grid;gap:10px}.how div{display:flex;gap:12px;align-items:center;font-size:15px}.how i{font-style:normal;font-size:26px;width:36px;text-align:center}
+.big{font-size:42px;font-weight:700;text-align:center;min-height:56px;letter-spacing:.04em;transition:transform .12s}
+.prompt{font-size:22px;text-align:center;color:var(--yel);min-height:30px}
+#cv{width:100%;height:34vh;min-height:220px;border-radius:16px;background:#0a1016;display:block}
+#gr{width:100%;height:110px;border-radius:12px;background:#0a1016;display:block}
+.counts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.counts div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center}
+.counts b{display:block;font-size:22px}.counts span{font-size:12px;color:var(--mut)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.set label{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14px;margin:10px 0}
+.set input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--grn)}
+.seg{display:flex;background:#17222b;border-radius:12px;padding:3px;gap:3px}.seg button{flex:1;border:0;border-radius:9px;padding:9px;background:transparent;color:var(--mut);font:600 14px "Chakra Petch"}.seg button.on{background:var(--grn);color:#08110a}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.res div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.res b{font-size:28px;display:block}
+.ok{color:var(--grn)}.bad{color:#ff6b5a}.mid{color:var(--yel)}
+#log{font:500 12px ui-monospace,monospace;color:var(--mut);max-height:120px;overflow:auto;white-space:pre-line}
+.pill{display:inline-block;font-size:12px;padding:3px 9px;border-radius:99px;background:#17222b;color:var(--mut)}
+.flash{animation:fl .5s}@keyframes fl{0%{transform:scale(1.25)}100%{transform:none}}
+.steps{display:flex;gap:6px;justify-content:center}.steps i{width:9px;height:9px;border-radius:50%;background:#26333d}.steps i.on{background:var(--grn)}
+.desk{display:none}@media (hover:hover) and (pointer:fine){.desk{display:block}}
+</style>
+</head>
+<body>
+
+<!-- 1. intro -->
+<section class="scr on" id="sIntro">
+ <h1>Body Runner <span>· motion test</span></h1>
+ <p>This checks how well your phone can feel your moves before we build the full game. Hold the phone with both hands at your chest, screen facing you, like a steering wheel.</p>
+ <div class="card how">
+  <div><i>↔️</i><span><b>Lean</b> your body left or right to change lane</span></div>
+  <div><i>⬆️</i><span><b>Jump</b> for real to jump</span></div>
+  <div><i>⬇️</i><span><b>Squat</b> down quickly to slide</span></div>
+ </div>
+ <p>Each move plays its own sound, so you can test without looking at the screen. Give yourself about a metre of space.</p>
+ <p class="desk card">On a computer? Open this page on your phone. You can still try it here with the arrow keys.</p>
+ <div style="flex:1"></div>
+ <button class="btn" id="bStart">Allow motion and start</button>
+ <p id="err" class="bad" style="text-align:center"></p>
+</section>
+
+<!-- 2. calibration -->
+<section class="scr" id="sCal">
+ <h1>Quick setup</h1>
+ <div class="steps"><i id="st1"></i><i id="st2"></i></div>
+ <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px">
+  <div class="big" id="calBig">Stand still</div>
+  <p id="calTxt" style="text-align:center;font-size:17px">Hold the phone at your chest, screen facing you, and stand still.</p>
+ </div>
+</section>
+
+<!-- 3. live -->
+<section class="scr" id="sLive">
+ <div class="row" style="justify-content:space-between;align-items:center"><h1 style="font-size:20px">Body Runner <span>· test</span></h1><span class="pill" id="rate">– Hz</span></div>
+ <canvas id="cv"></canvas>
+ <div class="big" id="last">Ready</div>
+ <div class="prompt" id="prompt"></div>
+ <div class="counts"><div><b id="cL">0</b><span>Left</span></div><div><b id="cR">0</b><span>Right</span></div><div><b id="cJ">0</b><span>Jumps</span></div><div><b id="cS">0</b><span>Squats</span></div></div>
+ <canvas id="gr"></canvas>
+ <div class="row"><button class="btn" id="bTest" style="flex:2">Run accuracy test</button><button class="btn sec" id="bSet" style="flex:1">Settings</button></div>
+ <div class="card set" id="setCard" style="display:none">
+  <div class="seg" id="laneSeg"><button data-m="hold" class="on">Lean & hold</button><button data-m="step">Lean to step</button></div>
+  <p id="laneHelp" style="font-size:13px">Lean & hold: lean left to stay in the left lane, stand straight for the middle.</p>
+  <label>Lean angle <b id="vLean"></b><input type="range" id="rLean" min="8" max="30" step="1"></label>
+  <label>Jump sensitivity <b id="vJump"></b><input type="range" id="rJump" min="1" max="10" step="1"></label>
+  <label>Squat sensitivity <b id="vSquat"></b><input type="range" id="rSquat" min="1" max="10" step="1"></label>
+  <label style="grid-template-columns:1fr auto;align-items:center">Sounds <input type="checkbox" id="cSnd" checked style="width:22px;height:22px;accent-color:var(--grn)"></label>
+  <div class="row"><button class="btn small sec" id="bRecal">Set up again</button><button class="btn small sec" id="bReset">Reset counts</button><button class="btn small sec" id="bCopy">Copy my settings</button></div>
+  <div id="log" style="margin-top:10px"></div>
+ </div>
+</section>
+
+<!-- 4. result -->
+<section class="scr" id="sRes">
+ <h1>Your results</h1>
+ <div class="big" id="resBig">–</div>
+ <div class="res" id="resGrid"></div>
+ <div class="card"><p id="resTip" style="margin:0"></p></div>
+ <div style="flex:1"></div>
+ <button class="btn" id="bAgain">Back to free play</button>
+ <button class="btn sec" id="bRetest">Run the test again</button>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+const show=id=>document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let S=Object.assign({lean:15,jump:6,squat:6,mode:'hold',snd:true,sign:1},JSON.parse(localStorage.getItem('bodyRunnerTest')||'{}'));
+const saveS=()=>{try{localStorage.setItem('bodyRunnerTest',JSON.stringify(S))}catch(e){}};
+
+/* ---------- sound ---------- */
+let AC=null;function beep(f1,f2,dur,pan=0,type='sine',vol=.25){if(!S.snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain(),p=AC.createStereoPanner?AC.createStereoPanner():null;o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);if(p){p.pan.value=pan;g.connect(p);p.connect(AC.destination)}else g.connect(AC.destination);o.start(t);o.stop(t+dur+.02)}catch(e){}}
+const SND={jump:()=>beep(420,1100,.22,0,'triangle'),squat:()=>beep(520,160,.25,0,'sawtooth',.15),left:()=>beep(330,330,.09,-.9,'square',.12),right:()=>beep(660,660,.09,.9,'square',.12),center:()=>beep(500,500,.05,0,'sine',.08),ok:()=>{beep(660,990,.12);setTimeout(()=>beep(990,1320,.14),110)},miss:()=>beep(200,120,.3,0,'sawtooth',.12)};
+function say(t){try{if(!S.snd||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=1.15;speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- sensor maths ---------- */
+let g0=null,gHat=null,xHat=null,G=9.81;           // calibrated gravity
+let gLP=null;                                      // low-passed gravity (for tilt)
+let lastT=0,hzN=0,hzT=0;
+const hist=[];                                     // for the graph
+const norm=v=>{const m=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/m,v[1]/m,v[2]/m]};
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+function setFrame(g){g0=g;G=Math.hypot(...g)||9.81;gHat=norm(g);let x=[1-gHat[0]*gHat[0],-gHat[0]*gHat[1],-gHat[0]*gHat[2]];if(Math.hypot(...x)<.3)x=[-gHat[1]*gHat[0],1-gHat[1]*gHat[1],-gHat[1]*gHat[2]];xHat=norm(x);gLP=g.slice()}
+
+/* thresholds from the sliders */
+const TH=()=>({ff:.22+S.jump*.035,ffMs:120-S.jump*7,dip:.9-S.squat*.025,spike:1.55-S.squat*.035,lean:S.lean});
+
+/* ---------- move detection ---------- */
+const st={ffStart:0,jumpT:-9,dipT:-9,dipMin:1,spikeT:-9,cand:0,lane:1,armed:true,angle:0,f:1};
+function emit(m,info=''){window.dispatchEvent(new CustomEvent('move',{detail:{m,info}}))}
+function sample(ax,ay,az,t){
+ if(!g0)return;const a=[ax,ay,az],T=TH();
+ const f=dot(a,gHat)/G; st.f=f;  // vertical load in g (1 = standing still)
+ // tilt: only follow gravity when the body is fairly steady
+ const k=Math.abs(f-1)<.35?.12:.015;for(let i=0;i<3;i++)gLP[i]+=(a[i]-gLP[i])*k;
+ const lat=dot(norm(gLP),xHat)*S.sign;st.angle=Math.asin(clamp(lat,-1,1))*57.3;
+ // JUMP: a short free fall
+ if(f<T.ff){if(!st.ffStart)st.ffStart=t;if(t-st.ffStart>=T.ffMs&&t-st.jumpT>650){st.jumpT=t;st.cand=0;emit('jump',`free fall ${Math.round(t-st.ffStart)}ms`)}}else st.ffStart=0;
+ // SQUAT: dip below 1 g, then a push above 1 g, and no free fall after it
+ if(t-st.jumpT>800&&t-(st.sqT||-9e9)>700){
+  if(f<T.dip){if(t-st.dipT>900){st.dipT=t;st.dipMin=f}else st.dipMin=Math.min(st.dipMin,f)}
+  if(f>T.spike&&t-st.dipT<750&&!st.cand){st.cand=t}
+  if(st.cand&&t-st.cand>330){if(t-st.jumpT>500){st.sqT=t;emit('squat',`dip ${st.dipMin.toFixed(2)}g`)}st.cand=0;st.dipT=-9}
+ }
+ // LANES
+ const A=st.angle,L=T.lean;
+ if(Math.abs(f-1)<.5){
+  if(S.mode==='hold'){let nl=st.lane;if(A<-L)nl=0;else if(A>L)nl=2;else if(Math.abs(A)<L*.55)nl=1;if(nl!==st.lane){const from=st.lane;st.lane=nl;emit(nl===0?'left':nl===2?'right':'center',`${A.toFixed(0)}°`)}}
+  else{if(st.armed&&A<-L){st.armed=false;st.lane=Math.max(0,st.lane-1);emit('left',`${A.toFixed(0)}°`)}else if(st.armed&&A>L){st.armed=false;st.lane=Math.min(2,st.lane+1);emit('right',`${A.toFixed(0)}°`)}else if(Math.abs(A)<L*.5)st.armed=true}
+ }
+ hist.push({f,a:A,t});if(hist.length>240)hist.shift();
+}
+let calCb=null,calBuf=[];
+function onMotion(e){const g=e.accelerationIncludingGravity;if(!g||g.x==null)return;const t=performance.now();hzN++;if(t-hzT>1000){$('rate').textContent=hzN+' Hz';hzN=0;hzT=t}
+ if(calCb){calCb(g.x,g.y,g.z,t);return}sample(g.x,g.y,g.z,t)}
+
+/* ---------- start / permissions ---------- */
+let wake=null;async function keepAwake(){try{wake=await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&wake)keepAwake()});
+let gotMotion=false;
+$('bStart').onclick=async()=>{beep(600,900,.1);$('err').textContent='';
+ try{if(typeof DeviceMotionEvent!=='undefined'&&DeviceMotionEvent.requestPermission){const r=await DeviceMotionEvent.requestPermission();if(r!=='granted'){$('err').textContent='Motion access was blocked. Close the tab, open the page again and tap Allow.';return}}}catch(e){}
+ window.addEventListener('devicemotion',e=>{gotMotion=true;onMotion(e)});keepAwake();
+ setTimeout(()=>{if(!gotMotion){$('err').innerHTML='No motion sensor found on this device. Trying keyboard mode: use ← → ↑ ↓.';desk();}},1200);
+ if(S.cal){setFrame(S.cal);liveStart()}else calibrate()};
+
+function calibrate(){show('sCal');$('st1').className='on';$('st2').className='';$('calBig').textContent='Stand still';$('calTxt').textContent='Hold the phone at your chest, screen facing you, and stand still.';say('Hold the phone at your chest and stand still');calBuf=[];let t0=0;
+ calCb=(x,y,z,t)=>{if(!t0)t0=t;calBuf.push([x,y,z]);if(t-t0>2200){const n=calBuf.length,avg=[0,1,2].map(i=>calBuf.reduce((s,v)=>s+v[i],0)/n),sd=Math.sqrt(calBuf.reduce((s,v)=>s+(v[0]-avg[0])**2+(v[1]-avg[1])**2+(v[2]-avg[2])**2,0)/n);
+  if(sd>1.2){calBuf=[];t0=t;$('calBig').textContent='A bit stiller…';return}
+  setFrame(avg);S.sign=1;$('st2').className='on';$('calBig').textContent='Lean LEFT';$('calTxt').textContent='Now lean your body to the left, then come back to the middle.';say('Now lean to the left');beep(600,900,.12);
+  calCb=(x,y,z,t)=>{const k=.15;for(let i=0;i<3;i++)gLP[i]+=([x,y,z][i]-gLP[i])*k;const lat=dot(norm(gLP),xHat),ang=Math.asin(clamp(lat,-1,1))*57.3;
+   if(Math.abs(ang)>14){S.sign=ang<0?1:-1;S.cal=g0;saveS();calCb=null;SND.ok();$('calBig').textContent='All set!';$('calTxt').textContent='';setTimeout(liveStart,900)}}}}}
+
+/* ---------- live screen ---------- */
+const C={left:0,right:0,jump:0,squat:0};let lastMove='',lastMoveT=0,jumpAnim=-9,squatAnim=-9,laneX=1;
+function liveStart(){show('sLive');st.lane=1;laneX=1;say('Ready. Try leaning, jumping and squatting');requestAnimationFrame(loop)}
+const LBL={left:['⬅ LEFT','var(--blu)'],right:['RIGHT ➡','var(--blu)'],center:['MIDDLE','var(--mut)'],jump:['⬆ JUMP!','var(--grn)'],squat:['⬇ SQUAT!','var(--org)']};
+window.addEventListener('move',e=>{const {m,info}=e.detail,t=performance.now();
+ if(m==='jump')jumpAnim=t;if(m==='squat')squatAnim=t;if(C[m]!=null){C[m]++;}
+ $('cL').textContent=C.left;$('cR').textContent=C.right;$('cJ').textContent=C.jump;$('cS').textContent=C.squat;
+ if(m!=='center'||!test){const b=$('last');b.textContent=LBL[m][0];b.style.color=LBL[m][1];b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash')}
+ (SND[m]||(()=>{}))();if(navigator.vibrate&&m!=='center')navigator.vibrate(m==='jump'?40:25);
+ const lg=$('log');lg.textContent=`${(t/1000).toFixed(1)}s  ${m.padEnd(6)} ${info}\n`+lg.textContent.slice(0,1500);
+ if(test)testMove(m)});
+
+/* lane view */
+const cv=$('cv'),cx=cv.getContext('2d'),gr=$('gr'),gx=gr.getContext('2d');
+function fit(c){const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(r.width*d)){c.width=Math.round(r.width*d);c.height=Math.round(r.height*d)}return d}
+let scroll=0,lastF=performance.now();
+function loop(t){const dt=Math.min(.05,(t-lastF)/1000);lastF=t;scroll=(scroll+dt*1.2)%1;
+ const d=fit(cv),W=cv.width,H=cv.height;cx.clearRect(0,0,W,H);
+ const hz=H*.12,bot=H,cxm=W/2,topW=W*.16,botW=W*1.05;
+ // road
+ cx.fillStyle='#0f1a22';cx.beginPath();cx.moveTo(cxm-topW/2,hz);cx.lineTo(cxm+topW/2,hz);cx.lineTo(cxm+botW/2,bot);cx.lineTo(cxm-botW/2,bot);cx.fill();
+ const lx=(l,y)=>{const p=(y-hz)/(bot-hz),w=topW+(botW-topW)*p;return cxm-w/2+w*(l/3)};
+ cx.lineWidth=2*d;for(let l=0;l<=3;l++){cx.strokeStyle=l%3?'#5ab8ff66':'#9be15d88';cx.beginPath();cx.moveTo(lx(l,hz),hz);cx.lineTo(lx(l,bot),bot);cx.stroke()}
+ for(let i=0;i<8;i++){const p=((i/8+scroll)%1),y=hz+(bot-hz)*p*p;cx.fillStyle=`rgba(155,225,93,${.08+p*.2})`;cx.fillRect(lx(0,y),y,lx(3,y)-lx(0,y),Math.max(1,2*d*p))}
+ // runner
+ laneX+=(st.lane-laneX)*Math.min(1,dt*12);const ry=H*.8,rx=lx(laneX+.5,ry);
+ const jt=(t-jumpAnim)/600,jh=jt>=0&&jt<1?Math.sin(jt*Math.PI)*H*.28:0,sq=(t-squatAnim)/600,sh=sq>=0&&sq<1?.5:1;
+ cx.fillStyle='rgba(0,0,0,.45)';cx.beginPath();cx.ellipse(rx,ry+H*.06,W*.06*(1-jh/H),H*.02,0,0,7);cx.fill();
+ const bw=W*.07,bh=H*.2*sh;cx.fillStyle=jh?'#9be15d':sh<1?'#ff7a3d':'#e8f1e4';cx.beginPath();cx.roundRect(rx-bw/2,ry+H*.05-bh-jh,bw,bh,bw*.4);cx.fill();
+ cx.beginPath();cx.arc(rx,ry+H*.05-bh-jh-bw*.42,bw*.38,0,7);cx.fill();
+ // tilt meter
+ const A=clamp(st.angle,-35,35);cx.fillStyle='#ffffff18';cx.fillRect(W*.1,H*.04,W*.8,6*d);cx.fillStyle='#ffcf5a';cx.fillRect(W/2+(A/35)*W*.4-4*d,H*.04-4*d,8*d,14*d);
+ cx.fillStyle='#ffffff55';[-1,1].forEach(s=>cx.fillRect(W/2+s*(S.lean/35)*W*.4-1*d,H*.04-6*d,2*d,18*d));
+ // graph
+ const d2=fit(gr),GW=gr.width,GH=gr.height,T=TH();gx.clearRect(0,0,GW,GH);const yv=v=>GH-(clamp(v,0,2.2)/2.2)*GH;
+ gx.setLineDash([4*d2,4*d2]);[[T.ff,'#9be15d'],[T.dip,'#ff7a3d'],[T.spike,'#ff7a3d'],[1,'#ffffff44']].forEach(([v,c])=>{gx.strokeStyle=c;gx.lineWidth=1*d2;gx.beginPath();gx.moveTo(0,yv(v));gx.lineTo(GW,yv(v));gx.stroke()});gx.setLineDash([]);
+ gx.lineWidth=2*d2;gx.strokeStyle='#e8f1e4';gx.beginPath();hist.forEach((h,i)=>{const x=i/240*GW;i?gx.lineTo(x,yv(h.f)):gx.moveTo(x,yv(h.f))});gx.stroke();
+ gx.strokeStyle='#ffcf5a';gx.beginPath();hist.forEach((h,i)=>{const x=i/240*GW,y=GH/2-clamp(h.a,-40,40)/40*GH/2;i?gx.lineTo(x,y):gx.moveTo(x,y)});gx.stroke();
+ gx.fillStyle='#8fa099';gx.font=`${11*d2}px Chakra Petch`;gx.fillText('white: up/down force   yellow: lean',6*d2,13*d2);
+ if(test)testTick(t);
+ requestAnimationFrame(loop)}
+
+/* ---------- accuracy test ---------- */
+let test=null;
+const TXT={left:'Lean LEFT',right:'Lean RIGHT',jump:'JUMP',squat:'SQUAT'};
+$('bTest').onclick=()=>{const seq=['left','right','jump','squat','left','right','jump','squat','left','right','jump','squat'].sort(()=>Math.random()-.5);test={seq,i:-1,res:[],t:0,phase:'rest',got:null,wrong:[]};$('setCard').style.display='none';$('bTest').disabled=true;say('Accuracy test. Do each move when you hear it.');setTimeout(nextPrompt,2600)};
+function nextPrompt(){if(!test)return;test.i++;if(test.i>=test.seq.length)return finishTest();const m=test.seq[test.i];test.cur=m;test.t=performance.now();test.phase='go';test.wrong=[];
+ $('prompt').textContent=`${test.i+1}/12 · ${TXT[m]}${m==='left'||m==='right'?' (then back to the middle)':''}`;say(TXT[m].toLowerCase());}
+function testMove(m){if(!test||test.phase!=='go')return;if(m==='center')return;if(m===test.cur){test.res.push({m:test.cur,ok:true,ms:performance.now()-test.t});SND.ok();endPrompt()}else test.wrong.push(m)}
+function testTick(t){if(test&&test.phase==='go'&&t-test.t>3600){test.res.push({m:test.cur,ok:false,wrong:test.wrong.slice()});SND.miss();endPrompt()}}
+function endPrompt(){test.phase='rest';$('prompt').textContent='…';setTimeout(nextPrompt,1700)}
+function finishTest(){const R=test.res,by={};for(const m of ['left','right','jump','squat']){const r=R.filter(x=>x.m===m);by[m]={ok:r.filter(x=>x.ok).length,n:r.length,ms:r.filter(x=>x.ok).reduce((s,x)=>s+x.ms,0)/Math.max(1,r.filter(x=>x.ok).length)}}
+ const tot=R.filter(x=>x.ok).length,pct=Math.round(tot/R.length*100),extra=R.reduce((s,x)=>s+(x.wrong?x.wrong.length:0),0);
+ $('resBig').innerHTML=`<span class="${pct>=85?'ok':pct>=60?'mid':'bad'}">${pct}%</span>`;
+ $('resGrid').innerHTML=Object.entries(by).map(([m,v])=>`<div><span style="color:var(--mut);font-size:13px">${TXT[m]}</span><b class="${v.ok===v.n?'ok':v.ok?'mid':'bad'}">${v.ok}/${v.n}</b><span style="color:var(--mut);font-size:12px">${v.ok?Math.round(v.ms)+' ms to react':'not caught'}</span></div>`).join('');
+ const tips=[];if(by.jump.ok<by.jump.n)tips.push('Some jumps were missed: raise Jump sensitivity a step.');if(by.squat.ok<by.squat.n)tips.push('Some squats were missed: raise Squat sensitivity, or squat a little faster.');if(by.left.ok+by.right.ok<by.left.n+by.right.n)tips.push('Some lane changes were missed: lower the Lean angle.');if(extra>2)tips.push(`${extra} extra moves fired by mistake: lower the sensitivity for those moves.`);if(!tips.length)tips.push('Everything was caught. This control style works on your phone. 🎉');
+ $('resTip').innerHTML=tips.join('<br>');say(`You scored ${pct} percent`);test=null;$('bTest').disabled=false;$('prompt').textContent='';show('sRes')}
+$('bAgain').onclick=()=>show('sLive');$('bRetest').onclick=()=>{show('sLive');$('bTest').click()};
+
+/* ---------- settings ---------- */
+function syncSet(){$('rLean').value=S.lean;$('rJump').value=S.jump;$('rSquat').value=S.squat;$('vLean').textContent=S.lean+'°';$('vJump').textContent=S.jump+'/10';$('vSquat').textContent=S.squat+'/10';$('cSnd').checked=S.snd;
+ document.querySelectorAll('#laneSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));$('laneHelp').textContent=S.mode==='hold'?'Lean & hold: lean left to stay in the left lane, stand straight for the middle.':'Lean to step: each lean moves one lane, then straighten up.'}
+syncSet();
+$('bSet').onclick=()=>{const c=$('setCard');c.style.display=c.style.display==='none'?'block':'none';if(c.style.display==='block')c.scrollIntoView({behavior:'smooth'})};
+$('rLean').oninput=e=>{S.lean=+e.target.value;saveS();syncSet()};$('rJump').oninput=e=>{S.jump=+e.target.value;saveS();syncSet()};$('rSquat').oninput=e=>{S.squat=+e.target.value;saveS();syncSet()};$('cSnd').onchange=e=>{S.snd=e.target.checked;saveS()};
+document.querySelectorAll('#laneSeg button').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;st.lane=1;saveS();syncSet()});
+$('bRecal').onclick=()=>{delete S.cal;saveS();calibrate()};
+$('bReset').onclick=()=>{for(const k in C)C[k]=0;$('cL').textContent=$('cR').textContent=$('cJ').textContent=$('cS').textContent=0;$('log').textContent=''};
+$('bCopy').onclick=async()=>{const txt=`Body Runner settings: lanes=${S.mode}, lean=${S.lean}°, jump=${S.jump}/10, squat=${S.squat}/10, phone=${navigator.userAgent.match(/\(([^)]+)\)/)?.[1]||'?'}`;try{await navigator.clipboard.writeText(txt);$('bCopy').textContent='Copied ✓'}catch(e){prompt('Copy this:',txt)}setTimeout(()=>$('bCopy').textContent='Copy my settings',2000)};
+
+/* ---------- keyboard fallback (computer) ---------- */
+function desk(){if(!g0){setFrame([0,9.81,0])}liveStart()}
+window.addEventListener('keydown',e=>{if(!document.getElementById('sLive').classList.contains('on'))return;const k=e.key;
+ if(k==='ArrowLeft'){if(S.mode==='hold'&&st.lane===2){st.lane=1;emit('center','key')}else if(st.lane>0){st.lane--;emit('left','key')}}
+ if(k==='ArrowRight'){if(S.mode==='hold'&&st.lane===0){st.lane=1;emit('center','key')}else if(st.lane<2){st.lane++;emit('right','key')}}
+ if(k==='ArrowUp')emit('jump','key');if(k==='ArrowDown')emit('squat','key')});
+</script>
+</body>
+</html>
