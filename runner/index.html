@@ -15,6 +15,8 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
 #cv{position:fixed;inset:0;width:100%;height:100%;display:block}
 .ov{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(16px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom));z-index:10;overflow:auto;background:radial-gradient(120% 90% at 50% 20%,#0d1a14cc,#05080bf2)}
 .ov.on{display:flex}
+#oMenu{background:linear-gradient(180deg,#05080b00 0%,#05080b40 30%,#05080be0 58%,#05080bf8 80%),url(art/cover.webp) center 18%/cover}@media (min-aspect-ratio:1/1){#oMenu{background:linear-gradient(90deg,#05080bf2 0%,#05080bcc 45%,#05080b33 100%),url(art/cover_wide.webp) center/cover}#oMenu .wrap{margin-right:auto;margin-left:4vw}}
+#oMenu .wrap{justify-content:flex-end}
 .wrap{width:min(560px,100%);display:flex;flex-direction:column;gap:12px}
 h1{font:400 clamp(44px,12vw,78px)/.95 Creepster;color:var(--grn);margin:0;text-align:center;text-shadow:0 0 28px #9be15d66;letter-spacing:.02em}
 h2{font:400 clamp(30px,8vw,44px)/1 Creepster;color:var(--grn);margin:0;text-align:center}
@@ -232,25 +234,25 @@ const save=()=>{try{localStorage.setItem('signalRun',JSON.stringify(SV))}catch(e
 
 /* ================= content ================= */
 const CH=[
- {n:'Hollow Rest',sub:'The graveyard',bg:'yard',boss:'Grave Lord',bk:'lord',habit:'Laziness',dist:600,spd:8.5,road:['#2a2f26','#23281f'],edge:'#4a5a3c',side:['tombstone','deadtree','cross','tombstone'],low:['tombstone','log','crate'],wall:['car'],
+ {n:'Hollow Rest',sub:'The graveyard',bg:'yard',boss:'Grave Lord',bk:'lord',habit:'Laziness',dist:600,spd:8.5,road:['#2a2f26','#23281f'],edge:'#4a5a3c',side:['tombstone','deadtree','cross','tombstone'],low:['barricade','tombstone','barricade','log'],wall:['bus','car','tram'],
   intro:'Zone 1 · Hollow Rest. The old graveyard is crawling with Hollows who stopped moving years ago. The Grave Lord hates anyone who runs.',
   win:'The relay tower in Hollow Rest hums back to life. You hand the Grave Lord a vial, and the man who never left his couch takes his first step in years.',tip:'A body that moves is a body that lives. Take the stairs today.'},
- {n:'Route 9',sub:'The city',bg:'city',boss:'Junk King',bk:'butcher',habit:'Junk food',dist:800,spd:9.5,road:['#2b2d33','#24262b'],edge:'#565c66',side:['streetlight','hydrant','lamp','streetlight'],low:['barrel','crate','sandbag'],wall:['car','car'],
+ {n:'Route 9',sub:'The city',bg:'city',boss:'Junk King',bk:'butcher',habit:'Junk food',dist:800,spd:9.5,road:['#2b2d33','#24262b'],edge:'#565c66',side:['streetlight','hydrant','lamp','streetlight'],low:['barricade','barrel','barricade','sandbag'],wall:['bus','tram','car'],
   intro:'Zone 2 · Route 9. Neon signs still flicker over empty food stalls. The Junk King rules the highway, and he is hungry.',
   win:'Route 9 lights up. The Junk King tastes something real for the first time in years, and the city starts to wake.',tip:'Swap one packet of chips for fruit this week.'},
- {n:'Blackpine',sub:'The forest',bg:'forest',boss:'Malice',bk:'malice',habit:'Lying',dist:1000,spd:10.2,road:['#29301f','#222818'],edge:'#3c4a2c',side:['pine','pine','deadtree','rock'],low:['log','rock','log'],wall:['car'],
+ {n:'Blackpine',sub:'The forest',bg:'forest',boss:'Malice',bk:'malice',habit:'Lying',dist:1000,spd:10.2,road:['#29301f','#222818'],edge:'#3c4a2c',side:['pine','pine','deadtree','rock'],low:['log','barricade','rock'],wall:['bus','car'],
   intro:'Zone 3 · Blackpine. The forest whispers half-truths. Malice hides in the fog and knows every lie you ever told.',
   win:'The fog over Blackpine lifts. Malice says one true sentence, then another, and the trees stop whispering.',tip:'Say the true thing today, even when it is harder.'},
- {n:'Fort Ash',sub:'The army base',bg:'base',boss:'Juggernaut',bk:'jug',habit:'Selfishness',dist:1200,spd:10.8,road:['#2f2c27','#282520'],edge:'#5a5040',side:['sandbag','hazard','tank','sandbag'],low:['sandbag','crate','barrel'],wall:['car','tank'],
+ {n:'Fort Ash',sub:'The army base',bg:'base',boss:'Juggernaut',bk:'jug',habit:'Selfishness',dist:1200,spd:10.8,road:['#2f2c27','#282520'],edge:'#5a5040',side:['sandbag','hazard','tank','sandbag'],low:['barricade','sandbag','barricade','crate'],wall:['bus','tank','car'],
   intro:'Zone 4 · Fort Ash. Supplies are piled high behind locked gates. The Juggernaut keeps everything for himself.',
   win:'The gates of Fort Ash swing open. The Juggernaut hands out the supplies he hoarded, one crate at a time.',tip:'Share something today: time, food or a kind word.'},
- {n:'Site Zero',sub:'The lab',bg:'lab',boss:'Patient Zero',bk:'zero',habit:'Screen addiction',dist:1500,spd:11.4,road:['#1f2a2e','#192326'],edge:'#2f5a5f',side:['tank','hazard','lamp','tank'],low:['crate','barrel','hazard'],wall:['car','tank'],
+ {n:'Site Zero',sub:'The lab',bg:'lab',boss:'Patient Zero',bk:'zero',habit:'Screen addiction',dist:1500,spd:11.4,road:['#1f2a2e','#192326'],edge:'#2f5a5f',side:['tank','hazard','lamp','tank'],low:['barricade','crate','barricade','barrel'],wall:['tram','bus','tank'],
   intro:'Zone 5 · Site Zero. This is where it all started. Patient Zero has not looked away from a screen in years, and the Signal tower is right behind him.',
   win:'The final vial reaches Site Zero. Patient Zero looks up from the glow, blinks at the sunrise, and the Signal comes back on.',tip:'Put the phone away for the first hour of tomorrow.'}];
 const INTRO=[
  {img:'s0_1',t:'The Hollow is spreading. Bad habits turned whole towns into slow, grey shells that wander the streets.'},
  {img:'s0_2',t:'There is a cure. But the Signal tower is down, and the only way to carry the vials is on foot.'},
- {img:'s0_3',t:'You are the runner. Every lean, jump and squat you make, your runner makes too. Ready? Run.'}];
+{img:'../../runner/art/cover',t:'You are the runner. Every lean, jump and squat you make, your runner makes too. Ready? Run.'}];
 const ENDING=[
  {img:'s6_1',t:'Five zones. Five bosses cured. The Signal tower glows green over the city again.'},
  {img:'s6_2',t:'People step outside, blinking at the light. Some of them start running too.'},
@@ -260,7 +262,8 @@ const CHARS=[
  {id:'kabir',n:'Kabir',r:'The courier',cost:300,perk:'+25% vials from every pickup.',c:{top:'#ff7a3d',top2:'#ffb38a',leg:'#4a4f3a',skin:'#b97a52',hair:'#15100d',pack:'#6b4a2a'},hair:'cap'},
  {id:'zoya',n:'Zoya',r:'The engineer',cost:700,perk:'Power-ups last 50% longer.',c:{top:'#ffcf5a',top2:'#fff0c2',leg:'#2a3340',skin:'#e0a07a',hair:'#3a2418',pack:'#46505c'},hair:'short'},
  {id:'dev',n:'Dev',r:'The tank',cost:1200,perk:'Starts every run with a shield.',c:{top:'#3d6b3a',top2:'#7fae6c',leg:'#2b2b2b',skin:'#a86b44',hair:'#120d0b',pack:'#3a3a32'},hair:'band',big:1},
- {id:'meera',n:'Meera',r:'The sprinter',cost:2000,perk:'Double score, every run.',c:{top:'#8a5cff',top2:'#c9b3ff',leg:'#2a2140',skin:'#c88d66',hair:'#120c0a',pack:'#3f3560'},hair:'braid'}];
+ {id:'meera',n:'Meera',r:'The sprinter',cost:2000,perk:'Double score, every run.',c:{top:'#8a5cff',top2:'#c9b3ff',leg:'#2a2140',skin:'#c88d66',hair:'#120c0a',pack:'#3f3560'},hair:'braid'},
+ {id:'shade',n:'Shade',r:'The ghost',cost:3500,perk:'Starts every run with a magnet and a shield.',c:{top:'#2a2c30',top2:'#ff7a3d',leg:'#1c1d20',skin:'#3a3d44',hair:'#1f2124',pack:'#4a3a2c'},hair:'hood',img:'shade'}];
 const PW={magnet:{ic:'🧲',n:'Magnet',d:7},shield:{ic:'🛡️',n:'Shield',d:20},rocket:{ic:'🚀',n:'Rocket',d:6},dbl:{ic:'✖️2',n:'Double',d:10}};
 const char=()=>CHARS.find(c=>c.id===SV.char)||CHARS[0];
 
@@ -271,6 +274,7 @@ const ready=i=>i&&i.complete&&i.naturalWidth>0;
 ['yard','city','forest','base','lab'].forEach(k=>img('bg_'+k,A+'bg_'+k+'.webp'));
 ['lord','butcher','malice','jug','zero','walker','runner'].forEach(k=>img('z_'+k,A+'z_'+k+'.webp'));
 img('vial',A+'f_vial.webp');
+['o_bar','o_barricade','o_bus','o_tram','pw_magnet','pw_shield','pw_rocket','pw_dbl','shade'].forEach(k=>img(k,'art/'+k+'.webp'));
 
 /* ================= audio ================= */
 let AC=null,master=null;
@@ -400,7 +404,7 @@ addEventListener('resize',resize);resize();
 const LW=2.3,CAMZ=5.2,FAR=95;let CAMH=2.7,FOC=400;
 let G=null;
 function startRun(mode,chi){ac();const c=char();G={mode,chi,ch:CH[chi],state:'count',t:0,dist:0,speed:mode==='story'?CH[chi].spd:8.5,lane:1,laneX:1,y:0,vy:0,slideT:0,obs:[],side:[],fx:[],pops:[],nextRow:28,nextSide:0,vials:0,score:0,pw:{},stumbleT:0,chase:0,caught:false,moves:{jump:0,squat:0,lean:0},runT:0,shake:0,revived:false,zoneI:chi,bannerT:0};
- if(c.id==='dev')G.pw.shield=PW.shield.d*99;st.lane=1;
+ if(c.id==='dev'||c.id==='shade')G.pw.shield=PW.shield.d*99;if(c.id==='shade')G.pw.magnet=PW.magnet.d*2.5;st.lane=1;
  for(let z=4;z<FAR;z+=8)spawnSide(z);
  show(null);hud();countdown(()=>{G.state='run';musicStart();banner(G.mode==='story'?G.ch.n:'Endless run',G.mode==='story'?`Reach the relay tower · ${G.ch.dist} m`:'How far can you carry the cure?')})}
 function countdown(done){let n=3;const step=()=>{const el=$('cnt');if(n===0){el.textContent='RUN!';SFX.beep(1200);el.classList.remove('on');void el.offsetWidth;el.classList.add('on');done();return}el.textContent=n;SFX.beep(700);el.classList.remove('on');void el.offsetWidth;el.classList.add('on');n--;setTimeout(step,850)};
@@ -423,7 +427,7 @@ function resume(){show(null);G.state='count';countdown(()=>{G.state='run';musicS
 $('pRes').onclick=resume;$('pQuit').onclick=menu;$('pRecal').onclick=()=>{show('oCal');calibrate(()=>{show('oPause')})};
 
 // ---- spawning ----
-const LOWS={tombstone:{h:1.1,w:1.3},log:{h:.8,w:1.9},crate:{h:1,w:1.3},barrel:{h:1.1,w:1},sandbag:{h:.8,w:1.9},rock:{h:.9,w:1.6},hazard:{h:1.2,w:1}};
+const LOWS={barricade:{h:1.3,w:1.85,im:'o_barricade',tag:1},tombstone:{h:1.1,w:1.3},log:{h:.8,w:1.9},crate:{h:1,w:1.3},barrel:{h:1.1,w:1},sandbag:{h:.8,w:1.9},rock:{h:.9,w:1.6},hazard:{h:1.2,w:1}};
 function spawnSide(z){const ch=G.ch;for(const s of [-1,1])if(Math.random()<.75)G.side.push({z:z+rnd(-2,2),x:s*rnd(4.3,7.5),k:pick(ch.side),s:rnd(.9,1.3)})}
 function spawnRow(z){const d=G.mode==='story'?G.dist/G.ch.dist:Math.min(1,G.dist/2500),lanes=[0,1,2],ch=G.ch,o=[];
  const r=Math.random(),add=(l,type)=>o.push({z,l,type,k:type==='low'?pick(ch.low):type==='wall'?pick(ch.wall):type==='hollow'?pick(['walker','runner']):'bar',hit:false});
@@ -443,7 +447,7 @@ function spawnRow(z){const d=G.mode==='story'?G.dist/G.ch.dist:Math.min(1,G.dist
  // rocket = a line of vials in the sky
  }
 function gap(){const s=G.speed;return s*rnd(1.45,2.1)*(G.mode==='story'&&G.dist<120?1.3:1)}
-function rocketVials(){for(let i=0;i<40;i++)G.obs.push({z:20+i*3,l:i%14<5?0:i%14<9?1:2,type:'vial',y:2.5})}
+function rocketVials(){for(let i=0;i<40;i++)G.obs.push({z:20+i*3,l:i%14<5?0:i%14<9?1:2,type:'vial',y:1.8})}
 
 // ---- update ----
 function update(dt){const g=G;if(!g||g.state!=='run')return;g.runT+=dt;g.t+=dt;
@@ -453,7 +457,7 @@ function update(dt){const g=G;if(!g||g.state!=='run')return;g.runT+=dt;g.t+=dt;
  const sp=g.speed*(g.stumbleT>0&&g.stumbleT>(c.id==='asha'?2:4)?.75:1),dz=sp*dt;g.dist+=dz;
  // lanes, jump, slide
  g.laneX+=(g.lane-g.laneX)*Math.min(1,dt*13);
- if(g.pw.rocket>0){g.y+=(2.3-g.y)*Math.min(1,dt*3);g.vy=0}else{if(g.y>0||g.vy>0){g.vy-=20*dt;g.y+=g.vy*dt;if(g.y<=0){g.y=0;g.vy=0}}}
+ if(g.pw.rocket>0){g.y+=(1.7-g.y)*Math.min(1,dt*3);g.vy=0}else{if(g.y>0||g.vy>0){g.vy-=20*dt;g.y+=g.vy*dt;if(g.y<=0){g.y=0;g.vy=0}}}
  if(g.slideT>0)g.slideT-=dt;
  for(const k in g.pw){if(k==='shield')continue;g.pw[k]-=dt;if(g.pw[k]<=0)delete g.pw[k]}
  if(g.stumbleT>0){g.stumbleT-=dt*(c.id==='asha'?2:1);if(g.stumbleT<=0){g.stumbleT=0}}
@@ -520,17 +524,19 @@ function drawRoad(){const g=G,ch=g.ch;
  // fog at the horizon
  const fg=cx.createLinearGradient(0,hor,0,hor+H*.18);fg.addColorStop(0,'rgba(10,16,22,.85)');fg.addColorStop(1,'rgba(10,16,22,0)');cx.fillStyle=fg;cx.fillRect(0,hor,W,H*.18)}
 function drawSprite(im,x,z,wM,hM,y=0,alpha=1){const p=proj(x,y,z);if(!p)return null;const w=wM*p.s,h=hM*p.s;const fog=clamp((z-55)/40,0,1);cx.globalAlpha=alpha*(1-fog*.85);if(ready(im))cx.drawImage(im,p.x-w/2,p.y-h,w,h);cx.globalAlpha=1;return{p,w,h}}
-function drawBar(x,z){const a=proj(x-LW*.48,2.1,z),b=proj(x+LW*.48,2.1,z),pa=proj(x-LW*.46,0,z),pb=proj(x+LW*.46,0,z);if(!a||!b)return;const t=Math.max(3,.28*a.s);const fog=1-clamp((z-55)/40,0,1)*.85;cx.globalAlpha=fog;
+function drawBar(x,z){const im=IMG.o_bar;if(ready(im)){const w=LW*1.02,h=w*im.naturalHeight/im.naturalWidth,lift=2.25-h*.55;const p0=proj(x,0,z),pt=proj(x,lift,z);if(!p0||!pt)return;const fog=1-clamp((z-55)/40,0,1)*.85;cx.globalAlpha=fog;const pw=w*p0.s;
+  cx.fillStyle='#4a3326';for(const f of [.045,.955]){const px=p0.x-pw/2+pw*f;cx.fillRect(px-pw*.022,pt.y-2,pw*.044,p0.y-pt.y+2)}
+  const r=drawSprite(im,x,z,w,h,lift,fog);if(r&&z<40){cx.globalAlpha=.85*fog;cx.fillStyle='#ffcf5a';cx.font=`700 ${Math.max(8,r.p.s*.22)}px Chakra Petch`;cx.textAlign='center';cx.fillText('SLIDE ⬇',r.p.x,r.p.y+r.p.s*.3)}cx.globalAlpha=1;return}const a=proj(x-LW*.48,2.1,z),b=proj(x+LW*.48,2.1,z),pa=proj(x-LW*.46,0,z),pb=proj(x+LW*.46,0,z);if(!a||!b)return;const t=Math.max(3,.28*a.s);const fog=1-clamp((z-55)/40,0,1)*.85;cx.globalAlpha=fog;
  cx.fillStyle='#39434c';cx.fillRect(pa.x-t*.3,a.y,t*.6,pa.y-a.y);cx.fillRect(pb.x-t*.3,b.y,t*.6,pb.y-b.y);
  const gr=cx.createLinearGradient(a.x,0,b.x,0);for(let i=0;i<=8;i++)gr.addColorStop(i/8,i%2?'#ffcf5a':'#1b1b1b');cx.fillStyle=gr;cx.fillRect(a.x,a.y-t,b.x-a.x,t);
  cx.fillStyle='#ff5a2a';cx.shadowColor='#ff5a2a';cx.shadowBlur=12;cx.beginPath();cx.arc((a.x+b.x)/2,a.y-t*1.8,t*.45,0,7);cx.fill();cx.shadowBlur=0;
  cx.fillStyle='#fff';cx.font=`700 ${Math.max(8,t*.8)}px Chakra Petch`;cx.textAlign='center';cx.fillText('SLIDE ⬇',(a.x+b.x)/2,a.y+t*1.1);cx.globalAlpha=1}
 function drawVial(o){const x=(o.l-1)*LW,p=proj(x,o.y,o.z);if(!p)return;const h=.75*p.s,w=h*.55,bob=Math.sin(G.t*6+o.z)*.06*p.s;cx.save();cx.shadowColor='#9be15d';cx.shadowBlur=14;const im=IMG.vial;if(ready(im))cx.drawImage(im,p.x-w/2,p.y-h+bob,w,h);else{cx.fillStyle='#9be15d';cx.beginPath();cx.ellipse(p.x,p.y-h/2+bob,w/2,h/2,0,0,7);cx.fill()}cx.restore()}
-function drawPw(o){const x=(o.l-1)*LW,p=proj(x,o.y+Math.sin(G.t*4)*.15,o.z);if(!p)return;const r=.55*p.s;cx.save();cx.shadowColor='#ffcf5a';cx.shadowBlur=24;cx.fillStyle='rgba(255,207,90,.25)';cx.strokeStyle='#ffcf5a';cx.lineWidth=Math.max(2,r*.12);cx.beginPath();cx.arc(p.x,p.y-r,r,0,7);cx.fill();cx.stroke();cx.shadowBlur=0;cx.font=`${r*1.1}px serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(PW[o.k].ic,p.x,p.y-r);cx.restore()}
+function drawPw(o){const x=(o.l-1)*LW,p=proj(x,o.y+Math.sin(G.t*4)*.15,o.z);if(!p)return;const r=.55*p.s;cx.save();cx.shadowColor='#ffcf5a';cx.shadowBlur=24;cx.fillStyle='rgba(255,207,90,.25)';cx.strokeStyle='#ffcf5a';cx.lineWidth=Math.max(2,r*.12);cx.beginPath();cx.arc(p.x,p.y-r,r,0,7);cx.fill();cx.stroke();cx.shadowBlur=0;const pim=IMG['pw_'+o.k];if(ready(pim)){const ww=r*1.6,hh=ww*pim.naturalHeight/pim.naturalWidth;cx.drawImage(pim,p.x-ww/2,p.y-r-hh/2,ww,hh)}else{cx.font=`${r*1.1}px serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(PW[o.k].ic,p.x,p.y-r)}cx.restore()}
 function drawObstacle(o){const x=(o.l-1)*LW;
  if(o.type==='high')return drawBar(x,o.z);
- if(o.type==='low'){const L=LOWS[o.k]||{h:1,w:1.4};const im=IMG[o.k];const r=drawSprite(im,x,o.z,L.w,L.h);if(r&&o.z<40){cx.globalAlpha=.85;cx.fillStyle='#ffcf5a';cx.font=`700 ${Math.max(8,r.p.s*.22)}px Chakra Petch`;cx.textAlign='center';cx.fillText('JUMP ⬆',r.p.x,r.p.y-r.h-r.p.s*.12);cx.globalAlpha=1}return}
- if(o.type==='wall'){if(o.k==='tank')return drawSprite(IMG.tank,x,o.z,1.8,2.5);const r=drawSprite(IMG.car,x,o.z,2.2,1.6);return}
+ if(o.type==='low'){const L=LOWS[o.k]||{h:1,w:1.4};const im=IMG[L.im||o.k];const r=drawSprite(im,x,o.z,L.w,L.h);if(r&&o.z<40){cx.globalAlpha=.85;cx.fillStyle='#ffcf5a';cx.font=`700 ${Math.max(8,r.p.s*.22)}px Chakra Petch`;cx.textAlign='center';cx.fillText('JUMP ⬆',r.p.x,r.p.y-r.h-r.p.s*.12);cx.globalAlpha=1}return}
+ if(o.type==='wall'){if(o.k==='tank')return drawSprite(IMG.tank,x,o.z,1.8,2.5);if(o.k==='bus')return drawSprite(IMG.o_bus,x,o.z,2.15,2.75);if(o.k==='tram')return drawSprite(IMG.o_tram,x,o.z,2.15,3.3);return drawSprite(IMG.car,x,o.z,2.2,1.6)}
  if(o.type==='hollow'){const im=IMG['z_'+o.k];const r=drawSprite(im,x,o.z,1.05,2.2);return}}
 function drawSide(s){const sz={tombstone:[1.2,1.3],deadtree:[2.6,4],cross:[1,1.8],streetlight:[1.4,5],hydrant:[.8,1],lamp:[1,3.6],pine:[3,6],rock:[1.6,1.5],sandbag:[2,1.1],hazard:[1,1.6],tank:[1.8,2.4],barrel:[.9,1.3],crate:[1.2,1.2],log:[2,1.2]}[s.k]||[1,1];drawSprite(IMG[s.k],s.x,s.z,sz[0]*s.s,sz[1]*s.s)}
 function drawRunner(){const g=G,c=char(),x=(g.laneX-1)*LW,p=proj(x,g.y,0),pg=proj(x,0,0);if(!p)return;const s=p.s,big=c.big?1.12:1,hgt=1.75*s*big;
@@ -562,17 +568,18 @@ function drawFigure(x,px,py,h,c,pose,ph,rocket,blink){const C=c.c,u=h/10;x.save(
  if(c.hair==='pony'){cap(px,hy-u*.3,px+sw*u*.6,hy+u*1.6,u*.6,C.hair)}
  if(c.hair==='braid'){for(let i=0;i<4;i++){x.beginPath();x.arc(px+sw*u*.25*i,hy+u*.6+i*u*.55,u*.32,0,7);x.fill()}x.strokeStyle='#fff';x.lineWidth=u*.3;x.beginPath();x.arc(px,hy-u*.1,u*1.05,Math.PI*1.1,Math.PI*1.9);x.stroke()}
  if(c.hair==='cap'){x.fillStyle=C.top;x.beginPath();x.arc(px,hy-u*.2,u*1.12,Math.PI,0);x.fill();x.fillRect(px-u*.5,hy-u*.3,u*1,u*.55)}
+ if(c.hair==='hood'){x.fillStyle=C.hair;x.beginPath();x.arc(px,hy-u*.15,u*1.35,Math.PI*.95,Math.PI*2.05);x.lineTo(px+u*1.4,hy+u*1.2);x.lineTo(px-u*1.4,hy+u*1.2);x.fill();x.save();x.shadowColor='#9be15d';x.shadowBlur=u;x.fillStyle='#9be15d';x.fillRect(px-u*.9,hy-u*.15,u*1.8,u*.22);x.restore()}
  if(c.hair==='band'){x.fillStyle='#c0392b';x.fillRect(px-u*1.08,hy-u*.45,u*2.16,u*.45)}
  if(rocket){x.save();x.shadowColor='#9be15d';x.shadowBlur=20;x.fillStyle='#9be15d';for(const s of [-1,1]){x.beginPath();x.moveTo(px+s*u*.7-u*.35,ty+u*3);x.lineTo(px+s*u*.7+u*.35,ty+u*3);x.lineTo(px+s*u*.7,ty+u*(4.5+Math.random()*2));x.fill()}x.restore()}
  x.restore()}
-function drawCharPreview(c2,c){const r=c2.getBoundingClientRect(),d=devicePixelRatio||1;c2.width=r.width*d;c2.height=r.height*d;const x=c2.getContext('2d');x.scale(d,d);const t=now()/1000;drawFigure(x,r.width/2,r.height-6,r.height*.92,c,'run',t*7,false,false)}
+function drawCharPreview(c2,c){const r=c2.getBoundingClientRect(),d=devicePixelRatio||1;c2.width=r.width*d;c2.height=r.height*d;const x=c2.getContext('2d');x.scale(d,d);if(c.img){const im=IMG[c.img];const go=()=>{x.clearRect(0,0,r.width,r.height);const h=r.height,w=h*im.naturalWidth/im.naturalHeight;x.drawImage(im,r.width/2-w/2,0,w,h)};if(ready(im))go();else im.onload=go;return}const t=now()/1000;drawFigure(x,r.width/2,r.height-6,r.height*.92,c,'run',t*7,false,false)}
 function drawChaser(){const g=G;if(g.chase<.02)return;const im=IMG['z_'+g.ch.bk];if(!ready(im))return;const h=H*.62*g.chase+H*.1,w=h*im.naturalWidth/im.naturalHeight,x=W*(.18+.06*Math.sin(g.t*3)),y=H+h*.18-g.chase*H*.05;cx.save();cx.globalAlpha=.9*g.chase;cx.shadowColor='#ff3b2a';cx.shadowBlur=30;cx.drawImage(im,x-w/2,y-h,w,h);cx.restore();
  const vg=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,'rgba(255,40,30,0)');vg.addColorStop(1,`rgba(255,40,30,${.35*g.chase*(.7+.3*Math.sin(g.t*8))})`);cx.fillStyle=vg;cx.fillRect(0,0,W,H)}
 function drawTower(){const g=G;if(g.mode!=='story')return;const z=g.ch.dist-g.dist;if(z>FAR||z<-4)return;const p=proj(0,0,Math.max(z,0.3));if(!p)return;const h=14*p.s,w=3*p.s;cx.save();cx.strokeStyle='#5a6470';cx.lineWidth=Math.max(2,p.s*.15);cx.beginPath();cx.moveTo(p.x-w/2,p.y);cx.lineTo(p.x,p.y-h);cx.lineTo(p.x+w/2,p.y);cx.moveTo(p.x-w*.35,p.y-h*.3);cx.lineTo(p.x+w*.35,p.y-h*.3);cx.moveTo(p.x-w*.2,p.y-h*.6);cx.lineTo(p.x+w*.2,p.y-h*.6);cx.stroke();
  cx.fillStyle='#9be15d';cx.shadowColor='#9be15d';cx.shadowBlur=30+10*Math.sin(g.t*6);cx.beginPath();cx.arc(p.x,p.y-h,Math.max(4,p.s*.35),0,7);cx.fill();cx.restore();
  const a=proj(-LW*1.6,3,Math.max(z,.3)),b=proj(LW*1.6,3,Math.max(z,.3));if(a&&b){cx.fillStyle='rgba(155,225,93,.85)';cx.fillRect(a.x,a.y,b.x-a.x,Math.max(4,p.s*.3));cx.fillStyle='#08110a';cx.font=`700 ${Math.max(9,p.s*.26)}px Chakra Petch`;cx.textAlign='center';cx.fillText('RELAY TOWER',(a.x+b.x)/2,a.y+Math.max(4,p.s*.3)*.8)}}
 function draw(){const g=G;if(!g){drawIdle();return}
- hor=H*(W>H?.36:.3);FOC=Math.min(W*1.05,H*1.25);CAMH=Math.max(1.6,(H*(W>H?.86:.8)-hor)/(FOC/CAMZ));camX+=((g.laneX-1)*LW*.55-camX)*.12;
+ hor=H*(W>H?.36:.3);FOC=W>H?Math.min(W*.7,H*.88):Math.min(W*1.05,H*1.25);CAMH=Math.max(1.6,(H*(W>H?.86:.8)-hor)/(FOC/CAMZ));camX+=((g.laneX-1)*LW*.55-camX)*.12;
  cx.save();if(g.shake)cx.translate(rnd(-1,1)*g.shake,rnd(-1,1)*g.shake);
  drawRoad();
  const items=[];for(const s of g.side)items.push({z:s.z,f:()=>drawSide(s)});for(const o of g.obs)if(!o.gone)items.push({z:o.z,f:()=>o.type==='vial'?drawVial(o):o.type==='pw'?drawPw(o):drawObstacle(o)});
