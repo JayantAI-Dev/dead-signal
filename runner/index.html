@@ -53,6 +53,7 @@ h2{font:400 clamp(30px,8vw,44px)/1 Creepster;color:var(--grn);margin:0;text-alig
 #story{padding:0;background:#000;justify-content:flex-end}
 #story .img{position:absolute;inset:0;background-size:cover;background-position:center;transition:opacity .8s,transform 9s linear;opacity:0}
 #story .img.on{opacity:1;transform:scale(1.08)}
+#story .img{overflow:hidden}#story .img::before{content:'';position:absolute;inset:-40px;background:inherit;background-size:cover;background-position:center;filter:blur(26px) brightness(.45)}#story .pic{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat}@media (max-aspect-ratio:1/1){#story .pic{background-size:100% auto;background-position:center 24%}}
 #story .shade{position:absolute;inset:0;background:linear-gradient(180deg,#0000 30%,#000d 78%)}
 #story .txt{position:relative;width:min(680px,92%);margin:0 auto max(30px,env(safe-area-inset-bottom));font-size:clamp(18px,4.6vw,26px);line-height:1.4;text-shadow:0 2px 12px #000;opacity:0;transition:opacity .6s}
 #story .txt.on{opacity:1}
@@ -184,7 +185,7 @@ h2{font:400 clamp(30px,8vw,44px)/1 Creepster;color:var(--grn);margin:0;text-alig
 
 <!-- STORY -->
 <section class="ov" id="oStory"><div id="story" style="position:fixed;inset:0;display:flex;flex-direction:column">
- <div class="img" id="sImgA"></div><div class="img" id="sImgB"></div><div class="shade"></div>
+ <div class="img" id="sImgA"><div class="pic"></div></div><div class="img" id="sImgB"><div class="pic"></div></div><div class="shade"></div>
  <button class="btn sec small skip" id="sSkip">Skip ⏭</button>
  <div class="txt" id="sTxt"></div><div class="tap">Tap to continue</div>
 </div></section>
@@ -250,11 +251,11 @@ const CH=[
   intro:'Zone 5 · Site Zero. This is where it all started. Patient Zero has not looked away from a screen in years, and the Signal tower is right behind him.',
   win:'The final vial reaches Site Zero. Patient Zero looks up from the glow, blinks at the sunrise, and the Signal comes back on.',tip:'Put the phone away for the first hour of tomorrow.'}];
 const INTRO=[
- {img:'s0_1',t:'The Hollow is spreading. Bad habits turned whole towns into slow, grey shells that wander the streets.'},
- {img:'s0_2',t:'There is a cure. But the Signal tower is down, and the only way to carry the vials is on foot.'},
-{img:'../../runner/art/cover',t:'You are the runner. Every lean, jump and squat you make, your runner makes too. Ready? Run.'}];
+ {img:'art/r_dead',t:'The Hollow is spreading. Bad habits turned whole towns into slow, grey shells that wander the streets.'},
+ {img:'art/r_shelter',t:'There is a cure. But the Signal tower is down, and the only way to carry the vials is on foot.'},
+{img:'art/cover',t:'You are the runner. Every lean, jump and squat you make, your runner makes too. Ready? Run.'}];
 const ENDING=[
- {img:'s6_1',t:'Five zones. Five bosses cured. The Signal tower glows green over the city again.'},
+ {img:'art/r_dawn',t:'Five zones. Five bosses cured. The Signal tower glows green over the city again.'},
  {img:'s6_2',t:'People step outside, blinking at the light. Some of them start running too.'},
  {img:'s6_3',t:'You did it with your own two legs. Keep moving. The Hollow never catches the ones who move. 💚'}];
 const CHARS=[
@@ -361,7 +362,7 @@ function chars(){show('oChars');$('chVials').textContent='🧪 '+SV.vials;$('cha
  document.querySelectorAll('#charList .opt').forEach(b=>b.onclick=()=>{const c=CHARS.find(x=>x.id===b.dataset.id);if(SV.owned.includes(c.id)){SV.char=c.id;save();chars();return}if(SV.vials>=c.cost){SV.vials-=c.cost;SV.owned.push(c.id);SV.char=c.id;save();SFX.power();chars()}else{SFX.beep(200);b.querySelector('.badge').textContent=`Need ${c.cost-SV.vials} more`}});$('charBack').onclick=menu}
 // story slides
 function story(slides,done){show('oStory');let i=-1,useA=true,busy=false;const next=()=>{if(busy)return;i++;if(i>=slides.length){$('oStory').onclick=null;done();return}const s=slides[i],el=useA?$('sImgA'):$('sImgB'),other=useA?$('sImgB'):$('sImgA');useA=!useA;
-  el.style.backgroundImage=`url(${A}story/${s.img}.webp)`;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');other.classList.remove('on');$('sTxt').classList.remove('on');setTimeout(()=>{$('sTxt').textContent=s.t;$('sTxt').classList.add('on')},350);busy=true;setTimeout(()=>busy=false,600)};
+  const u=`url(${s.img.startsWith('art/')?s.img:A+'story/'+s.img}.webp)`;el.style.backgroundImage=u;el.firstChild.style.backgroundImage=u;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');other.classList.remove('on');$('sTxt').classList.remove('on');setTimeout(()=>{$('sTxt').textContent=s.t;$('sTxt').classList.add('on')},350);busy=true;setTimeout(()=>busy=false,600)};
  $('oStory').onclick=e=>{if(e.target.id!=='sSkip')next()};$('sSkip').onclick=e=>{e.stopPropagation();i=slides.length;$('oStory').onclick=null;done()};next()}
 
 /* ================= big screen room + controller (PeerJS) ================= */
@@ -497,7 +498,7 @@ function finish(win){const g=G;g.state='end';musicStop();const c=char();const vi
  if(win){SFX.win();const i=g.chi;if(!SV.done.includes(i))SV.done.push(i);SV.ch=Math.max(SV.ch,Math.min(4,i+1));save();
   const after=()=>{show('oRes');$('resKick').textContent=`Zone ${i+1} cleared · ${g.ch.boss} cured`;$('resTitle').textContent='Delivered!';$('resSub').textContent=g.ch.win;$('resTip').style.display='';$('resTip').innerHTML=`<b style="color:var(--yel)">Real-life tip · ${g.ch.habit}</b><br>${g.ch.tip}`;
    if(i<4){$('resGo').textContent=`Next: ${CH[i+1].n} ▶`;$('resGo').onclick=()=>story([{img:`s${i+2}_1`,t:CH[i+1].intro}],()=>startRun('story',i+1))}else{$('resGo').textContent='Watch the ending ▶';$('resGo').onclick=()=>story(ENDING,menu)}};
-  setTimeout(()=>story([{img:`s${i+1}_3`,t:g.ch.win}],after),700)}
+  setTimeout(()=>story([{img:'art/r_cure',t:g.ch.win}],after),700)}
  else{SFX.lose();save();setTimeout(()=>{show('oRes');$('resKick').textContent=g.mode==='story'?`${g.ch.n} · ${Math.floor(g.dist)} of ${g.ch.dist} m`:`Endless · best ${SV.best} m`;$('resTitle').textContent=`${g.ch.boss} caught you`;$('resSub').textContent=g.mode==='story'?'So close. The relay tower is still out there.':'The Hollow always catches up in the end. How far next time?';
   $('resGo').textContent='Run again';$('resGo').onclick=()=>startRun(g.mode,g.chi);
   if(!g.revived&&SV.vials>=50){$('resRevive').style.display='';$('resRevive').textContent='Keep running · 🧪 50';$('resRevive').onclick=()=>{SV.vials-=50;save();g.revived=true;g.caught=false;g.stumbleT=0;g.chase=0;g.obs=g.obs.filter(o=>o.z>30||o.type==='vial');g.pw.shield=99;show(null);G.state='count';countdown(()=>{G.state='run';musicStart()})}}},900)}
